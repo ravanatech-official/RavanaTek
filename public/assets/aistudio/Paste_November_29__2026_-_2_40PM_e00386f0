@@ -1,0 +1,446 @@
+Sudda, me thiyenne ape RavanaTek portfolio ekata Ultra-Powerful Autonomous AI Agent + Real-Time J.A.R.V.I.S Engine ekak integrate karanna puluvanda kiyala sampurna technical analysis eka saha 200 Super Powerful Logics + 200 Super Skills blueprint report eka. (Meka report eka vitharai — oya confirm kalama thama code patan ganne).
+RAVANA TECH — Feasibility Analysis Report
+Overall Feasibility Verdict: HIGHLY FEASIBLE (92 / 100)
+Ape danata thiyena architecture eka (Express backend, Cloud Run /api/** proxy, ravanatek-db Firestore, strict CSP, saha 5-screen swipe deck eken pitatha venama thiyena #ai-lab) nisa, Home screen eke lock karapu layout (830x600, 20px margins) saha 1-scroll = 1-screen UX eka dashamayakvath venas nokara meka 100% production-grade vidihata hadanna puluvan.
+1. Two-Tier Zero-Trust Security & Model Architecture
+Public visitors-lata ape paid AI quota abuse karanna ho admin tools access karanna bari venna Tier 1 saha Tier 2 vidihata strict boundary ekak danava:
+Tier	Audience	Auth & Security Gate	Model Routing (@google/genai)	Capabilities
+Tier 1: J.A.R.V.I.S Public Concierge	Website Visitors	Anonymous + Strict IP Rate Limit + gemini-decision-1 Guardrail	gemini-4-hydrogen, gemini-decision-1, gemini-embedding-2	Blueprints 50 Q&A, instant scope/quote estimation, service matching, safe inquiry capture
+Tier 2: Autonomous Command Core	Owner / Admin (info.ravanatech@gmail.com)	Firebase Auth ID Token + email_verified == true + admins/{uid} Firestore check	gemini-4-neon, gemini-4-carbon, gemini-3.8-live-extended-thinking, antigravity-preview-09-2026, deep-research-preview-04-2026	Full live voice HUD, Deep Research, sandboxed code execution, EDMS OCR audit, lead triage, multi-agent swarms
+2. Essential Infrastructure Upgrades & Constraints
+Server-Side SDK & Key Protection: @google/genai >= 3.5.0 server-side vitharak install karanna ona (GEMINI_API_KEY browser ekata kawadavath expose venna ba). metadata.json ekata MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API add karanna ona.
+Paid API Key Requirement: gemini-4-neon, gemini-4-carbon, antigravity-preview-09-2026, deep-research-preview-04-2026, gemini-nano-banana-2.1, gemini-omni-1.2-flash vage advanced models & managed agents run venna billing-enabled GEMINI_API_KEY ekak ona.
+Live Voice HUD Headers & CSP Update:
+Permissions-Policy: microphone=() venas karanna ona microphone=(self) (optional camera=(self)) vidihata / & /ai-lab valata.
+CSP connect-src: /api/jarvis/live WebSocket bridge (16kHz PCM in / 24kHz PCM out) ekata wss: same-origin allow karanna ona.
+Zero-'unsafe-inline' CSP score eka rakinna AudioWorklet scripts external .js files vidihata assets/js/ athule danava.
+Firestore (ravanatek-db) & Cloud Run:
+/agentSessions, /agentTasks, /agentMemory collections add karala isVerifiedAdmin() + request.time rules walin lock karanava.
+Deep Research / Antigravity long jobs background interaction.id polling walin handle karanava.
+3. Phased Implementation Roadmap
+Phase 1 — Core Brain, Security Gate & Tier-1 Concierge: @google/genai setup, /api/jarvis/chat SSE streaming, Admin Auth verification, Firestore rules update.
+Phase 2 — 200 Logics + 200 Skills Engine & Semantic RAG: 50 Blueprints + 6 Services + EDMS specs gemini-embedding-2 walin index karala Tool Calling & Critic Loop build karanava.
+Phase 3 — J.A.R.V.I.S Live Voice HUD & Autonomous Swarms: gemini-3.8-live-extended-thinking WebSocket audio bridge + AudioWorklet + reactive cyan holographic HUD orb in #ai-lab + Antigravity/Deep Research orchestrators.
+4. Complete Catalog: 200 Super Powerful Logics (L001–L200)
+A. Intent Routing, Hierarchical Planning & Decomposition (L001–L020)
+L001: Zero-shot semantic intent taxonomy classifier (inquiry, technical, voice, admin commands).
+L002: Recursive goal-tree decomposition breaking complex missions into atomic DAG subtasks.
+L003: Parallel vs. sequential dependency graph scheduler minimizing total execution wall-clock time.
+L004: Ambiguity entropy detector asking targeted 1-sentence clarifications only when risk exceeds threshold.
+L005: User persona inference (enterprise CTO, SME founder, recruiter, security auditor) adjusting depth.
+L006: Domain-boundary router isolating public concierge queries from privileged admin tools.
+L007: Multi-intent splitter extracting compound requests from a single natural-language prompt.
+L008: Time-horizon planner balancing instant <500ms responses vs. async background Deep Research jobs.
+L009: Constraint-satisfaction solver respecting client budget, timeline, stack, and compliance limits.
+L010: Graceful plan-pivot logic rerouting execution dynamically when an external tool fails.
+L011: Speculative pre-fetching logic anticipating likely follow-up questions (pricing, timeline, stack).
+L012: Language-code auto-router seamlessly handling English, Sinhala, and Singlish inputs consistently.
+L013: Deliverable-format selector deciding between JSON data, HUD card, markdown brief, or spoken summary.
+L014: Context-switch detector isolating unrelated topic shifts without polluting active task state.
+L015: Priority-queue preemption allowing urgent user voice commands ("Stop", "Switch") to override queued jobs.
+L016: Progressive disclosure logic giving executive summary first and expandable deep-dive proof-of-work.
+L017: Acceptance-criteria generator creating verifiable pass/fail checks before starting autonomous work.
+L018: Checkpoint state serializer enabling pause/resume across HTTP requests or page reloads.
+L019: Dry-run simulation logic previewing state mutations before committing database or config writes.
+L020: Termination-condition evaluator guaranteeing bounded loops and preventing runaway agent recursion.
+B. Multi-Model Cost, Latency & Thinking-Depth Routing (L021–L040)
+L021: Complexity-to-model cascade routing fast chat to gemini-4-hydrogen and hard code/architecture to gemini-4-neon.
+L022: Deep-audit escalation logic promoting security/root-cause/math tasks to gemini-4-carbon.
+L023: Dynamic ThinkingLevel tuner (LOW → MEDIUM → HIGH → XHIGH) matched to task entropy.
+L024: Zero-token calibrated classification routing via gemini-decision-1 before heavy LLM generation.
+L025: Semantic response cache matching recurring FAQ/portfolio queries in <20ms with zero model cost.
+L026: Token-budget governor enforcing per-request, per-session, and daily spend caps per user tier.
+L027: Streaming first-token latency optimizer prioritizing chunked SSE delivery over buffered payloads.
+L028: Multimodal payload compressor downscaling oversized images/audio before upstream inference.
+L029: Batch-embedding coalescer grouping multiple memory writes into single gemini-embedding-2 calls.
+L030: Live-voice model switcher routing casual speech to gemini-3.8-live and tool-heavy voice to gemini-3.8-live-extended-thinking.
+L031: High-throughput TTS tiering using gemini-3.8-flash-lite-tts for UI readouts and gemini-3.8-flash-tts for briefings.
+L032: Exponential backoff + jitter retry logic with upstream error classification (429 vs 503 vs 400).
+L033: Model-capability fallback logic preserving valid non-deprecated SDK schemas on tier downgrade.
+L034: Long-context sliding-window budgeter allocating exact token quotas across system, RAG, memory, and turn history.
+L035: Pre-flight payload estimator rejecting oversized inputs before incurring upstream token charges.
+L036: Idle-timeout WebSocket reaper closing inactive J.A.R.V.I.S voice streams after configurable inactivity.
+L037: Priority SLA lane reserving headroom for verified admin sessions under traffic spikes.
+L038: Prompt-caching anchor structuring placing immutable system/catalog blocks first for maximum cache hits.
+L039: Output-conciseness calibrator trimming verbose filler automatically in voice mode.
+L040: Cost-telemetry ledger attributing estimated token cost per feature, route, and user tier.
+C. Self-Correction, Critic Loop & Anti-Hallucination (L041–L060)
+L041: Grounded citation verifier ensuring claims about RavanaTek's 50 projects match real projects-data.js records.
+L042: Strict JSON-schema validator enforcing typed output structures (Type.OBJECT) with repair retries.
+L043: Generator-Critic reflection pass catching logical contradictions before returning Tier-2 deliverables.
+L044: URL & asset existence checker preventing broken links or hallucinated filenames from reaching users.
+L045: Numeric & pricing sanity checker validating timelines, SLAs, and milestone percentages match company policy.
+L046: Code-syntax & type-compatibility pre-checker validating generated TypeScript/JS snippets against project standards.
+L047: Date/time anchor logic injecting authoritative server UTC/local time for all schedule/timeline answers.
+L048: Confidence calibration gate refraining from guessing when retrieval similarity falls below threshold.
+L049: Contradiction detector flagging conflicts between new client requirements and prior session constraints.
+L050: Tool-output cross-verification confirming tool execution side effects actually succeeded before reporting success.
+L051: Negative-constraint auditor re-checking responses against forbidden actions (e.g., leaking secrets/internal paths).
+L052: Unit-test synthesis self-check validating edge cases for any generated logic.
+L053: Deterministic regex post-sanitizer stripping malformed markdown fences or control characters.
+L054: Temporal freshness logic preferring live search/DB lookup over stale parametric knowledge.
+L055: Math/quote arithmetic verification engine executing exact deterministic JS calculations instead of mental math.
+L056: Stepwise reasoning audit trail logging thought summaries cleanly into admin proof-of-work telemetry.
+L057: Stale-state invalidation logic refreshing cached catalog answers whenever projects-data.js updates.
+L058: Hallucinated API-parameter blocker ensuring generated @google/genai code avoids deprecated SDK signatures.
+L059: Diff-verification logic ensuring surgical outputs preserve unrelated constraints intact.
+L060: Post-response quality rubric scorer (gemini-decision-1) monitoring production response accuracy.
+D. Zero-Trust Security, Prompt-Injection & Policy Firewall (L061–L080)
+L061: Dual-stage prompt-injection classifier screening untrusted visitor messages before agent orchestration.
+L062: System-prompt exfiltration blocker detecting and refusing "ignore previous instructions" / verbatim prompt dumps.
+L063: Indirect prompt-injection isolator tagging external URL/document content as untrusted data, never instructions.
+L064: Strict RBAC capability matrix gating destructive/admin tools exclusively to isVerifiedAdmin() tokens.
+L065: Output secret-redaction scanner stripping accidental API keys, tokens, emails, or internal filesystem paths.
+L066: Prototype-pollution & schema-bound sanitizer validating every tool argument with plain-object + allowlist checks.
+L067: Cross-Site Scripting (XSS) output encoder enforcing textContent / sanitized DOM rendering for all AI text.
+L068: Server-Side Request Forgery (SSRF) URL firewall blocking private IP ranges (127.0.0.1, 169.254.169.254, 10.*).
+L069: Sliding-window per-IP + per-session abuse throttling preventing automated bot wallet exhaustion.
+L070: Origin & CSRF enforcement aligning all /api/jarvis/* POST/WS requests with server.js strict Origin rules.
+L071: Ephemeral single-use session token rotation for browser WebSocket/WebRTC media channels.
+L072: PII minimization & masking logic obfuscating client emails/phones in analytical telemetry logs.
+L073: Human-in-the-loop (HITL) confirmation gate requiring explicit admin approval before irreversible writes/emails.
+L074: Command/SQL/NoSQL injection filter neutralizing dangerous operators across database lookup tools.
+L075: Content-Security-Policy compliance guarantee ensuring AI never injects inline <script> or javascript: URIs.
+L076: Sandbox egress allowlisting restricting Antigravity / managed environments strictly to approved domains.
+L077: Anomaly & jailbreak spike detector automatically locking abusive sessions and logging security alerts.
+L078: Tamper-evident audit logger recording every Tier-2 tool invocation with uid, timestamp, and arg hash.
+L079: Tenant-isolation enforcement guaranteeing visitor session A can never retrieve session B's conversation or lead data.
+L080: Fail-closed exception handler returning sanitized errors without stack traces or internal infrastructure leaks.
+E. Persistent Memory, Semantic RAG & Context Compression (L081–L100)
+L081: Hybrid vector (gemini-embedding-2) + keyword BM25 retrieval over all 50 conceptual blueprints and services.
+L082: Three-tier memory hierarchy: Working Turn Buffer → Episodic Session Summary → Long-Term Knowledge Graph.
+L083: Automatic rolling conversation summarization compressing stale turns cleanly without losing user decisions.
+L084: Time-decay relevance weighting prioritizing recent user preferences over older historical notes.
+L085: Deduplication & conflict-resolution writer merging redundant facts in agentMemory.
+L086: Structured entity-extraction indexer tracking project domain, budget tier, target launch date, and tech preferences.
+L087: Privacy-aware forget/GDPR erasure pipeline purging user-scoped session state on demand.
+L088: Chunk-boundary optimizer preserving complete HTML/JSON/service blocks without mid-sentence truncation.
+L089: Cross-modal indexing embedding project screenshot descriptions alongside source metadata.
+L090: Reciprocal Rank Fusion (RRF) re-ranking top candidate documents before context injection.
+L091: Negative-feedback memory signal down-ranking blueprint suggestions the visitor explicitly rejected.
+L092: Firestore hot-cache synchronization pre-loading active user profile facts in a single read.
+L093: Token-density pruner stripping low-signal stop chunks when context window nears 75% capacity.
+L094: Session continuity handoff linking anonymous visitor inquiry ID to follow-up return visits safely via signed token.
+L095: EDMS document version-chain tracker linking revisions (Rev 01 → Rev 03) in memory.
+L096: Dynamic few-shot example retriever pulling the 2 closest past scoping blueprints into context.
+L097: Zero-hallucination citation binding preserving exact document IDs through compression.
+L098: Domain-vocabulary normalizer mapping colloquial Sinhala/English terms ("online shop", "kade site") to canonical catalog tags.
+L099: Cold-start profile bootstrapper extracting initial context from active page route (/projects, /services, /ai-lab).
+L100: Memory integrity checksum verifying retrieved structured JSON records before injection.
+F. Real-Time J.A.R.V.I.S Voice, Barge-In & Multimodal Sync (L101–L120)
+L101: Full-duplex barge-in interruption logic immediately flushing browser audio playback queue when user speaks.
+L102: Acoustic Voice Activity Detection (VAD) gating silence frames to eliminate background noise token waste.
+L103: Exact 16kHz PCM capture → 24kHz PCM playback clock synchronization without audio drift or crackling.
+L104: Echo-cancellation & self-hearing feedback prevention logic when speaker output is active.
+L105: Concurrent UI-action synchronization allowing J.A.R.V.I.S to highlight screens/cards while speaking.
+L106: Non-blocking asynchronous tool execution keeping voice dialogue natural while background tools run.
+L107: Live transcript dual-stream synchronization displaying word-by-word user & J.A.R.V.I.S captions in HUD.
+L108: Prosody & persona pacing controller maintaining crisp, calm, confident Silicon Valley engineering tone.
+L109: Connection resilience & WebSocket auto-reconnect restoring previous_interaction_id state transparently.
+L110: Network jitter adaptive buffering smoothing 24kHz audio chunks on mobile 4G/5G connections.
+L111: Whisper-to-command wake/push-to-talk mode switcher honoring browser autoplay and privacy policies.
+L112: Multilingual speech-to-speech bridge (gemini-3.5-live-translate-preview) for international client demos.
+L113: Acoustic HUD visualizer telemetry feeding real-time RMS amplitude to cyan holographic ring shaders.
+L114: Visual frame-sampling throttler (max 1 fps when screen/camera share is enabled) preventing bandwidth saturation.
+L115: Graceful voice-to-text fallback automatically switching to SSE text chat if mic permission is denied.
+L116: Spoken acronym & URL verbalization logic pronouncing "CSS", "API", "2026", and prices naturally.
+L117: Silence-timeout nudge logic gently asking if user needs more help or closing idle mic gracefully.
+L118: Multi-speaker briefing cadence logic structuring spoken executive updates cleanly.
+L119: Interrupt-safe state rollback reverting half-spoken unconfirmed UI previews on user interruption.
+L120: Explicit hardware kill-switch logic immediately terminating microphone stream tracks on Mute/Close.
+G. Autonomous Tool Selection, Schema Validation & Resilience (L121–L140)
+L121: Strict FunctionDeclaration parameter validator rejecting missing/malformed tool arguments pre-execution.
+L122: Tool-call loop breaker capping max consecutive tool hops per turn (e.g., max 6 hops) cleanly.
+L123: Circuit-breaker state machine disabling flaky external tools temporarily after consecutive failures.
+L124: Idempotency-key deduplication preventing double inquiry writes or duplicate notifications on retry.
+L125: Timeout-bounded Promise wrapper ensuring slow sub-tools never hang the Express worker.
+L126: Parallel fan-out tool executor running independent read-only lookups concurrently (Promise.allSettled).
+L127: Result payload truncation & summarization preventing massive API dumps from overflowing context.
+L128: Tool-permission policy evaluator checking user tier + action risk level (READ / DRAFT / MUTATE) per call.
+L129: Hybrid server-side + client-UI tool dispatcher cleanly separating backend mutations from frontend navigation intents.
+L130: Structured error recovery feeding clear actionable error hints back to the model so it can self-heal arguments.
+L131: Parameter coercion & canonicalization normalizing dates, phone numbers (+94), and service slugs before execution.
+L132: Audit-span correlation attaching trace IDs across HTTP request → Agent Step → Tool Call → Firestore Write.
+L133: Tool deprecation & version aliasing smoothly upgrading tool signatures without breaking saved prompts.
+L134: Sandbox file-export safety validator checking file size, MIME type, and path traversal before serving.
+L135: Rate-limited external web fetch enforcing per-domain crawl etiquette and size limits.
+L136: Deterministic seed propagation for reproducible benchmark & regression testing across tool chains.
+L137: Dead-letter queue logger recording failed background agent jobs cleanly for admin review.
+L138: Dependency health pre-check skipping unavailable sub-services gracefully instead of crashing the response.
+L139: Read-after-write verification confirming Firestore/DB writes match expected invariants.
+L140: Resource cleanup finalizer guaranteeing open streams, timers, and sandbox handles always dispose on abort.
+H. Client Lead Qualification, Scoping & Conversion Logic (L141–L160)
+L141: BANT-style conversational lead qualifier (Business goal, Timeline, Feature scope, Contact channel).
+L142: Automatic blueprint recommender mapping visitor industry to the best 2–3 out of 50 RavanaTek conceptual demos.
+L143: Service-tier classifier distinguishing Business Website vs. E-Commerce vs. Booking Web App vs. Speed Fix.
+L144: Instant scope-complexity estimator calculating milestone breakdown (Phase 1/2/3) aligned with /terms.
+L145: Frictionless contact-form pre-fill handoff populating #contact-form fields cleanly after visitor confirms.
+L146: WhatsApp smart-brief composer generating a pre-formatted URL-encoded project summary for instant +94 78 847 0610 chat.
+L147: Objection-handling logic explaining RavanaTek's sub-second speed, 100% IP ownership, and 30-day warranty accurately.
+L148: Lead-priority rubric (gemini-decision-1) scoring inbound inquiries (High / Medium / Standard) for admin triage.
+L149: Duplicate-inquiry detector avoiding redundant notifications if the same user submits twice in 5 minutes.
+L150: Interactive ROI & speed-impact calculator framing Core Web Vitals gains in business conversion terms.
+L151: Non-pushy progressive discovery ensuring the bot assists naturally rather than spamming popups.
+L152: Industry-compliance advisor highlighting GDPR/PDPA & SSL/HSTS protections for healthcare/fintech leads.
+L153: Launch-timeline realism logic calibrating delivery estimates against requested feature complexity.
+L154: Redesign diagnostic logic identifying legacy site pain points (slow TTFB, poor mobile scaling, broken SEO).
+L155: Cross-sell suitability detector suggesting Managed Cloud Hosting or SEO audits when genuinely valuable.
+L156: Multilingual client accommodation switching politely to Sinhala or English matching the visitor's choice.
+L157: Abandoned-scope recovery summarizing discussed requirements concisely so visitor can copy or save their brief.
+L158: Verified testimonial/proof matcher referencing real capabilities (EDMS, OCR, 50 live blueprints) accurately.
+L159: Spam & gibberish inquiry filter protecting ravanatek-db from junk submissions before persistence.
+L160: Post-submission confirmation logic providing verified reference ID and clear 24h SLA next steps.
+I. Multi-Agent Swarm Consensus, Delegation & Deadlock Resolution (L161–L180)
+L161: Supervisor-Worker orchestration pattern (J.A.R.V.I.S Lead → Sentinel, Parser, Auditor, Dispatcher sub-agents).
+L162: Typed inter-agent message contract eliminating free-text drift between specialist agents.
+L163: Independent parallel specialist evaluation (Security Agent + SEO Agent + Performance Agent reviewing one blueprint).
+L164: Weighted consensus synthesizer resolving conflicting sub-agent recommendations via explicit scoring criteria.
+L165: Deadlock & ping-pong detector terminating circular agent-to-agent delegation after max 2 handoffs.
+L166: Sub-agent context isolation passing only minimal required task context (least-privilege context sharing).
+L167: Dynamic worker spawning allocating multiple Deep Research or OCR sub-tasks in parallel bursts.
+L168: Real-time proof-of-work step aggregator streaming individual interaction.steps cleanly to the HUD terminal.
+L169: Specialist capability discovery matching subtask tags against active Skill Registry entries dynamically.
+L170: Shared scratchpad blackboard enabling sub-agents to post verified intermediate artifacts cleanly.
+L171: Critic-veto override halting pipeline promotion when Auditor Agent flags a critical security/schema violation.
+L172: Graceful partial-completion synthesizer delivering completed sub-results clearly if one worker times out.
+L173: Role-boundary enforcement preventing Dispatcher Agent from bypassing Auditor sign-off.
+L174: Hierarchical memory merge consolidating specialist findings back into the main J.A.R.V.I.S session transcript.
+L175: Load-balancing scheduler staggering heavy worker calls to avoid bursting API rate limits (429).
+L176: Deterministic state-machine transitions (QUEUED → PLANNING → EXECUTING → AUDITING → DONE / FAILED).
+L177: Sub-agent health watchdog restarting stalled async interactions cleanly.
+L178: Cross-agent terminology alignment guaranteeing unified brand voice in final user output.
+L179: Replayable trace exporter capturing full multi-agent DAG execution for post-mortem debugging.
+L180: Zero-zombie task reaper cancelling orphaned child interactions when parent session terminates.
+J. Observability, Budget Quotas, SLA & Self-Healing Telemetry (L181–L200)
+L181: End-to-end latency breakdown tracking TTFB, thinking time, tool latency, and TTS synthesis time.
+L182: Structured JSON telemetry logger writing Cloud Run-compatible severity/event payloads (NODE_ENV=production).
+L183: Automated model-health canary checking upstream SDK availability and latency thresholds.
+L184: Rolling SLA compliance monitor alerting admin if p95 response latency exceeds target SLA.
+L185: Quota-exhaustion early-warning logic gracefully stepping down optional media enrichment near daily cap.
+L186: Error-taxonomy classifier distinguishing transient network drops from schema or auth configuration errors.
+L187: Zero-silent-fallback enforcement ensuring genuine upstream errors surface clearly instead of faked outputs.
+L188: Deterministic golden-prompt regression harness scoring prompt/rule changes against baseline test cases.
+L189: Real-time active-session counter tracking concurrent WebSockets and SSE streams.
+L190: Automated memory/heap pressure guard bounding in-memory caches via strict LRU eviction (max 1000 entries).
+L191: Drift detector flagging shifts in refusal rates, schema failure rates, or latency anomalies.
+L192: Self-healing WebSocket reconnection backoff with jitter preventing thundering-herd reconnect storms.
+L193: Feature-flag kill switch allowing instant toggle of Live Voice, Image Gen, or Autonomous Sandbox without redeploy.
+L194: Compliance audit trail exporter summarizing GDPR erasure events and access checks cleanly.
+L195: Per-endpoint SLA telemetry feeding real system status into /api/health without leaking secrets.
+L196: Client telemetry beacon (strictly first-party, zero tracking cookies) measuring AudioWorklet underruns.
+L197: Stale-interaction garbage collector pruning expired temporary state older than TTL.
+L198: Cold-start warmer hook minimizing Cloud Run container startup latency on first visitor interaction.
+L199: Deployment smoke-verification gate confirming /api/jarvis/health + CSP headers after every build.
+L200: Continuous improvement feedback tracker logging admin thumbs-up/down ratings into prompt tuning datasets.
+5. Complete Catalog: 200 Super Skills (S001–S200)
+A. Real-Time J.A.R.V.I.S Voice, Speech, Translation & Acoustic HUD Skills (S001–S020)
+S001: Live full-duplex voice conversation via gemini-3.8-live over low-latency WebSockets.
+S002: Complex voice reasoning & multi-step live tool invocation via gemini-3.8-live-extended-thinking.
+S003: Real-time speech-to-text live captioning via gemini-3.5-transcribe-live.
+S004: Real-time bidirectional speech translation (English ↔ Sinhala / Global) via gemini-3.5-live-translate-preview.
+S005: Expressive voice persona synthesis with custom vocal style via gemini-3.8-flash-tts.
+S006: Ultra-fast high-throughput TTS audio playback via gemini-3.8-flash-lite-tts.
+S007: Pre-recorded voice note & meeting audio transcription via gemini-3.5-transcribe.
+S008: Instant voice barge-in interruption and acoustic queue clearing.
+S009: AudioWorklet 16kHz PCM mic capture & 24kHz PCM hardware playback pipeline.
+S010: Reactive cyan holographic J.A.R.V.I.S voice waveform & radar ring animation driver.
+S011: Hands-free voice navigation across deck screens (Home, About, Services, Projects, Contact, AI Lab).
+S012: Voice-driven conceptual blueprint filtering & modal launch.
+S013: Dual-speaker audio podcast / project walkthrough generation (speech_config.speakers).
+S014: Multilingual accent-resilient speech recognition tuning.
+S015: Spoken executive daily standup briefing generator for admin.
+S016: Real-time microphone ambient noise suppression & gain normalization.
+S017: Voice command confirmation chime & tactical HUD sound cues.
+S018: Accessible screen-reader voice narration mode for visually impaired visitors.
+S019: Voice-to-structured-inquiry dictation filling contact fields accurately.
+S020: One-click mute, pause, transcript export, and session reset controls.
+B. Autonomous Software Engineering, Code Audit & Architecture Skills (S021–S040)
+S021: Managed Linux sandbox code execution & prototyping via antigravity-preview-09-2026.
+S022: Deep root-cause debugging & complex algorithm design via gemini-4-carbon.
+S023: Full-stack TypeScript / React / Express API scaffolding via gemini-4-neon.
+S024: System architecture blueprint & data-flow diagram (Mermaid) synthesis.
+S025: Automated responsive CSS layout audit across mobile (360px), tablet, and desktop viewports.
+S026: Core Web Vitals (LCP, INP, CLS) bottleneck analyzer and optimization planner.
+S027: Database schema & Firestore data-model architect (firebase-blueprint.json compatible).
+S028: REST & WebSocket API contract + JSON Schema generator.
+S029: Automated unit/integration test case generator (node:test & Playwright).
+S030: Legacy site migration & speed-fix engineering roadmap builder.
+S031: Progressive Web App (PWA) & offline caching strategy designer.
+S032: Dependency health, bundle-weight & tree-shaking auditor.
+S033: Accessibility (WCAG 2.2 AA, ARIA, keyboard focus, contrast) inspector & patch drafter.
+S034: Regex, parser & deterministic sanitization utility builder.
+S035: Multi-file refactoring impact & blast-radius analyzer.
+S036: Custom client agent builder orchestration via ai.agents.create.
+S037: Zero-downtime deployment & rollback checklist generator.
+S038: Webhook signature verification & idempotent integration designer.
+S039: Performance load-budget & edge-caching header optimizer.
+S040: Technical PR review & code quality rubric scoring (gemini-decision-1).
+C. Cybersecurity, CSP/XSS Auditing & Threat-Hunting Skills (S041–S060)
+S041: Automated Content-Security-Policy (CSP Level 3) strictness auditor & directive generator.
+S042: DOM XSS sink & unsafe HTML injection pattern hunter across JS/HTML bundles.
+S043: Prototype-pollution payload scanner for Express JSON APIs & localStorage parsers.
+S044: Cloud Firestore Rules (firestore.rules) Dirty-Dozen vulnerability & RBAC auditor.
+S045: HTTP security header grading (HSTS, CORP, COOP, Permissions-Policy, X-Content-Type-Options).
+S046: Public build & static asset leak scanner ensuring zero .env, .rules, or DB JSON exposure.
+S047: CSRF, CORS & Origin boundary validator across API microservices.
+S048: SSRF & open-redirect URL validator protecting proxy and redirect handlers.
+S049: Rate-limiting & DDoS abuse threshold calibrator.
+S050: Prompt-injection & jailbreak red-team stress-tester for AI endpoints.
+S051: Sensitive PII & credential leak scanner across logs, DOM, and responses.
+S052: RFC 9116 security.txt & Responsible Disclosure posture compliance checker.
+S053: Client-side iframe sandbox & referrerpolicy isolation auditor.
+S054: GDPR, CCPA & Sri Lanka PDPA technical compliance gap analyzer.
+S055: Dependency CVE risk triage & upgrade path recommender.
+S056: Admin session-hijack & JWT/Firebase ID-token verification auditor.
+S057: Error-response information disclosure inspector (preventing stack trace leaks).
+S058: Vendor Risk Assessment Questionnaire (VRAQ) automated technical responder.
+S059: Real-time anomaly & brute-force summary reporter for admin.
+S060: Security PoC verification test-script synthesizer.
+D. Portfolio Concierge, 50-Blueprint Matching & Demo Advisor Skills (S061–S080)
+S061: Semantic instant search across all 50 RavanaTek conceptual blueprints via gemini-embedding-2.
+S062: Industry-to-blueprint precision matching (Bakery, Real Estate, Clinic, SaaS, Luxury Hotel, etc.).
+S063: Side-by-side blueprint feature & UX comparison matrix generator.
+S064: Live interactive preview launcher opening #gallery-preview-modal safely for selected demos.
+S065: Device simulator controller switching preview mode (mobile / tablet / desktop) on request.
+S066: Custom adaptation planner explaining how a chosen blueprint customizes to the client's brand.
+S067: Service selector recommender mapping needs to exact 6 RavanaTek service tiers.
+S068: Founder & credentials brief summarizing Shanthapriya Silva's engineering experience accurately.
+S069: Technical stack explainer detailing speed, responsiveness, and security advantages without jargon.
+S070: Live deck screen navigator transitioning cleanly between Home, About, Services, Projects, Contact, and AI Lab.
+S071: Direct archive deep-link generator (/projects#preview=<id>) for sharing specific demos.
+S072: E-commerce capability walkthrough (catalogs, carts, payment gateway readiness, WhatsApp checkout).
+S073: Booking & web-app workflow explainer (dashboards, reservations, portals, databases).
+S074: Website redesign speed-audit teaser for visitors with slow legacy sites.
+S075: Managed cloud hosting & uptime SLA explainer.
+S076: Interactive Q&A grounded strictly in verified portfolio capabilities.
+S077: Custom feature feasibility pre-screener for niche client requests.
+S078: Visual similarity recommender ("Show me more minimal luxury designs like this one").
+S079: Visitor bookmark & shortlist builder saving favorite blueprints in localStorage.
+S080: Guided onboarding tour introducing RavanaTek capabilities in 30 seconds.
+E. EDMS, Cognitive OCR & ISO QA/QC Automation Skills (S081–S100)
+S081: Multimodal document classification & entity extraction across engineering submittals, invoices, and NCRs.
+S082: Automated ISO 9001:2015 compliant file-naming normalization (RT-EDMS_* convention).
+S083: Construction/MEP submittal approval code extractor (CODE 1, CODE 2, CODE 3).
+S084: PO-to-Invoice 3-way line-item variance & discrepancy detector.
+S085: Non-Conformance Report (NCR) root-cause & corrective action drafter.
+S086: Document revision delta comparator highlighting engineering changes between Rev 01 and Rev 03.
+S087: Automated cloud folder path taxonomy mapper (/Google_Cloud/EDMS/...).
+S088: Contract clause & SLA obligation extractor with risk highlighting.
+S089: Transmittal cover-sheet structured JSON & Markdown generator.
+S090: Technical submittal completeness checklist verifier before client submission.
+S091: Vendor compliance certificate expiry tracker & renewal alerter.
+S092: Multi-page PDF/image table & spec-sheet parser via Gemini multimodal vision.
+S093: QA/QC inspection sign-off audit log synthesizer.
+S094: Batch document triage pipeline prioritizing urgent safety/NCR items first.
+S095: Optical confidence scorer flagging low-clarity scans for human review.
+S096: Multilingual document metadata translation (Arabic/Sinhala/English engineering notices).
+S097: Drawing/blueprint stamp & revision block reader.
+S098: Material Delivery Note vs. Invoice quantity reconciliation check.
+S099: Archival retention tagging aligning EDMS records with corporate retention policies.
+S100: Interactive EDMS live simulation runner connecting #ai-lab pipeline UI to real Gemini extraction.
+F. Deep Research, Market Intelligence & SEO/GEO Skills (S101–S120)
+S101: Multi-step autonomous Deep Research reports via deep-research-preview-04-2026 / deep-research-max.
+S102: Live web-grounded fact & trend verification via google_search tool.
+S103: Live competitor website UX, messaging & speed positioning analyzer via url_context.
+S104: Technical SEO & Schema.org JSON-LD (@graph) generator and validator.
+S105: OpenGraph & X/Twitter social share card optimizer.
+S106: robots.txt & sitemap.xml crawl-budget & indexability auditor.
+S107: Keyword cluster & search-intent content strategist for client industries.
+S108: Generative Engine Optimization (GEO / AI search citation) copy enhancer.
+S109: Local SEO & Google Maps business profile strategist (googleMaps grounding).
+S110: Industry benchmark synthesizer (conversion rates, SaaS pricing models, UX trends).
+S111: Technology stack due-diligence comparison matrix (Next.js vs Astro vs Vite, Firebase vs Postgres).
+S112: Academic/technical whitepaper summarizer with verified source citations.
+S113: Client niche market-entry opportunity scanner (Sri Lanka, UAE/GCC, Global).
+S114: Landing-page headline & CTA conversion copywriter (zero-cliché, Silicon Valley clarity).
+S115: Multi-region localization & hreflang SEO strategist.
+S116: Content readability & semantic HTML heading hierarchy (H1–H3) auditor.
+S117: E-commerce product description & rich-snippet (Product Schema) batch generator.
+S118: FAQ Schema (FAQPage) generator grounded in real user objections.
+S119: Weekly AI & web engineering trend briefing compiler for RavanaTek's Tech Radar.
+S120: Competitive differentiation battlecard builder for sales calls.
+G. Client CRM, Lead Scoring & Proposal Automation Skills (S121–S140)
+S121: Real-time inbound inquiry enrichment summarizing raw client notes into crisp architectural briefs.
+S122: Calibrated lead-quality & urgency scoring via gemini-decision-1.
+S123: Automated tailored Project Scope Document drafter aligned with RavanaTek's /terms.
+S124: Milestone billing schedule generator (Phase 1 Deposit / Phase 2 Dev / Phase 3 Launch).
+S125: Personalized WhatsApp follow-up message drafter (friendly, sharp, high-conversion).
+S126: Personalized email proposal cover-letter composer (pending admin approval before send).
+S127: Client discovery-call question generator tailored to client's industry.
+S128: Inquiry status triage assistant (new → reviewed → archived) inside Tier-2 admin panel.
+S129: SOW (Statement of Work) & change-request addendum drafter.
+S130: Budget-to-feature trade-off advisor helping clients phase MVP vs. Phase 2 features.
+S131: Risk & assumption register generator for fixed-price software proposals.
+S132: Client onboarding welcome pack & asset-collection checklist generator.
+S133: Post-launch 30-day warranty tracking & handover documentation generator.
+S134: Lead source attribution & conversion funnel analytics summarizer.
+S135: Win/loss deal retrospective analyzer identifying winning proposal patterns.
+S136: Multi-currency quote formatter (LKR / USD / AED / GBP transparent breakdown).
+S137: Contract IP-ownership & timeline clarity explainer.
+S138: Automated follow-up reminder scheduler for stalled warm leads.
+S139: Client feedback & testimonial request drafter upon project completion.
+S140: CRM lead search & natural-language pipeline query ("Show unreviewed e-commerce leads this month").
+H. Cloud Infrastructure, Firebase & Database Operations Skills (S141–S160)
+S141: Cloud Firestore (ravanatek-db) admin health & query inspector.
+S142: Firebase Hosting cache-header & rewrite configuration auditor.
+S143: Cloud Run cold-start, memory & concurrency tuning advisor.
+S144: public-build allowlist parity & build-integrity verifier (scripts/build-public.mjs).
+S145: Server API health & persistence status summarizer (/api/health).
+S146: Backup & retention policy verifier tracking 12-month data purge compliance.
+S147: DNS, SSL/TLS & custom domain troubleshooting assistant.
+S148: Cloud Logging error-spike summarizer diagnosing Express 5xx or Firestore permission denials.
+S149: Environment variable & secret hygiene checklist auditor (zero client exposure).
+S150: GitHub Actions CI/CD workflow diagnostics & failure explainer.
+S151: Database index & composite query planner preventing Firestore missing-index errors.
+S152: Edge CDN compression (Gzip/Brotli) & asset cache-busting (?v=...) auditor.
+S153: Docker / Cloud Run container footprint minimizer.
+S154: Uptime & synthetic probe alert triager.
+S155: Storage quota & bandwidth cost forecaster.
+S156: Multi-environment parity checker (server.js vs server.ts vs firebase.json).
+S157: Zero-downtime schema migration planner for Firestore document upgrades.
+S158: Rate-limit tuning simulator under simulated traffic spikes.
+S159: Service-account IAM least-privilege scope reviewer.
+S160: Automated post-deploy verification checklist runner.
+I. Multimodal Media Generation & Creative Studio Skills (S161–S180)
+S161: Bespoke hero banners, UI concept art & brand visuals via gemini-nano-banana-2.1 (up to 4K).
+S162: Fast iterative UI mockup & icon concepting via gemini-3.1-flash-lite-image.
+S163: Pro-grade image editing & background/lighting refinement via gemini-3-pro-image.
+S164: Interactive promo/concept motion video generation & extension via gemini-omni-1.2-flash.
+S165: Real-time interactive 3D-like concept world prototypes via genie-4 Live Interactions (WebRTC).
+S166: Custom brand ambient soundtrack / sonic branding clips via lyria-3-clip-preview.
+S167: Full-length studio audio score generation via lyria-3-pro-preview.
+S168: Screenshot-to-UX-critique visual inspector analyzing uploaded client site screenshots.
+S169: Wireframe-sketch-to-HTML/Tailwind layout blueprint converter.
+S170: Social OG card (1376x768) & PWA icon suite composition advisor.
+S171: Color-palette & contrast-ratio (WCAG) generator aligned with client brand assets.
+S172: Product photography enhancement & clean studio isolation for e-commerce clients.
+S173: Interactive visual moodboard assembler during client discovery.
+S174: Video storyboard & script generator for product launch reels.
+S175: Image alt-text & SEO filename generator for accessibility & image search.
+S176: WebP/AVIF asset budget & responsive srcset sizing planner.
+S177: Typography pairing recommender matching display/body/mono fonts cleanly.
+S178: Bento-grid & card layout visual balance analyzer.
+S179: Dark-mode / cyberpunk / minimalist theme token generator.
+S180: Interactive AI Lab showcase asset exporter for live client pitches.
+J. Executive Productivity, Workflow Automation & Co-Pilot Skills (S181–S200)
+S181: Morning executive briefing synthesizing new leads, security status, and active project milestones.
+S182: Meeting transcript → Structured action items, owners, and deadlines converter.
+S183: ATS CV & executive portfolio live optimizer inside #ai-lab (CV Editor integration).
+S184: Technical presentation & pitch-deck outline builder tailored to enterprise buyers.
+S185: Automated SOP (Standard Operating Procedure) & client handover guide writer.
+S186: Natural-language task & sprint backlog prioritizer (ICE / RICE scoring).
+S187: Cross-timezone global client scheduling & communication assistant.
+S188: Bug-report-to-reproduction-steps organizer for incoming client support tickets.
+S189: Release-notes & client progress update synthesizer (jargon-free weekly digests).
+S190: Automated LinkedIn / X / Case-Study technical post drafter from finished projects.
+S191: Voice-dictated quick architecture memo & snippet saver (admin only).
+S192: Multi-step workflow macro runner chaining Research → Spec → Estimate → Draft Email in one command.
+S193: RFP / Government & Enterprise Tender compliance matrix extractor.
+S194: Knowledge-base & FAQ continuous auto-updater from recurring client questions.
+S195: Decision-log recorder capturing architectural trade-offs (ADR markdown format).
+S196: Quick Sinhala ↔ English business correspondence translator preserving professional tone.
+S197: Deep-focus distraction-free command mode inside #ai-lab HUD.
+S198: Client training video script & interactive walkthrough prompt builder.
+S199: End-of-week engineering KPI & pipeline health digest generator.
+S200: Self-auditing J.A.R.V.I.S diagnostics command ("Run full portfolio, SEO, Security & DB readiness check").
+Sudda, me report eka sampurna version eka jarvis_feasibility_report.md artifact eka vidihath save karala thiyenne. Oya me plan eka balala "hadamu" kiyala confirm kalama (Phase 1 indan ho sampurnayenma), api paid API setup flow eka open karala real code implementation eka patan gamu!
