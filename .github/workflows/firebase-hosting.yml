@@ -28,11 +28,24 @@ env:
 
 jobs:
   ci_build_and_test:
+    outputs:
+      static_only: ${{ steps.release_scope.outputs.static_only }}
     name: CI Lint, Security Tests & Allowlist Build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Identify homepage-only updates
+        id: release_scope
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "push" && -n "$BEFORE_SHA" ]] && git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null && [[ "$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA")" == "index.html" ]]; then
+            echo "static_only=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Set up Node.js 24
         uses: actions/setup-node@v4
@@ -64,7 +77,7 @@ jobs:
           retention-days: 3
 
   deploy_cloud_run:
-    if: ${{ !inputs.hosting_only }}
+    if: ${{ !inputs.hosting_only && needs.ci_build_and_test.outputs.static_only != 'true' }}
     name: Deploy Cloud Run Backend (ravanatek-backend)
     needs: ci_build_and_test
     runs-on: ubuntu-latest
@@ -127,7 +140,7 @@ jobs:
   deploy_firebase:
     name: Deploy Firebase Hosting (Site ravanatek only)
     needs: [ci_build_and_test, deploy_cloud_run]
-    if: ${{ !cancelled() && needs.ci_build_and_test.result == 'success' && (needs.deploy_cloud_run.result == 'success' || (inputs.hosting_only && needs.deploy_cloud_run.result == 'skipped')) }}
+    if: ${{ !cancelled() && needs.ci_build_and_test.result == 'success' && (needs.deploy_cloud_run.result == 'success' || ((inputs.hosting_only || needs.ci_build_and_test.outputs.static_only == 'true') && needs.deploy_cloud_run.result == 'skipped')) }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -180,7 +193,7 @@ jobs:
           fi
 
       - name: Deploy Firestore Rules (ravanatek-db ONLY - Opt-in via DEPLOY_FIRESTORE_RULES=true)
-        if: ${{ !inputs.hosting_only && vars.DEPLOY_FIRESTORE_RULES == 'true' }}
+        if: ${{ !inputs.hosting_only && needs.ci_build_and_test.outputs.static_only != 'true' && vars.DEPLOY_FIRESTORE_RULES == 'true' }}
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
         run: |
