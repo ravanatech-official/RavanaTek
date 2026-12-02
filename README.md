@@ -2,7 +2,9 @@
 ### Web, Software & AI Development
 **By Shanthapriya Silva**
 
-Engineering intelligent digital experiences, resilient software architectures, and AI-driven solutions for the future.
+We build business websites, online stores and booking systems. If you are planning a launch or redesign, use our free five-question brief to decide what your customers need and what to build first.
+
+**[Get the free website planner](docs/website-project-brief.md)** · [View our portfolio](https://ravanatek.web.app/) · [Request a quote](https://ravanatek.web.app/contact?utm_source=github&utm_medium=referral&utm_campaign=website_brief)
 
 ---
 
@@ -26,9 +28,9 @@ Engineering intelligent digital experiences, resilient software architectures, a
 
 ### Verified Networks
 - **GitHub**: [github.com/ravanatech-official](https://github.com/ravanatech-official)
-- **LinkedIn**: [linkedin.com/company/ravanatech-official](https://linkedin.com/company/ravanatech-official)
-- **Facebook**: [facebook.com/ravanatech-official](https://facebook.com/ravanatech-official)
-- **Instagram**: [instagram.com/ravanatech-official](https://instagram.com/ravanatech-official)
+- **LinkedIn**: [linkedin.com/in/plaasssilvaofficial](https://linkedin.com/in/plaasssilvaofficial)
+- **Facebook**: [facebook.com/RavanaTechOfficial](https://facebook.com/RavanaTechOfficial)
+- **Instagram**: [instagram.com/ravanatechofficial](https://instagram.com/ravanatechofficial)
 - **YouTube**: [youtube.com/@ravanatech-official](https://youtube.com/@ravanatech-official)
 
 © 2026 RAVANA TECH. ALL RIGHTS RESERVED.
