@@ -149,3 +149,52 @@ test('success renders customer text literally and the WhatsApp handoff keeps the
     assert.match(decodeURIComponent(link.href), /<img src=x onerror=alert\(1\)>/);
     assert.equal(link.rel, 'noopener noreferrer');
 });
+
+test('honeypot trap stops submission without contacting persistence and optional qualification fields forward cleanly', async () => {
+    let calls = 0;
+    let captured = null;
+    const allIds = ['sender-name', 'sender-email', 'sender-system', 'sender-message', 'sender-company', 'sender-budget', 'sender-timeline', 'sender-website'];
+    const map = new Map([
+        ['sender-name', element('Founder')],
+        ['sender-email', element('founder@acme.io')],
+        ['sender-system', element('E-Commerce Store')],
+        ['sender-message', element('Need global storefront build.')],
+        ['sender-company', element('Acme Global')],
+        ['sender-budget', element('$1,500 - $3,000')],
+        ['sender-timeline', element('2-3 Weeks')],
+        ['sender-website', element('https://spam-bot.invalid')],
+    ]);
+    const button = element();
+    const feedback = element();
+    const form = {
+        resetCount: 0, listeners: [], attributes: new Map(),
+        ownerDocument: { createElement: () => element() },
+        querySelector(selector) {
+            if (selector.startsWith('#')) {
+                const id = selector.slice(1);
+                return allIds.includes(id) ? map.get(id) : null;
+            }
+            return button;
+        },
+        addEventListener(name, handler) { this.listeners.push({ name, handler }); },
+        checkValidity() { return true; }, reportValidity() {},
+        setAttribute(key, value) { this.attributes.set(key, value); },
+        reset() { this.resetCount += 1; for (const el of map.values()) el.value = ''; },
+    };
+    const submit = bindContactForm(form, feedback, {
+        saveInquiry: async (payload) => { calls += 1; captured = payload; return { success: true, id: 'qual-ref' }; },
+    });
+
+    await submit({ preventDefault() {} });
+    assert.equal(calls, 0);
+    assert.match(feedback.className, /error/);
+
+    map.get('sender-website').value = '';
+    await submit({ preventDefault() {} });
+    assert.equal(calls, 1);
+    assert.equal(captured.company, 'Acme Global');
+    assert.equal(captured.budget, '$1,500 - $3,000');
+    assert.equal(captured.timeline, '2-3 Weeks');
+    assert.equal(captured.leadType, 'project_inquiry');
+    assert.match(feedback.className, /success/);
+});

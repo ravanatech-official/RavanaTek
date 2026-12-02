@@ -10,11 +10,15 @@
 2. **Document ID Hygiene**: All document IDs (`{inquiryId}`, `{adminId}`) must satisfy `isValidId(id)` (`1..128` chars, `^[A-Za-z0-9_-]+$`), blocking slash injection, path traversal, and oversized key abuse.
 3. **Public Lead Intake (`/inquiries/{inquiryId}`)**:
    - **PII Protection**: Unauthenticated and non-admin callers can **never** `get`, `list`, `update`, or `delete` inquiries.
-   - **Strict Key Allowlist**: `create` accepts ONLY `name`, `email`, `system`, `message`, `createdAt`, `clientTimestamp`, `source`, `status` (`hasOnly` + `hasAll`).
+   - **Strict Key Allowlist**: `create` accepts ONLY `name`, `email`, `system`, `company`, `budget`, `timeline`, `leadType`, `message`, `createdAt`, `clientTimestamp`, `source`, `status` (`hasOnly` + `hasAll`).
    - **Field Bounds & Formats**:
      - `name`: string, `1..200` chars
      - `email`: string, `5..200` chars, strict RFC-safe regex `^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$` (disallows whitespace, newlines, header injection)
      - `system` (optional): string, `1..200` chars
+     - `company` (optional): string, `1..160` chars
+     - `budget` (optional): string, `1..80` chars
+     - `timeline` (optional): string, `1..80` chars
+     - `leadType` (optional): enum `'project_inquiry' | 'architecture_blueprint' | 'speed_audit'`
      - `message`: string, `1..5000` chars
      - `source` (optional): string matching `^[a-z0-9_:-]{1,64}$`
      - `clientTimestamp` (optional): ISO-8601 UTC timestamp matching `^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$`, max `32` chars
@@ -24,7 +28,7 @@
 4. **Admin RBAC & Audit Immutability (`/admins/{adminId}` & Admin Triage)**:
    - `/admins/{adminId}` has `allow write: if false;` (admins can only be provisioned out-of-band via Firebase Admin SDK / Console, blocking client-side privilege escalation).
    - `isVerifiedAdmin()` requires `request.auth != null && request.auth.token.email_verified == true` and an existing `/admins/$(request.auth.uid)` record with `role == 'admin'`.
-   - Verified admins can read inquiries and transition ONLY `status` (`'new' | 'reviewed' | 'archived'`) + `updatedAt == request.time`. Core submission fields (`name`, `email`, `system`, `message`, `createdAt`, `source`, `clientTimestamp`) are strictly immutable.
+   - Verified admins can read inquiries and transition ONLY `status` (`'new' | 'reviewed' | 'archived'`) + `updatedAt == request.time`. Core submission fields (`name`, `email`, `system`, `company`, `budget`, `timeline`, `leadType`, `message`, `createdAt`, `source`, `clientTimestamp`) are strictly immutable.
    - Client-side `delete` on `/inquiries/{inquiryId}` and `/admins/{adminId}` is unconditionally `false`.
 
 ## 3. Dirty Dozen Attack Verification Vectors

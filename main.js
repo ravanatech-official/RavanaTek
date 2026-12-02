@@ -75,6 +75,10 @@ function isAnyModalOpen() {
     if (cvEditorModal && cvEditorModal.classList.contains('active')) {
         return true;
     }
+    const blueprintModal = document.getElementById('blueprint-modal');
+    if (blueprintModal && blueprintModal.classList.contains('active')) {
+        return true;
+    }
     const openDialog = document.querySelector('dialog[open]');
     return Boolean(openDialog);
 }
@@ -406,9 +410,9 @@ window.addEventListener('keydown', (e) => {
 // Unified Deck Gesture & Wheel Engine (1 scroll = 1 screen, 5 scrolls = 5 screens; preserves inner scroll, pinch zoom, modals & inputs)
 (function initDeckScrollAndSwipeEngine() {
     const EXCLUDED_GESTURE_SELECTOR =
-        'input, textarea, select, option, [contenteditable="true"], dialog, [role="dialog"], .gallery-preview-modal, .cv-editor-modal, iframe, .doc-scanner-viewport, .mdr-table-responsive, [data-no-deck-swipe]';
+        'input, textarea, select, option, [contenteditable="true"], dialog, [role="dialog"], .gallery-preview-modal, .cv-editor-modal, .blueprint-modal, iframe, .doc-scanner-viewport, .mdr-table-responsive, [data-no-deck-swipe]';
     const EXCLUDED_WHEEL_SELECTOR =
-        'textarea, select, option, [contenteditable="true"], dialog, [role="dialog"], .gallery-preview-modal, .cv-editor-modal, iframe, .doc-scanner-viewport, .mdr-table-responsive, [data-no-deck-swipe]';
+        'textarea, select, option, [contenteditable="true"], dialog, [role="dialog"], .gallery-preview-modal, .cv-editor-modal, .blueprint-modal, iframe, .doc-scanner-viewport, .mdr-table-responsive, [data-no-deck-swipe]';
 
     let gesture = null;
     const activePointers = new Set();
@@ -2046,31 +2050,36 @@ Contact: ${rawProfile.email} | WhatsApp: ${rawProfile.phone}`;
     if (formRealCv) {
         formRealCv.addEventListener('submit', (e) => {
             e.preventDefault();
-            const nameVal = document.getElementById('cv-input-name').value.trim();
-            const phoneVal = document.getElementById('cv-input-phone').value.trim();
-            const emailVal = document.getElementById('cv-input-email').value.trim();
-            const locVal = document.getElementById('cv-input-location').value.trim();
-            const titleVal = document.getElementById('cv-input-title').value.trim();
-            const profileVal = document.getElementById('cv-input-profile').value.trim();
-            const expVal = document.getElementById('cv-input-experience').value.trim();
-            const eduVal = document.getElementById('cv-input-education').value.trim();
-            const skillsVal = document.getElementById('cv-input-skills').value.trim();
-            const rawVal = document.getElementById('cv-input-raw').value.trim();
+            const cleanField = (id, maxLen) => String(document.getElementById(id)?.value || '')
+                .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+                .trim()
+                .slice(0, maxLen);
+
+            const nameVal = cleanField('cv-input-name', 120);
+            const phoneVal = cleanField('cv-input-phone', 40);
+            const emailVal = cleanField('cv-input-email', 160).replace(/\s+/g, '');
+            const locVal = cleanField('cv-input-location', 160);
+            const titleVal = cleanField('cv-input-title', 160);
+            const profileVal = cleanField('cv-input-profile', 2000);
+            const expVal = cleanField('cv-input-experience', 4000);
+            const eduVal = cleanField('cv-input-education', 2000);
+            const skillsVal = cleanField('cv-input-skills', 2000);
+            const rawVal = cleanField('cv-input-raw', 8000);
 
             if (nameVal) userProfile.name = nameVal;
             if (phoneVal) userProfile.phone = phoneVal;
-            if (emailVal) userProfile.email = emailVal;
+            if (emailVal && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) userProfile.email = emailVal;
             if (locVal) userProfile.location = locVal;
             if (titleVal) userProfile.title = titleVal;
             if (profileVal) userProfile.profile = profileVal;
             if (expVal) userProfile.experience = expVal;
-            if (eduVal) userProfile.education = eduVal.split('\n').filter(Boolean);
-            if (skillsVal) userProfile.skills = skillsVal.split('\n').filter(Boolean);
+            if (eduVal) userProfile.education = eduVal.split('\n').filter(Boolean).slice(0, 12);
+            if (skillsVal) userProfile.skills = skillsVal.split('\n').filter(Boolean).slice(0, 16);
             userProfile.rawCv = rawVal;
 
             try {
                 localStorage.setItem('ravana_user_real_cv', JSON.stringify(userProfile));
-            } catch (err) {}
+            } catch (_err) {}
 
             activeCvTemplates = buildCvTemplates(userProfile);
             renderCvView(activeCvKey);

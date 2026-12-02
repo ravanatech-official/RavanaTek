@@ -45,6 +45,8 @@ test('firestore.rules enforces fail-closed zero-trust baseline and Dirty Dozen i
   // Schema & type/bounds enforcement
   assert.match(rules, /incoming\(\)\.keys\(\)\.hasOnly\(/);
   assert.match(rules, /incoming\(\)\.keys\(\)\.hasAll\(/);
+  assert.match(rules, /'company',\s*'budget',\s*'timeline',\s*'leadType'/);
+  assert.match(rules, /incoming\(\)\.leadType\s+in\s+\['project_inquiry',\s*'architecture_blueprint',\s*'speed_audit'\]/);
   assert.match(rules, /incoming\(\)\.status\s*==\s*'new'/);
   assert.match(rules, /incoming\(\)\.createdAt\s*==\s*request\.time/);
   assert.match(rules, /incoming\(\)\.diff\(existing\(\)\)\.affectedKeys\(\)\.hasOnly\(\['status',\s*'updatedAt'\]\)/);

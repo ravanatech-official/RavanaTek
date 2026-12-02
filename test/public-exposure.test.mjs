@@ -217,7 +217,7 @@ test('public build contains only public site and demo files', async () => {
   for (const required of [
     'index.html', 'projects.html', 'services.html', 'styles.css', 'main.js',
     'manifest.webmanifest', 'ravana.webp', 'assets/js/gallery.js', 'assets/js/contact-form.js',
-    'assets/js/archive-nav.js', 'assets/js/services-deck.js',
+    'assets/js/archive-nav.js', 'assets/js/services-deck.js', 'assets/js/lead-magnet.js',
     'assets/img/image_01_opt.webp', 'work1.jpg',
     'assets/img/ravana_tech_logo_1792581937150.jpg',
   ]) assert.ok(files.includes(required), `missing public file: ${required}`);
@@ -475,6 +475,39 @@ test('security headers, strict CSP, prototype-pollution guards, and API input ch
           JSON.stringify({ name: 'A', email: 'a@b.com', message: 'Hi' })
         );
         assert.equal(evilOrigin.status, 403);
+
+        const honeypotRes = await request(server, 'POST', '/api/inquiry', {
+          name: 'Bot',
+          email: 'bot@example.invalid',
+          message: 'Automated spam',
+          company_website: 'https://spam.invalid',
+        });
+        assert.equal(honeypotRes.status, 400);
+
+        const badLeadType = await request(server, 'POST', '/api/inquiry', {
+          name: 'User',
+          email: 'user@example.invalid',
+          message: 'Test',
+          leadType: 'admin_override',
+        });
+        assert.equal(badLeadType.status, 400);
+
+        const qualified = await request(server, 'POST', '/api/inquiry', {
+          name: 'International Client',
+          email: 'founder@company.io',
+          service: 'Architecture Blueprint',
+          company: 'Northstar Labs',
+          budget: '$3,000 - $8,000',
+          timeline: '14-21 Days',
+          leadType: 'architecture_blueprint',
+          message: 'Looking for headless commerce build.',
+        });
+        assert.equal(qualified.status, 200);
+        const qualifiedReceipt = JSON.parse(qualified.text);
+        const store = JSON.parse(await readFile(server.databaseFile, 'utf8'));
+        const saved = store.inquiries.find((record) => record.id === qualifiedReceipt.leadId);
+        assert.equal(saved.company, 'Northstar Labs');
+        assert.equal(saved.leadType, 'architecture_blueprint');
       });
     });
   }

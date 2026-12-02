@@ -57,7 +57,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
         <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-        <link rel="preload" href="styles.css?v=2.5.0" as="style">
+        <link rel="preload" href="styles.css?v=2.6.0" as="style">
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
         <link rel="preload" as="image" href="assets/img/image_01_mobile.webp" type="image/webp" media="(max-width: 640px)" fetchpriority="high">
         <link rel="preload" as="image" href="assets/img/image_01_opt.webp" type="image/webp" media="(min-width: 641px)" fetchpriority="high">
@@ -85,7 +85,7 @@
                 "width": 1376,
                 "height": 768
               },
-              "description": "Ravana Tech is a web engineering studio crafting sub-second websites, e-commerce stores, custom web applications, and AI automation systems.",
+              "description": "Ravana Tech is an international web engineering & AI studio crafting sub-second websites, e-commerce stores, custom web applications, and workflow automation systems.",
               "priceRange": "$$",
               "areaServed": "Worldwide",
               "founder": {
@@ -120,8 +120,8 @@
                 "availableLanguage": ["English", "Sinhala"]
               },
               "sameAs": [
-                "https://www.facebook.com/RavanaTechOfficial/",
-                "https://www.instagram.com/ravanatechofficial/",
+                "https://facebook.com/ravanatech-official",
+                "https://instagram.com/ravanatech-official",
                 "https://github.com/ravanatech-official",
                 "https://wa.me/94788470610"
               ]
@@ -168,23 +168,23 @@
                   "name": "What web solutions does Ravana Tech build?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Ravana Tech builds high-speed business websites, e-commerce online stores, conversion landing pages, custom booking web applications, website speed redesigns, and managed cloud hosting."
+                    "text": "Ravana Tech builds high-speed business websites, multi-currency e-commerce stores, conversion landing funnels, custom booking web apps, speed optimization redesigns, and AI workflow automation."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "How fast do Ravana Tech websites load?",
+                  "name": "Does Ravana Tech work with international clients and provide full code ownership?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Every Ravana Tech platform is engineered for sub-second loading with global CDN edge caching, optimized WebP imagery, clean code, and 90+ Google PageSpeed benchmarks."
+                    "text": "Yes. We serve clients across the US, UK, Europe, UAE, and APAC on fixed milestone schedules with 100% source code and intellectual property transfer plus a 30-day post-launch warranty."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "How can I preview Ravana Tech design capabilities before ordering?",
+                  "name": "How can I get a custom architecture blueprint and price estimate before committing?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "You can inspect 50 interactive conceptual web blueprints live across MacBook Pro, iPad Pro, and iPhone viewports in our Project Showcase archive at ravanatek.web.app/projects."
+                    "text": "You can run our 60-second interactive Architecture Blueprint diagnostic directly on the homepage or browse 50 interactive conceptual prototypes at ravanatek.web.app/projects."
                   }
                 }
               ]
@@ -197,7 +197,7 @@
         <link href="https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css" rel="stylesheet">
 
         <!-- ===== STYLESHEET ===== -->
-        <link rel="stylesheet" href="styles.css?v=2.5.0">
+        <link rel="stylesheet" href="styles.css?v=2.6.0">
 
         <!-- ===== FIREBASE IMPORT MAP ===== -->
         <script type="importmap">
@@ -255,17 +255,21 @@
                         </h1>
 
                         <div class="home__specialties">
-                            WEBSITES • ONLINE STORES • WEB SOLUTIONS
+                            HIGH-CONVERSION WEB SYSTEMS · E-COMMERCE · AI AUTOMATION
                         </div>
 
                         <p class="home__description">
-                            We build high-performance websites, online stores, and digital solutions that grow your business. Sub-second speed, clean modern design, and zero technical jargon.
+                            Sub-second websites, global online stores, and AI automation systems engineered for ambitious brands—shipped in 14–21 days with 100% source code ownership.
                         </p>
 
                         <div class="home__cta-group">
-                            <a href="/contact" data-target="contact" class="button">
-                                <i class='bx bx-rocket'></i>
-                                FREE BRIEF &amp; QUOTE
+                            <button type="button" id="btn-open-blueprint" class="button" data-open-blueprint="business_flagship">
+                                <i class='bx bx-chip' aria-hidden="true"></i>
+                                GET FREE ARCHITECTURE AUDIT
+                            </button>
+                            <a href="/contact" data-target="contact" class="button button-outline">
+                                <i class='bx bx-rocket' aria-hidden="true"></i>
+                                START YOUR PROJECT
                             </a>
                             <!-- Preserved in code & 100% hidden from rendering:
                             <a href="/ai-lab" data-target="ai-lab" id="home-cta-ai-lab" class="button button-outline" style="border-color: var(--rt-cyan-bright); color: var(--rt-cyan-bright);">
@@ -273,22 +277,29 @@
                                 AI &amp; AUTOMATION LAB
                             </a>
                             -->
-                            <a href="https://wa.me/94788470610?text=Hi%20Ravana%20Tech%2C%20I%20would%20like%20a%20website%20quote.%0ABusiness%3A%0AWhat%20customers%20should%20be%20able%20to%20do%3A%0ATarget%20launch%20date%3A%0ABudget%20range%20(optional)%3A" target="_blank" rel="noopener noreferrer" class="button button-outline" id="home-cta-whatsapp" style="border-color: #25D366; color: #25D366;">
-                                <i class='bx bxl-whatsapp'></i>
+                            <a href="https://wa.me/94788470610?text=Hello%20Ravana%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20web%20solution%20for%20my%20business." target="_blank" rel="noopener noreferrer" class="button button-outline" id="home-cta-whatsapp" style="border-color: #25D366; color: #25D366;">
+                                <i class='bx bxl-whatsapp' aria-hidden="true"></i>
                                 WHATSAPP CHAT
                             </a>
                         </div>
 
                         <div class="home__social">
-                            <a href="https://www.facebook.com/RavanaTechOfficial/" target="_blank" rel="noopener noreferrer" class="home__social-icon" title="Facebook" aria-label="Facebook">
-                                <i class='bx bxl-facebook'></i>
+                            <a href="https://facebook.com/ravanatech-official" target="_blank" rel="noopener noreferrer" class="home__social-icon" title="Facebook" aria-label="Facebook">
+                                <i class='bx bxl-facebook' aria-hidden="true"></i>
                             </a>
-                            <a href="https://www.instagram.com/ravanatechofficial/" target="_blank" rel="noopener noreferrer" class="home__social-icon" title="Instagram" aria-label="Instagram">
-                                <i class='bx bxl-instagram'></i>
+                            <a href="https://instagram.com/ravanatech-official" target="_blank" rel="noopener noreferrer" class="home__social-icon" title="Instagram" aria-label="Instagram">
+                                <i class='bx bxl-instagram' aria-hidden="true"></i>
                             </a>
                             <a href="https://github.com/ravanatech-official" target="_blank" rel="noopener noreferrer" class="home__social-icon" title="GitHub" aria-label="GitHub">
-                                <i class='bx bxl-github'></i>
+                                <i class='bx bxl-github' aria-hidden="true"></i>
                             </a>
+                        </div>
+
+                        <div class="hero-proof-strip" aria-label="Core Engineering Guarantees">
+                            <span class="hero-proof-item"><i class='bx bx-bolt-circle' aria-hidden="true"></i> &lt;0.2s Edge TTFB</span>
+                            <span class="hero-proof-item"><i class='bx bx-tachometer' aria-hidden="true"></i> 90+ PageSpeed Target</span>
+                            <span class="hero-proof-item"><i class='bx bx-code-curly' aria-hidden="true"></i> 100% IP Ownership</span>
+                            <span class="hero-proof-item"><i class='bx bx-shield-quarter' aria-hidden="true"></i> 30-Day Bug Warranty</span>
                         </div>
                     </div>
 
@@ -338,25 +349,32 @@
                         </div>
 
                         <div class="about__content">
-                            <h3 class="about__headline">ENGINEERING INTELLIGENT DIGITAL SOLUTIONS</h3>
+                            <h3 class="about__headline">SILICON VALLEY GRADE ARCHITECTURE · GLOBAL DELIVERY</h3>
                             
                             <p class="about__text">
-                                Ravana Tech is a Web, Software and AI development company focused on building modern digital experiences, intelligent applications and technology-driven solutions for the future.
+                                Led by Principal Solutions Architect Shanthapriya Silva, Ravana Tech partners with startups and growth teams across the US, UK, UAE, and APAC to ship conversion-engineered web systems, hardened cloud APIs, and AI workflow automation—without agency bloat.
                             </p>
 
                             <div class="about__stats-grid">
                                 <div class="about__stat-card hud-panel">
                                     <div class="about__stat-value" id="stats-projects-count">50+</div>
-                                    <div class="about__stat-label">Conceptual Projects</div>
+                                    <div class="about__stat-label">Live Blueprints</div>
+                                </div>
+                                <div class="about__stat-card hud-panel">
+                                    <div class="about__stat-value">&lt;0.2s</div>
+                                    <div class="about__stat-label">Edge Speed Target</div>
                                 </div>
                                 <div class="about__stat-card hud-panel">
                                     <div class="about__stat-value">100%</div>
-                                    <div class="about__stat-label">Reliability</div>
+                                    <div class="about__stat-label">IP Ownership</div>
                                 </div>
-                                <div class="about__stat-card hud-panel">
-                                    <div class="about__stat-value">24/7</div>
-                                    <div class="about__stat-label">Readiness</div>
-                                </div>
+                            </div>
+
+                            <div class="guarantee-strip" aria-label="Client Engagement Guarantees">
+                                <span class="guarantee-item"><i class='bx bx-lock-alt' aria-hidden="true"></i> NDA &amp; Fixed USD Milestones</span>
+                                <span class="guarantee-item"><i class='bx bx-user-check' aria-hidden="true"></i> Direct Senior Architect</span>
+                                <span class="guarantee-item"><i class='bx bx-world' aria-hidden="true"></i> US · UK · UAE · APAC</span>
+                                <span class="guarantee-item"><i class='bx bx-check-shield' aria-hidden="true"></i> 30-Day Bug Warranty</span>
                             </div>
                         </div>
                     </div>
@@ -393,12 +411,13 @@
                                     <span class="system__card-badge">TOP REQUEST</span>
                                 </div>
                                 <h3 class="system__title">BUSINESS WEBSITES</h3>
+                                <div class="system__meta-line">From $590 USD · 7–10 Days</div>
                                 <p class="system__description">
-                                    Modern corporate websites engineered to build instant trust and convert visitors.
+                                    Authority corporate sites engineered for B2B trust, technical SEO, and inbound leads.
                                 </p>
                             </div>
                             <div class="system__card-footer">
-                                <a href="/services" data-external-route="true" class="system__detail-link">DETAILS <i class='bx bx-right-arrow-alt' aria-hidden="true"></i></a>
+                                <button type="button" class="system__detail-link" data-open-blueprint="business_flagship">BLUEPRINT <i class='bx bx-chip' aria-hidden="true"></i></button>
                                 <a href="https://wa.me/94788470610?text=Hello%20Ravana%20Tech%2C%20I%20want%20to%20build%20a%20Business%20Website." target="_blank" rel="noopener noreferrer" class="system__action-btn">
                                     <span>GET QUOTE</span>
                                     <i class='bx bxl-whatsapp' aria-hidden="true"></i>
@@ -416,12 +435,13 @@
                                     <span class="system__card-badge">HIGH DEMAND</span>
                                 </div>
                                 <h3 class="system__title">ONLINE STORES (E-COMMERCE)</h3>
+                                <div class="system__meta-line">From $950 USD · 14–21 Days</div>
                                 <p class="system__description">
-                                    24/7 product catalogs with fast checkout, card payments, and WhatsApp orders.
+                                    24/7 product catalogs with sub-second filtering, Stripe/card payments &amp; WhatsApp checkout.
                                 </p>
                             </div>
                             <div class="system__card-footer">
-                                <a href="/services" data-external-route="true" class="system__detail-link">DETAILS <i class='bx bx-right-arrow-alt' aria-hidden="true"></i></a>
+                                <button type="button" class="system__detail-link" data-open-blueprint="ecommerce">BLUEPRINT <i class='bx bx-chip' aria-hidden="true"></i></button>
                                 <a href="https://wa.me/94788470610?text=Hello%20Ravana%20Tech%2C%20I%20want%20to%20build%20an%20Online%20Store." target="_blank" rel="noopener noreferrer" class="system__action-btn">
                                     <span>GET QUOTE</span>
                                     <i class='bx bxl-whatsapp' aria-hidden="true"></i>
@@ -439,12 +459,13 @@
                                     <span class="system__card-badge">HIGH CONVERSION</span>
                                 </div>
                                 <h3 class="system__title">FAST LANDING PAGES</h3>
+                                <div class="system__meta-line">From $390 USD · 5–7 Days</div>
                                 <p class="system__description">
-                                    Sub-second campaign pages built for Google, Meta, and TikTok ad leads.
+                                    Sub-second campaign funnels engineered for Google, LinkedIn, Meta, and TikTok ad ROAS.
                                 </p>
                             </div>
                             <div class="system__card-footer">
-                                <a href="/services" data-external-route="true" class="system__detail-link">DETAILS <i class='bx bx-right-arrow-alt' aria-hidden="true"></i></a>
+                                <button type="button" class="system__detail-link" data-open-blueprint="landing_funnel">BLUEPRINT <i class='bx bx-chip' aria-hidden="true"></i></button>
                                 <a href="https://wa.me/94788470610?text=Hello%20Ravana%20Tech%2C%20I%20want%20a%20High%20Converting%20Landing%20Page." target="_blank" rel="noopener noreferrer" class="system__action-btn">
                                     <span>GET QUOTE</span>
                                     <i class='bx bxl-whatsapp' aria-hidden="true"></i>
@@ -462,12 +483,13 @@
                                     <span class="system__card-badge">AUTOMATION</span>
                                 </div>
                                 <h3 class="system__title">BOOKING &amp; WEB APPS</h3>
+                                <div class="system__meta-line">From $1,250 USD · 14–28 Days</div>
                                 <p class="system__description">
-                                    Custom portals, real-time appointment scheduling, and admin dashboards.
+                                    Custom SaaS client portals, real-time appointment scheduling, and role-based dashboards.
                                 </p>
                             </div>
                             <div class="system__card-footer">
-                                <a href="/services" data-external-route="true" class="system__detail-link">DETAILS <i class='bx bx-right-arrow-alt' aria-hidden="true"></i></a>
+                                <button type="button" class="system__detail-link" data-open-blueprint="saas_web_app">BLUEPRINT <i class='bx bx-chip' aria-hidden="true"></i></button>
                                 <a href="https://wa.me/94788470610?text=Hello%20Ravana%20Tech%2C%20I%20need%20a%20Booking%20System%20or%20Web%20App." target="_blank" rel="noopener noreferrer" class="system__action-btn">
                                     <span>GET QUOTE</span>
                                     <i class='bx bxl-whatsapp' aria-hidden="true"></i>
@@ -485,12 +507,13 @@
                                     <span class="system__card-badge">MODERNIZATION</span>
                                 </div>
                                 <h3 class="system__title">REDESIGN &amp; SPEED FIX</h3>
+                                <div class="system__meta-line">From $490 USD · 5–10 Days</div>
                                 <p class="system__description">
-                                    Full UI modernization, mobile optimization, and 90+ PageSpeed acceleration.
+                                    Full UI overhaul, security hardening, and 90+ PageSpeed acceleration with zero downtime.
                                 </p>
                             </div>
                             <div class="system__card-footer">
-                                <a href="/services" data-external-route="true" class="system__detail-link">DETAILS <i class='bx bx-right-arrow-alt' aria-hidden="true"></i></a>
+                                <button type="button" class="system__detail-link" data-open-blueprint="speed_redesign">BLUEPRINT <i class='bx bx-chip' aria-hidden="true"></i></button>
                                 <a href="https://wa.me/94788470610?text=Hello%20Ravana%20Tech%2C%20I%20want%20to%20Redesign%20or%20Speed%20Up%20my%20website." target="_blank" rel="noopener noreferrer" class="system__action-btn">
                                     <span>GET QUOTE</span>
                                     <i class='bx bxl-whatsapp' aria-hidden="true"></i>
@@ -505,11 +528,12 @@
                                     <div class="system__reactor-ring">
                                         <i class='bx bx-shield-quarter system__icon' aria-hidden="true"></i>
                                     </div>
-                                    <span class="system__card-badge">HASSLE-FREE</span>
+                                    <span class="system__card-badge">99.99% SLA</span>
                                 </div>
                                 <h3 class="system__title">HOSTING &amp; SUPPORT</h3>
+                                <div class="system__meta-line">From $49/mo · Global CDN</div>
                                 <p class="system__description">
-                                    Managed cloud CDN hosting, custom domains, SSL, backups, and 24/7 support.
+                                    Managed Google Cloud &amp; Firebase edge hosting, SSL, daily backups, and priority support.
                                 </p>
                             </div>
                             <div class="system__card-footer">
@@ -558,15 +582,14 @@
                         <span class="hud-corner hud-corner-bl"></span>
                         <span class="hud-corner hud-corner-br"></span>
 
-                        <h3 class="contact__headline">PLAN YOUR WEBSITE IN FIVE QUESTIONS</h3>
+                        <h3 class="contact__headline">READY TO GROW YOUR BUSINESS?</h3>
                         <p class="contact__intro">
-                            Use this free brief to plan your pages, customer journey, budget and launch date. Keep it for your team, or send your answers to Ravana Tech for a quote.
+                            Reach out to Ravana Tech. Chat with an engineer directly on WhatsApp, send an email, or submit the form below to receive a detailed proposal and quote within 60 minutes.
                         </p>
 
                         <div class="contact__action-list">
-                            <a class="button button-outline" href="data:text/plain;charset=utf-8,RAVANA%20TECH%20%7C%20WEBSITE%20PROJECT%20BRIEF%0A%0A1.%20Customer%20and%20goal%0AWho%20is%20the%20site%20for%3F%20What%20should%20they%20do%20first%3A%20enquire%2C%20buy%20or%20book%3F%0A%0A2.%20Essential%20pages%0AList%20the%20pages%20or%20products%20needed%20for%20the%20first%20version.%20Mark%20optional%20items%20separately.%0A%0A3.%20Customer%20journey%0AHow%20should%20an%20order%2C%20booking%20or%20enquiry%20reach%20your%20team%3F%20Who%20follows%20up%3F%0A%0A4.%20Assets%20and%20access%0AList%20the%20copy%2C%20photos%2C%20logo%20and%20domain%20you%20already%20have.%20Never%20include%20passwords.%0A%0A5.%20Timing%20and%20budget%0AWhat%20date%20matters%2C%20and%20why%3F%20Give%20a%20budget%20range%20and%20name%20the%20person%20approving%20the%20work.%0A%0AReady%20for%20a%20quote%3F%20Send%20your%20brief%20here%3A%20https%3A%2F%2Fwa.me%2F94788470610%0AExamples%3A%20https%3A%2F%2Fravanatek.web.app%2Fprojects%0A" download="Ravana-Tech-Website-Brief.txt">Download the free website brief</a>
                             <!-- WhatsApp -->
-                            <a href="https://wa.me/94788470610?text=Hi%20Ravana%20Tech%2C%20I%20would%20like%20a%20website%20quote.%0ABusiness%3A%0AWhat%20customers%20should%20be%20able%20to%20do%3A%0ATarget%20launch%20date%3A%0ABudget%20range%20(optional)%3A" target="_blank" rel="noopener noreferrer" class="contact__action-btn">
+                            <a href="https://wa.me/94788470610?text=Hello%20Ravana%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20web%20solution%20for%20my%20business." target="_blank" rel="noopener noreferrer" class="contact__action-btn">
                                 <span><i class='bx bxl-whatsapp'></i> WHATSAPP DIRECT CHAT</span>
                                 <span>+94 78 847 0610</span>
                             </a>
@@ -593,16 +616,16 @@
                         <!-- All Social Media Matrix -->
                         <div class="contact__socials-section">
                             <div class="contact__social-pills">
-                                <a href="https://www.facebook.com/RavanaTechOfficial/" target="_blank" rel="noopener noreferrer" class="contact__social-pill">
+                                <a href="https://facebook.com/ravanatech-official" target="_blank" rel="noopener noreferrer" class="contact__social-pill">
                                     <i class='bx bxl-facebook'></i> FACEBOOK
                                 </a>
-                                <a href="https://www.instagram.com/ravanatechofficial/" target="_blank" rel="noopener noreferrer" class="contact__social-pill">
+                                <a href="https://instagram.com/ravanatech-official" target="_blank" rel="noopener noreferrer" class="contact__social-pill">
                                     <i class='bx bxl-instagram'></i> INSTAGRAM
                                 </a>
                                 <a href="https://github.com/ravanatech-official" target="_blank" rel="noopener noreferrer" class="contact__social-pill">
                                     <i class='bx bxl-github'></i> GITHUB
                                 </a>
-                                <a href="https://wa.me/94788470610?text=Hi%20Ravana%20Tech%2C%20I%20would%20like%20a%20website%20quote.%0ABusiness%3A%0AWhat%20customers%20should%20be%20able%20to%20do%3A%0ATarget%20launch%20date%3A%0ABudget%20range%20(optional)%3A" target="_blank" rel="noopener noreferrer" class="contact__social-pill">
+                                <a href="https://wa.me/94788470610?text=Hello%20Ravana%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20web%20solution%20for%20my%20business." target="_blank" rel="noopener noreferrer" class="contact__social-pill">
                                     <i class='bx bxl-whatsapp'></i> WHATSAPP
                                 </a>
                             </div>
@@ -619,6 +642,11 @@
                         <h3 class="contact__headline">PROJECT INQUIRY FORM</h3>
                         
                         <form id="contact-form" class="contact__form">
+                            <div class="hp-field" aria-hidden="true">
+                                <label for="sender-website">Company Website Leave Blank</label>
+                                <input type="text" id="sender-website" name="company_website" tabindex="-1" autocomplete="off">
+                            </div>
+
                             <div class="form__row--paired">
                                 <div class="form__field">
                                     <label for="sender-name" class="form__label">YOUR FULL NAME</label>
@@ -626,32 +654,66 @@
                                 </div>
 
                                 <div class="form__field">
-                                    <label for="sender-email" class="form__label">YOUR EMAIL ADDRESS</label>
-                                    <input type="email" id="sender-email" required placeholder="name@domain.com" class="form__input">
+                                    <label for="sender-email" class="form__label">WORK OR PERSONAL EMAIL</label>
+                                    <input type="email" id="sender-email" required placeholder="name@company.com" class="form__input">
+                                </div>
+                            </div>
+
+                            <div class="form__row--paired">
+                                <div class="form__field">
+                                    <label for="sender-system" class="form__label">WHAT DO YOU WANT TO BUILD?</label>
+                                    <select id="sender-system" class="form__input">
+                                        <option value="Online Store (E-Commerce)">01 // Online Store (E-Commerce)</option>
+                                        <option value="Business & Company Website">02 // Business &amp; Company Website</option>
+                                        <option value="Booking & Appointments Portal">03 // Booking &amp; Appointments Portal</option>
+                                        <option value="Website Speed & Redesign">04 // Website Speed &amp; Redesign</option>
+                                        <option value="Custom Web App / Dashboard">05 // Custom Web App / Dashboard</option>
+                                        <option value="General Web Consultation">06 // General Web Consultation</option>
+                                    </select>
+                                </div>
+
+                                <div class="form__field">
+                                    <label for="sender-company" class="form__label">COMPANY / BRAND (OPTIONAL)</label>
+                                    <input type="text" id="sender-company" placeholder="Brand name or current URL" class="form__input" maxlength="160">
+                                </div>
+                            </div>
+
+                            <div class="form__row--paired">
+                                <div class="form__field">
+                                    <label for="sender-budget" class="form__label">TARGET BUDGET (USD)</label>
+                                    <select id="sender-budget" class="form__input">
+                                        <option value="">Recommend best option</option>
+                                        <option value="$390 - $950 USD">$390 – $950 USD</option>
+                                        <option value="$950 - $2,500 USD">$950 – $2,500 USD</option>
+                                        <option value="$2,500 - $5,000+ USD">$2,500 – $5,000+ USD</option>
+                                    </select>
+                                </div>
+
+                                <div class="form__field">
+                                    <label for="sender-timeline" class="form__label">TARGET LAUNCH WINDOW</label>
+                                    <select id="sender-timeline" class="form__input">
+                                        <option value="14-21 Days">14–21 Days (Standard Sprint)</option>
+                                        <option value="7-14 Days">ASAP (7–14 Days Priority)</option>
+                                        <option value="30-45 Days">30–45 Days</option>
+                                        <option value="Flexible">Flexible / Ongoing Partner</option>
+                                    </select>
                                 </div>
                             </div>
 
                             <div class="form__field">
-                                <label for="sender-system" class="form__label">WHAT DO YOU WANT TO BUILD?</label>
-                                <select id="sender-system" class="form__input">
-                                    <option value="Online Store (E-Commerce)">01 // Online Store (E-Commerce)</option>
-                                    <option value="Business & Company Website">02 // Business &amp; Company Website</option>
-                                    <option value="Booking & Appointments Portal">03 // Booking &amp; Appointments Portal</option>
-                                    <option value="Website Speed & Redesign">04 // Website Speed &amp; Redesign</option>
-                                    <option value="Custom Web App / Dashboard">05 // Custom Web App / Dashboard</option>
-                                    <option value="General Web Consultation">06 // General Web Consultation</option>
-                                </select>
-                            </div>
-
-                            <div class="form__field">
-                                <label for="sender-message" class="form__label">PROJECT DETAILS &amp; TIMELINE</label>
-                                <textarea id="sender-message" required placeholder="Describe your project, features you need, and any launch deadline..." class="form__textarea"></textarea>
+                                <label for="sender-message" class="form__label">PROJECT GOALS &amp; KEY REQUIREMENTS</label>
+                                <textarea id="sender-message" required placeholder="Share your goals, key pages/integrations, or current website link..." class="form__textarea"></textarea>
                             </div>
 
                             <button type="submit" class="button" style="width: 100%;">
                                 <i class='bx bx-send' aria-hidden="true"></i>
-                                SUBMIT PROJECT INQUIRY
+                                REQUEST PROPOSAL &amp; TIMELINE
                             </button>
+
+                            <p class="contact__trust-note">
+                                <i class='bx bx-shield-quarter' aria-hidden="true"></i>
+                                Reply from senior architect within 60 mins · NDA protected · 100% code ownership
+                            </p>
 
                             <div id="form-feedback" class="form__status-msg" role="status" aria-live="polite"></div>
                         </form>
@@ -1547,13 +1609,169 @@
             </div>
         </div>
 
+        <!--===== 60-SECOND ARCHITECTURE BLUEPRINT & ROI DIAGNOSTIC LEAD MAGNET =====-->
+        <div id="blueprint-modal" class="blueprint-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="bp-modal-title">
+            <div class="modal-backdrop" id="blueprint-backdrop"></div>
+            <div class="blueprint-dialog hud-panel">
+                <span class="hud-corner hud-corner-tl"></span>
+                <span class="hud-corner hud-corner-tr"></span>
+                <span class="hud-corner hud-corner-bl"></span>
+                <span class="hud-corner hud-corner-br"></span>
+
+                <div class="blueprint-header">
+                    <div class="blueprint-title-wrap">
+                        <span class="lab-beacon-dot" aria-hidden="true"></span>
+                        <div>
+                            <div class="blueprint-kicker">60-SECOND INTERACTIVE DIAGNOSTIC // FREE</div>
+                            <h3 id="bp-modal-title">CUSTOM ARCHITECTURE BLUEPRINT &amp; ROI ESTIMATE</h3>
+                        </div>
+                    </div>
+                    <button type="button" class="modal-close-btn" id="bp-close-btn" title="Close Diagnostic (ESC)" aria-label="Close Architecture Blueprint Diagnostic">
+                        <i class='bx bx-x' aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="blueprint-grid">
+                    <!-- Column 1: Interactive Diagnostic Inputs -->
+                    <div class="blueprint-config-col">
+                        <div class="form__field">
+                            <label class="form__label" for="bp-solution">1. SOLUTION TRACK</label>
+                            <select id="bp-solution" class="form__input">
+                                <option value="business_flagship">Business Flagship Website (B2B / Brand)</option>
+                                <option value="ecommerce">Online Store (Multi-Currency E-Commerce)</option>
+                                <option value="landing_funnel">High-Converting Ad Landing Funnel</option>
+                                <option value="saas_web_app">Custom Web App / Booking Portal</option>
+                                <option value="speed_redesign">Website Overhaul &amp; Speed Fix (90+)</option>
+                                <option value="ai_automation">AI Workflow &amp; Document Automation</option>
+                            </select>
+                        </div>
+
+                        <div class="form__field">
+                            <label class="form__label" for="bp-bottleneck">2. PRIMARY GROWTH BOTTLENECK</label>
+                            <select id="bp-bottleneck" class="form__input">
+                                <option value="low_conversion">Low lead/inquiry conversion rate</option>
+                                <option value="slow_speed">Slow mobile load times hurting ads &amp; SEO</option>
+                                <option value="manual_ops">Manual WhatsApp / spreadsheet ops</option>
+                                <option value="brand_credibility">Need international Silicon Valley credibility</option>
+                                <option value="mvp_launch">Launching a fast V1 product with clean code</option>
+                            </select>
+                        </div>
+
+                        <div class="form__row--paired">
+                            <div class="form__field">
+                                <label class="form__label" for="bp-region">3. PRIMARY MARKET</label>
+                                <select id="bp-region" class="form__input">
+                                    <option value="us_ca">US / Canada</option>
+                                    <option value="uk_eu">UK / Europe</option>
+                                    <option value="uae_gcc">UAE / Gulf</option>
+                                    <option value="apac_global">APAC / Global</option>
+                                </select>
+                            </div>
+
+                            <div class="form__field">
+                                <label class="form__label" for="bp-timeline">4. LAUNCH WINDOW</label>
+                                <select id="bp-timeline" class="form__input">
+                                    <option value="14-21 Days">14–21 Days</option>
+                                    <option value="7-14 Days">ASAP (7–14 Days)</option>
+                                    <option value="30-45 Days">30–45 Days</option>
+                                    <option value="Flexible">Flexible</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form__field">
+                            <label class="form__label" for="bp-url">5. CURRENT WEBSITE URL (OPTIONAL)</label>
+                            <input type="text" id="bp-url" class="form__input" placeholder="e.g. https://yourbrand.com or leave blank" maxlength="160">
+                        </div>
+
+                        <!-- Live Computed Blueprint Preview Card -->
+                        <div class="blueprint-output-card">
+                            <div class="blueprint-output-head">
+                                <span id="bp-out-title">High-Trust Corporate Flagship</span>
+                                <span class="blueprint-badge-live">LIVE SPEC</span>
+                            </div>
+                            <div class="blueprint-metrics">
+                                <div class="blueprint-metric">
+                                    <span class="bp-metric-label">EST. INVESTMENT</span>
+                                    <strong id="bp-out-budget">$590 – $1,200 USD</strong>
+                                </div>
+                                <div class="blueprint-metric">
+                                    <span class="bp-metric-label">DELIVERY SPRINT</span>
+                                    <strong id="bp-out-sprint">7–10 Days (2 Staging Reviews)</strong>
+                                </div>
+                            </div>
+                            <p class="blueprint-stack-line"><strong>Stack:</strong> <span id="bp-out-stack"></span></p>
+                            <p class="blueprint-stack-line"><strong>Target Benchmark:</strong> <span id="bp-out-uplift"></span></p>
+                            <ul id="bp-out-roadmap" class="blueprint-roadmap"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Lead Capture Gate & Instant Export -->
+                    <div class="blueprint-capture-col">
+                        <div class="blueprint-capture-card">
+                            <h4 class="blueprint-capture-title">UNLOCK &amp; EXPORT YOUR CUSTOM BLUEPRINT</h4>
+                            <p class="blueprint-capture-sub">
+                                Enter your name and work email to generate your downloadable technical brief + receive a fixed-scope milestone breakdown within 60 minutes.
+                            </p>
+
+                            <form id="blueprint-lead-form" class="contact__form">
+                                <div class="hp-field" aria-hidden="true">
+                                    <label for="bp-website">Website Leave Blank</label>
+                                    <input type="text" id="bp-website" name="company_website" tabindex="-1" autocomplete="off">
+                                </div>
+
+                                <div class="form__field">
+                                    <label class="form__label" for="bp-name">YOUR FULL NAME</label>
+                                    <input type="text" id="bp-name" required class="form__input" placeholder="Enter your name" maxlength="200">
+                                </div>
+
+                                <div class="form__field">
+                                    <label class="form__label" for="bp-email">WORK EMAIL ADDRESS</label>
+                                    <input type="email" id="bp-email" required class="form__input" placeholder="founder@company.com" maxlength="200">
+                                </div>
+
+                                <div class="form__field">
+                                    <label class="form__label" for="bp-company">COMPANY / BRAND NAME (OPTIONAL)</label>
+                                    <input type="text" id="bp-company" class="form__input" placeholder="Your company name" maxlength="160">
+                                </div>
+
+                                <button type="submit" id="bp-submit-btn" class="button" style="width: 100%;">
+                                    <i class='bx bx-download' aria-hidden="true"></i>
+                                    UNLOCK FREE ARCHITECTURE BLUEPRINT
+                                </button>
+
+                                <p class="contact__trust-note">
+                                    <i class='bx bx-lock-alt' aria-hidden="true"></i>
+                                    Zero spam · Zero obligation · Full IP &amp; NDA guarantee
+                                </p>
+
+                                <div id="bp-feedback" class="form__status-msg" role="status" aria-live="polite"></div>
+                            </form>
+
+                            <div id="bp-unlocked-actions" class="blueprint-unlocked-actions" hidden>
+                                <button type="button" id="bp-download-btn" class="button" style="width: 100%;">
+                                    <i class='bx bx-file' aria-hidden="true"></i>
+                                    DOWNLOAD BLUEPRINT BRIEF (.TXT)
+                                </button>
+                                <a id="bp-whatsapp-link" href="https://wa.me/94788470610" target="_blank" rel="noopener noreferrer" class="button button-outline" style="width: 100%; border-color: #25D366; color: #25D366;">
+                                    <i class='bx bxl-whatsapp' aria-hidden="true"></i>
+                                    SEND BRIEF TO WHATSAPP ARCHITECT
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!--===== FIREBASE INITIALIZATION & FIRESTORE INTEGRATION (EXTERNAL MODULE FOR STRICT CSP) =====-->
-        <script type="module" src="assets/js/firebase-init.js?v=2.5.0"></script>
+        <script type="module" src="assets/js/firebase-init.js?v=2.6.0"></script>
 
         <!--===== MAIN JS & GALLERY SCRIPTS =====-->
-        <script src="assets/js/projects-data.js?v=2.5.0" defer></script>
-        <script src="assets/js/gallery.js?v=2.5.0" defer></script>
-        <script type="module" src="assets/js/contact-form.js?v=2.5.0"></script>
-        <script src="main.js?v=2.5.0" defer></script>
+        <script src="assets/js/projects-data.js?v=2.6.0" defer></script>
+        <script src="assets/js/gallery.js?v=2.6.0" defer></script>
+        <script type="module" src="assets/js/contact-form.js?v=2.6.0"></script>
+        <script type="module" src="assets/js/lead-magnet.js?v=2.6.0"></script>
+        <script src="main.js?v=2.6.0" defer></script>
     </body>
 </html>

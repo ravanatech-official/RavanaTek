@@ -25,6 +25,29 @@
           "minLength": 1,
           "maxLength": 200
         },
+        "company": {
+          "type": "string",
+          "description": "Optional organization, brand name, or website URL submitted with the inquiry.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "budget": {
+          "type": "string",
+          "description": "Optional target investment tier for project scoping.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "timeline": {
+          "type": "string",
+          "description": "Optional target launch window or delivery urgency.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "leadType": {
+          "type": "string",
+          "description": "Structured intake workflow classification.",
+          "enum": ["project_inquiry", "architecture_blueprint", "speed_audit"]
+        },
         "message": {
           "type": "string",
           "description": "Detailed project requirements and launch timeline.",

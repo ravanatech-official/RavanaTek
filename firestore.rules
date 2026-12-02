@@ -65,8 +65,8 @@ service cloud.firestore {
     function isValidInquiryCreate(inquiryId) {
       return isValidId(inquiryId)
         && incoming().keys().hasOnly([
-          'name', 'email', 'system', 'message',
-          'createdAt', 'clientTimestamp', 'source', 'status'
+          'name', 'email', 'system', 'company', 'budget', 'timeline', 'leadType',
+          'message', 'createdAt', 'clientTimestamp', 'source', 'status'
         ])
         && incoming().keys().hasAll([
           'name', 'email', 'message', 'createdAt', 'status'
@@ -74,6 +74,10 @@ service cloud.firestore {
         && isSafeString(incoming().name, 1, 200)
         && isValidEmail(incoming().email)
         && (!('system' in incoming()) || isSafeString(incoming().system, 1, 200))
+        && (!('company' in incoming()) || isSafeString(incoming().company, 1, 160))
+        && (!('budget' in incoming()) || isSafeString(incoming().budget, 1, 80))
+        && (!('timeline' in incoming()) || isSafeString(incoming().timeline, 1, 80))
+        && (!('leadType' in incoming()) || incoming().leadType in ['project_inquiry', 'architecture_blueprint', 'speed_audit'])
         && isSafeString(incoming().message, 1, 5000)
         && (!('source' in incoming()) || isValidSource(incoming().source))
         && (!('clientTimestamp' in incoming()) || isValidIsoTimestamp(incoming().clientTimestamp))
@@ -83,8 +87,8 @@ service cloud.firestore {
 
     function isValidInquiryAdminUpdate() {
       return incoming().keys().hasOnly([
-          'name', 'email', 'system', 'message',
-          'createdAt', 'clientTimestamp', 'source', 'status', 'updatedAt'
+          'name', 'email', 'system', 'company', 'budget', 'timeline', 'leadType',
+          'message', 'createdAt', 'clientTimestamp', 'source', 'status', 'updatedAt'
         ])
         && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
         && incoming().status in ['new', 'reviewed', 'archived']
@@ -117,4 +121,3 @@ service cloud.firestore {
     }
   }
 }
-

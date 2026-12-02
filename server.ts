@@ -400,15 +400,45 @@ app.get('/api/health', async (req: Request, res: Response) => {
   });
 });
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_REGEX = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+const ALLOWED_LEAD_TYPES = new Set(['project_inquiry', 'architecture_blueprint', 'speed_audit']);
 const stripControl = (val: string) => val.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
 
 app.post('/api/inquiry', inquiryLimiter, async (req: Request, res: Response) => {
   try {
-    const { name, email, service, message, source } = req.body || {};
+    const {
+      name,
+      email,
+      service,
+      system,
+      company,
+      budget,
+      timeline,
+      leadType,
+      message,
+      source,
+      website,
+      company_website,
+    } = req.body || {};
+
+    if (
+      (typeof website === 'string' && website.trim().length > 0) ||
+      (typeof company_website === 'string' && company_website.trim().length > 0)
+    ) {
+      return res.status(400).json({
+        success: false,
+        error: 'Unable to process inquiry.',
+      });
+    }
+
     const cleanName = typeof name === 'string' ? stripControl(name).replace(/[\r\n]+/g, ' ') : '';
     const cleanEmail = typeof email === 'string' ? stripControl(email).replace(/[\r\n\s]+/g, '') : '';
-    const cleanService = typeof service === 'string' && stripControl(service) ? stripControl(service).replace(/[\r\n]+/g, ' ') : 'General Inquiry';
+    const rawService = typeof service === 'string' ? service : (typeof system === 'string' ? system : '');
+    const cleanService = stripControl(rawService) ? stripControl(rawService).replace(/[\r\n]+/g, ' ') : 'General Inquiry';
+    const cleanCompany = typeof company === 'string' ? stripControl(company).replace(/[\r\n]+/g, ' ') : '';
+    const cleanBudget = typeof budget === 'string' ? stripControl(budget).replace(/[\r\n]+/g, ' ') : '';
+    const cleanTimeline = typeof timeline === 'string' ? stripControl(timeline).replace(/[\r\n]+/g, ' ') : '';
+    const cleanLeadType = typeof leadType === 'string' ? stripControl(leadType) : '';
     const cleanMessage = typeof message === 'string' ? stripControl(message) : '';
 
     if (!cleanName || !cleanEmail || !cleanMessage) {
@@ -417,13 +447,27 @@ app.post('/api/inquiry', inquiryLimiter, async (req: Request, res: Response) => 
         error: 'Missing required fields: name, email, and message are required.',
       });
     }
-    if (cleanName.length > 200 || cleanEmail.length > 200 || cleanService.length > 200 || cleanMessage.length > 5000) {
+    if (
+      cleanName.length > 200 ||
+      cleanEmail.length > 200 ||
+      cleanService.length > 200 ||
+      cleanCompany.length > 160 ||
+      cleanBudget.length > 80 ||
+      cleanTimeline.length > 80 ||
+      cleanMessage.length > 5000
+    ) {
       return res.status(400).json({
         success: false,
         error: 'One or more fields exceed allowed maximum length.',
       });
     }
-    if (!EMAIL_REGEX.test(cleanEmail)) {
+    if (cleanLeadType && !ALLOWED_LEAD_TYPES.has(cleanLeadType)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Invalid leadType classification.',
+      });
+    }
+    if (cleanEmail.length < 5 || !EMAIL_REGEX.test(cleanEmail)) {
       return res.status(400).json({
         success: false,
         error: 'Please provide a valid email address.',
@@ -431,12 +475,18 @@ app.post('/api/inquiry', inquiryLimiter, async (req: Request, res: Response) => 
     }
 
     const receivedAt = new Date().toISOString();
-    const rawSource = typeof source === 'string' ? stripControl(source).replace(/[^a-z0-9_:-]/gi, '_').slice(0, 64) : '';
+    const rawSource = typeof source === 'string'
+      ? stripControl(source).toLowerCase().replace(/[^a-z0-9_:-]/g, '_').slice(0, 64)
+      : '';
     const leadRecord = {
       id: `LEAD-${Date.now()}-${Math.random().toString(36).substring(2, 7).toUpperCase()}`,
       name: cleanName,
       email: cleanEmail,
       service: cleanService,
+      ...(cleanCompany ? { company: cleanCompany } : {}),
+      ...(cleanBudget ? { budget: cleanBudget } : {}),
+      ...(cleanTimeline ? { timeline: cleanTimeline } : {}),
+      ...(cleanLeadType ? { leadType: cleanLeadType } : {}),
       message: cleanMessage,
       source: rawSource || 'react_contact_form',
       ip: req.ip || 'local',
@@ -446,7 +496,7 @@ app.post('/api/inquiry', inquiryLimiter, async (req: Request, res: Response) => 
 
     if (STORAGE_BACKEND === 'cloud') {
       const db = await getCloudFirestore();
-      const docRef = await db.collection('inquiries').add({
+      const cloudDoc: Record<string, unknown> = {
         name: cleanName,
         email: cleanEmail,
         system: cleanService,
@@ -455,7 +505,12 @@ app.post('/api/inquiry', inquiryLimiter, async (req: Request, res: Response) => 
         status: 'new',
         clientTimestamp: receivedAt,
         createdAt: new Date(),
-      });
+        ...(cleanCompany ? { company: cleanCompany } : {}),
+        ...(cleanBudget ? { budget: cleanBudget } : {}),
+        ...(cleanTimeline ? { timeline: cleanTimeline } : {}),
+        ...(cleanLeadType ? { leadType: cleanLeadType } : {}),
+      };
+      const docRef = await db.collection('inquiries').add(cloudDoc);
       return res.status(200).json({
         success: true,
         message: 'Inquiry received and stored in Cloud Firestore.',

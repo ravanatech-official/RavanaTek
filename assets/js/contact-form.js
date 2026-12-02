@@ -7,7 +7,13 @@ function showFeedback(feedback, type, message, inquiry, documentRef) {
     if (!inquiry) return;
 
     const link = documentRef.createElement('a');
-    const text = `Hello Ravana Tech! I would like to discuss a project.\n\nName: ${inquiry.name}\nEmail: ${inquiry.email}\nService: ${inquiry.system}\n\n${inquiry.message}`;
+    const extras = [
+        inquiry.company ? `Company: ${inquiry.company}` : '',
+        inquiry.budget ? `Budget: ${inquiry.budget}` : '',
+        inquiry.timeline ? `Timeline: ${inquiry.timeline}` : '',
+    ].filter(Boolean).join('\n');
+    const details = extras ? `${extras}\n\n` : '';
+    const text = `Hello Ravana Tech! I would like to discuss a project.\n\nName: ${inquiry.name}\nEmail: ${inquiry.email}\nService: ${inquiry.system}\n${details}${inquiry.message}`;
     link.href = `https://wa.me/94788470610?text=${encodeURIComponent(text)}`;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
@@ -34,6 +40,13 @@ export function bindContactForm(form, feedback, {
         .map((id) => form.querySelector(`#${id}`));
     const button = form.querySelector('button[type="submit"]');
     if (fields.some((field) => !field) || !button) return null;
+
+    const optionalFields = ['sender-company', 'sender-budget', 'sender-timeline']
+        .map((id) => form.querySelector(`#${id}`) || null)
+        .filter(Boolean);
+    const honeypotField = form.querySelector('#sender-website') || null;
+    const allControls = [...fields, ...optionalFields];
+
     const originalButtonHtml = button.innerHTML;
     let submitting = false;
 
@@ -41,8 +54,21 @@ export function bindContactForm(form, feedback, {
         event.preventDefault();
         if (submitting) return;
 
+        if (honeypotField && String(honeypotField.value || '').trim().length > 0) {
+            showFeedback(feedback, 'error', 'We could not process this submission. Please contact us directly on WhatsApp.', null, documentRef);
+            return;
+        }
+
         const [name, email, system, message] = fields.map((field) => field.value.trim());
         const inquiry = { name, email, system, message };
+        const companyVal = form.querySelector('#sender-company')?.value?.trim();
+        const budgetVal = form.querySelector('#sender-budget')?.value?.trim();
+        const timelineVal = form.querySelector('#sender-timeline')?.value?.trim();
+        if (companyVal) inquiry.company = companyVal;
+        if (budgetVal) inquiry.budget = budgetVal;
+        if (timelineVal) inquiry.timeline = timelineVal;
+        if (optionalFields.length > 0) inquiry.leadType = 'project_inquiry';
+
         if (!name || !email || !message || !form.checkValidity()) {
             showFeedback(feedback, 'error', 'Please complete the required fields with a valid email address.', null, documentRef);
             form.reportValidity();
@@ -54,8 +80,8 @@ export function bindContactForm(form, feedback, {
         }
 
         submitting = true;
-        const disabledStates = [...fields, button].map((control) => control.disabled);
-        for (const control of [...fields, button]) control.disabled = true;
+        const disabledStates = [...allControls, button].map((control) => control.disabled);
+        for (const control of [...allControls, button]) control.disabled = true;
         form.setAttribute('aria-busy', 'true');
         button.textContent = 'Sending inquiry…';
         showFeedback(feedback, 'pending', 'Sending your inquiry. Waiting for confirmation…', null, documentRef);
@@ -79,7 +105,7 @@ export function bindContactForm(form, feedback, {
             showFeedback(feedback, 'error', 'We could not confirm delivery. Your message is still here. Please try again or contact us on WhatsApp.', inquiry, documentRef);
         } finally {
             clearTimeout(slowNotice);
-            [...fields, button].forEach((control, index) => { control.disabled = disabledStates[index]; });
+            [...allControls, button].forEach((control, index) => { control.disabled = disabledStates[index]; });
             button.innerHTML = originalButtonHtml;
             form.setAttribute('aria-busy', 'false');
             submitting = false;

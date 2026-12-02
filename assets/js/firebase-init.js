@@ -15,6 +15,8 @@ export const firebaseConfig = {
 
 const PRODUCTION_FIREBASE_HOSTS = new Set(["ravanatek.web.app", "ravanatek.firebaseapp.com"]);
 const EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+const SOURCE_PATTERN = /^[a-z0-9_:-]{1,64}$/;
+const ALLOWED_LEAD_TYPES = new Set(["project_inquiry", "architecture_blueprint", "speed_audit"]);
 
 let appInstance = null;
 let firestoreInstance = null;
@@ -98,6 +100,11 @@ export async function saveInquiry(inquiryData) {
   const cleanName = stripControlChars(inquiryData?.name).replace(/[\r\n]+/g, " ").slice(0, 200);
   const cleanEmail = stripControlChars(inquiryData?.email).replace(/[\r\n\s]+/g, "").slice(0, 200);
   const cleanSystem = stripControlChars(inquiryData?.system).replace(/[\r\n]+/g, " ").slice(0, 200);
+  const cleanCompany = stripControlChars(inquiryData?.company).replace(/[\r\n]+/g, " ").slice(0, 160);
+  const cleanBudget = stripControlChars(inquiryData?.budget).replace(/[\r\n]+/g, " ").slice(0, 80);
+  const cleanTimeline = stripControlChars(inquiryData?.timeline).replace(/[\r\n]+/g, " ").slice(0, 80);
+  const cleanLeadType = stripControlChars(inquiryData?.leadType);
+  const cleanSource = stripControlChars(inquiryData?.source).toLowerCase().slice(0, 64);
   const cleanMessage = stripControlChars(inquiryData?.message).slice(0, 5000);
 
   if (!cleanName || !cleanEmail || !cleanMessage || !EMAIL_PATTERN.test(cleanEmail)) {
@@ -114,11 +121,23 @@ export async function saveInquiry(inquiryData) {
       message: cleanMessage,
       createdAt: serverTimestamp(),
       clientTimestamp: new Date().toISOString(),
-      source: "website_command_console",
+      source: SOURCE_PATTERN.test(cleanSource) ? cleanSource : "website_command_console",
       status: "new"
     };
     if (cleanSystem) {
       payload.system = cleanSystem;
+    }
+    if (cleanCompany) {
+      payload.company = cleanCompany;
+    }
+    if (cleanBudget) {
+      payload.budget = cleanBudget;
+    }
+    if (cleanTimeline) {
+      payload.timeline = cleanTimeline;
+    }
+    if (ALLOWED_LEAD_TYPES.has(cleanLeadType)) {
+      payload.leadType = cleanLeadType;
     }
 
     const docRef = await addDoc(collection(db, "inquiries"), payload);

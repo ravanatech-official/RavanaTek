@@ -250,13 +250,13 @@
                 </div>
                 <div class="security-card">
                     <i class='bx bx-code-block'></i>
-                    <h3>Helmet &amp; CSP Level 3</h3>
-                    <p>Industry-standard Helmet security middleware, strict Content-Security-Policy, anti-clickjacking frame isolation, and zero-trust MIME validation.</p>
+                    <h3>Security Headers &amp; CSP Level 3</h3>
+                    <p>Hardened Express security header middleware, strict zero-<code>unsafe-inline</code> script CSP, anti-clickjacking frame isolation, and zero-trust MIME validation.</p>
                 </div>
                 <div class="security-card">
                     <i class='bx bx-bot'></i>
                     <h3>Automated Threat Armor</h3>
-                    <p>Origin/CSRF validation, sliding-window IP rate limiting, and invisible honeypot traps to neutralize automated bots and DDoS attempts.</p>
+                    <p>Origin/CORS enforcement, sliding-window IP rate limiting, prototype-pollution guards, and active invisible honeypot traps against automated bots.</p>
                 </div>
             </div>
 
@@ -285,7 +285,7 @@
                     <li><strong>Content-Security-Policy (CSP Level 3):</strong> Restricts executable script execution strictly to verified first-party and cryptographic CDNs. Cross-Site Scripting (XSS) is neutralized.</li>
                     <li><strong>Clickjacking Prevention:</strong> Enforced <code>frame-ancestors</code> policy blocks unauthorized iframe embedding by third-party domains.</li>
                     <li><strong>MIME-Sniffing Neutralization:</strong> <code>X-Content-Type-Options: nosniff</code> prevents browsers from misinterpreting files as executable code.</li>
-                    <li><strong>Stack Concealment:</strong> The <code>X-Powered-By</code> header is completely stripped via Helmet middleware to prevent server reconnaissance.</li>
+                    <li><strong>Stack Concealment:</strong> The <code>X-Powered-By</code> header is explicitly disabled on every Express runtime instance to prevent framework reconnaissance.</li>
                 </ul>
             </section>
 
