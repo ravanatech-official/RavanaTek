@@ -6,6 +6,11 @@ on:
       - main
       - master
   workflow_dispatch:
+    inputs:
+      hosting_only:
+        description: 'Deploy tested static files only, using the existing backend'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -59,6 +64,7 @@ jobs:
           retention-days: 3
 
   deploy_cloud_run:
+    if: ${{ !inputs.hosting_only }}
     name: Deploy Cloud Run Backend (ravanatek-backend)
     needs: ci_build_and_test
     runs-on: ubuntu-latest
@@ -120,7 +126,8 @@ jobs:
 
   deploy_firebase:
     name: Deploy Firebase Hosting (Site ravanatek only)
-    needs: deploy_cloud_run
+    needs: [ci_build_and_test, deploy_cloud_run]
+    if: ${{ !cancelled() && needs.ci_build_and_test.result == 'success' && (needs.deploy_cloud_run.result == 'success' || (inputs.hosting_only && needs.deploy_cloud_run.result == 'skipped')) }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -173,7 +180,7 @@ jobs:
           fi
 
       - name: Deploy Firestore Rules (ravanatek-db ONLY - Opt-in via DEPLOY_FIRESTORE_RULES=true)
-        if: ${{ vars.DEPLOY_FIRESTORE_RULES == 'true' }}
+        if: ${{ !inputs.hosting_only && vars.DEPLOY_FIRESTORE_RULES == 'true' }}
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
         run: |
