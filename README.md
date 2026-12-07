@@ -20,7 +20,7 @@ We build business websites, online stores and booking systems. If you are planni
 
 ### Communication & Transmission Protocols
 - **WhatsApp**: [+94 78 847 0610](https://wa.me/94788470610)
-- **Direct Email**: [hello.ravanatech@gmail.com](mailto:hello.ravanatech@gmail.com)
+- **Direct Email**: [info.ravanatech@gmail.com](mailto:info.ravanatech@gmail.com)
 - **Voice / Call**: [+94 78 847 0610](tel:+94788470610)
 - **Google Meet**: [meet.google.com/dmk-sdvr-iin](https://meet.google.com/dmk-sdvr-iin)
 

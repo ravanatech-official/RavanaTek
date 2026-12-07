@@ -27,7 +27,7 @@ const DEFAULT_PROFILE: UserCvProfile = {
   name: 'SHANTHAPRIYA SILVA',
   title: 'DOCUMENT CONTROLLER & AUTOMATION SPECIALIST',
   phone: '+94 78 847 0610',
-  email: 'hello.ravanatech@gmail.com',
+  email: 'info.ravanatech@gmail.com',
   location: 'Open to UAE / Gulf Relocation & Global Remote',
   portfolioUrl: 'https://ravanatek.web.app/ai-lab',
   profile:

@@ -157,7 +157,7 @@ function formatBlueprintDownloadText(plan, lead) {
     ...plan.roadmap.map((step, i) => `  0${i + 1}. ${step}`),
     '',
     'NEXT STEP:',
-    'Reply directly on WhatsApp (+94 78 847 0610) or hello.ravanatech@gmail.com',
+    'Reply directly on WhatsApp (+94 78 847 0610) or info.ravanatech@gmail.com',
     'with your Reference ID for a fixed-scope milestone proposal within 60 mins.',
     '============================================================',
   ].join('\n');

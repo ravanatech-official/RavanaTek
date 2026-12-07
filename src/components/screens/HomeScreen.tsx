@@ -55,7 +55,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ isActive, onNavigate, pr
 
           <div className="home__social">
             <a
-              href="https://facebook.com/ravanatech-official"
+              href="https://www.facebook.com/RavanaTechOfficial"
               target="_blank"
               rel="noopener noreferrer"
               className="home__social-icon"

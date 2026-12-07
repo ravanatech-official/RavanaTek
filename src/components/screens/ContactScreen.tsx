@@ -142,8 +142,8 @@ export const ContactScreen: React.FC<ContactScreenProps> = ({
               <i className="bx bx-envelope contact__icon" />
               <div>
                 <h4>EMAIL INQUIRIES</h4>
-                <p>hello.ravanatech@gmail.com</p>
-                <a href="mailto:hello.ravanatech@gmail.com" className="contact__link">
+                <p>info.ravanatech@gmail.com</p>
+                <a href="mailto:info.ravanatech@gmail.com" className="contact__link">
                   Send Email &rarr;
                 </a>
               </div>
@@ -153,7 +153,7 @@ export const ContactScreen: React.FC<ContactScreenProps> = ({
               <i className="bx bx-globe contact__icon" />
               <div>
                 <h4>OPERATIONAL DISPATCH</h4>
-                <p>Colombo, Sri Lanka // Worldwide Remote Engagements</p>
+                <p>Ja-Ela, Colombo, Sri Lanka // Worldwide Remote Engagements</p>
                 <span className="hud-code" style={{ fontSize: '0.75rem', color: 'var(--rt-cyan)' }}>
                   TIMEZONE: GMT +05:30 (FLEXIBLE AVAILABILITY)
                 </span>
