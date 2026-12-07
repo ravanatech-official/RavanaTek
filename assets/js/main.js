@@ -265,7 +265,7 @@ const updateDynamicProjectCount = async () => {
     if (!statEl) return;
 
     try {
-        const res = await fetch('/api/conceptual-projects');
+        const res = await fetch('/api/conceptual-projects.json');
         if (res.ok) {
             const data = await res.json();
             if (data && typeof data.count === 'number' && data.count > 0) {

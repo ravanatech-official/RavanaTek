@@ -281,6 +281,16 @@ function initBlueprintLeadMagnet() {
       }
     }
 
+    if (
+      typeof window.saveInquiryToGoogleSheet === 'function' &&
+      (window.location.hostname === 'ravanatek.web.app' || window.location.hostname === 'ravanatek.firebaseapp.com')
+    ) {
+      const sheetResult = await window.saveInquiryToGoogleSheet(payload);
+      if (sheetResult && sheetResult.success === true && sheetResult.id) {
+        return { success: true, id: sheetResult.id };
+      }
+    }
+
     const response = await fetch('/api/inquiry', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

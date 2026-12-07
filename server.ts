@@ -155,7 +155,7 @@ app.use((req: Request, res: Response, next: NextFunction) => {
     : "script-src 'self' 'sha256-ggi9dVQEFdAqcDjQHp/SwxuPocrSA4HIBzSTKRVhAa8=' https://www.gstatic.com https://www.googletagmanager.com";
   const connectSrc = isConceptualDemo
     ? "connect-src 'self'"
-    : "connect-src 'self' https://firestore.googleapis.com https://firebaseinstallations.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com";
+    : "connect-src 'self' https://firestore.googleapis.com https://firebaseinstallations.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://script.google.com https://script.googleusercontent.com";
   const frameSrc = isConceptualDemo
     ? "frame-src 'self'"
     : "frame-src 'self' https://maps.google.com https://www.google.com";
