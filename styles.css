@@ -6694,26 +6694,29 @@ li:has(.nav__link-lab) {
 
 .blueprint-dialog {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 1020px;
-  max-height: 92vh;
-  overflow-y: auto;
+  max-height: min(90vh, 840px);
+  overflow: hidden;
   background: #010B15;
   border: 1.5px solid var(--rt-cyan-bright);
   box-shadow: 0 0 50px rgba(0, 191, 255, 0.38);
-  padding: 1.5rem;
+  padding: 1.25rem 1.4rem;
   border-radius: 10px;
   z-index: 10;
 }
 
 .blueprint-header {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   border-bottom: 1px solid var(--rt-border);
-  padding-bottom: 0.95rem;
-  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
 }
 
 .blueprint-title-wrap {
@@ -6739,6 +6742,11 @@ li:has(.nav__link-lab) {
 }
 
 .blueprint-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 0.35rem;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 1.25rem;
@@ -6859,6 +6867,10 @@ li:has(.nav__link-lab) {
   flex-direction: column;
   gap: 0.65rem;
   margin-top: 0.9rem;
+}
+
+.blueprint-unlocked-actions[hidden] {
+  display: none !important;
 }
 
 @media screen and (max-width: 820px) {

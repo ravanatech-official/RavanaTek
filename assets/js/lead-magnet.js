@@ -227,13 +227,16 @@ function initBlueprintLeadMagnet() {
     if (presetSolution && solutionEl && Object.hasOwn(SOLUTION_MODELS, presetSolution)) {
       solutionEl.value = presetSolution;
     }
+    if (honeypotEl) honeypotEl.value = '';
     renderDiagnosticPreview();
     modal.classList.add('active');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    const gridEl = modal.querySelector('.blueprint-grid');
+    if (gridEl) gridEl.scrollTop = 0;
     requestAnimationFrame(() => {
       try {
-        (solutionEl || closeBtn)?.focus({ preventScroll: true });
+        (closeBtn || solutionEl)?.focus({ preventScroll: true });
       } catch (_err) {}
     });
   }

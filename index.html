@@ -57,7 +57,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
         <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-        <link rel="preload" href="styles.css?v=2.6.0" as="style">
+        <link rel="preload" href="styles.css?v=2.8.0" as="style">
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
         <link rel="preload" as="image" href="assets/img/image_01_mobile.webp" type="image/webp" media="(max-width: 640px)" fetchpriority="high">
         <link rel="preload" as="image" href="assets/img/image_01_opt.webp" type="image/webp" media="(min-width: 641px)" fetchpriority="high">
@@ -197,7 +197,7 @@
         <link href="https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css" rel="stylesheet">
 
         <!-- ===== STYLESHEET ===== -->
-        <link rel="stylesheet" href="styles.css?v=2.6.0">
+        <link rel="stylesheet" href="styles.css?v=2.8.0">
 
         <!-- ===== FIREBASE IMPORT MAP ===== -->
         <script type="importmap">
@@ -643,14 +643,14 @@
                         
                         <form id="contact-form" class="contact__form">
                             <div class="hp-field" aria-hidden="true">
-                                <label for="sender-website">Company Website Leave Blank</label>
-                                <input type="text" id="sender-website" name="company_website" tabindex="-1" autocomplete="off">
+                                <label for="sender-website">Ignore field</label>
+                                <input type="text" id="sender-website" name="rt_sec_blank_a" tabindex="-1" autocomplete="one-time-code">
                             </div>
 
                             <div class="form__row--paired">
                                 <div class="form__field">
                                     <label for="sender-name" class="form__label">YOUR FULL NAME</label>
-                                    <input type="text" id="sender-name" required placeholder="Enter your full name" class="form__input">
+                                    <input type="text" id="sender-name" required autocomplete="name" placeholder="Enter your full name" class="form__input">
                                 </div>
 
                                 <div class="form__field">
@@ -1716,23 +1716,23 @@
 
                             <form id="blueprint-lead-form" class="contact__form">
                                 <div class="hp-field" aria-hidden="true">
-                                    <label for="bp-website">Website Leave Blank</label>
-                                    <input type="text" id="bp-website" name="company_website" tabindex="-1" autocomplete="off">
+                                    <label for="bp-website">Ignore field</label>
+                                    <input type="text" id="bp-website" name="rt_sec_blank_b" tabindex="-1" autocomplete="one-time-code">
                                 </div>
 
                                 <div class="form__field">
                                     <label class="form__label" for="bp-name">YOUR FULL NAME</label>
-                                    <input type="text" id="bp-name" required class="form__input" placeholder="Enter your name" maxlength="200">
+                                    <input type="text" id="bp-name" required autocomplete="name" class="form__input" placeholder="Enter your name" maxlength="200">
                                 </div>
 
                                 <div class="form__field">
                                     <label class="form__label" for="bp-email">WORK EMAIL ADDRESS</label>
-                                    <input type="email" id="bp-email" required class="form__input" placeholder="founder@company.com" maxlength="200">
+                                    <input type="email" id="bp-email" required autocomplete="email" class="form__input" placeholder="founder@company.com" maxlength="200">
                                 </div>
 
                                 <div class="form__field">
                                     <label class="form__label" for="bp-company">COMPANY / BRAND NAME (OPTIONAL)</label>
-                                    <input type="text" id="bp-company" class="form__input" placeholder="Your company name" maxlength="160">
+                                    <input type="text" id="bp-company" autocomplete="organization" class="form__input" placeholder="Your company name" maxlength="160">
                                 </div>
 
                                 <button type="submit" id="bp-submit-btn" class="button" style="width: 100%;">
@@ -1765,13 +1765,13 @@
         </div>
 
         <!--===== FIREBASE INITIALIZATION & FIRESTORE INTEGRATION (EXTERNAL MODULE FOR STRICT CSP) =====-->
-        <script type="module" src="assets/js/firebase-init.js?v=2.7.0"></script>
+        <script type="module" src="assets/js/firebase-init.js?v=2.8.0"></script>
 
         <!--===== MAIN JS & GALLERY SCRIPTS =====-->
         <script src="assets/js/projects-data.js?v=2.6.0" defer></script>
         <script src="assets/js/gallery.js?v=2.6.0" defer></script>
         <script type="module" src="assets/js/contact-form.js?v=2.6.0"></script>
-        <script type="module" src="assets/js/lead-magnet.js?v=2.7.0"></script>
-        <script src="main.js?v=2.7.0" defer></script>
+        <script type="module" src="assets/js/lead-magnet.js?v=2.8.0"></script>
+        <script src="main.js?v=2.8.0" defer></script>
     </body>
 </html>
