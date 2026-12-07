@@ -647,6 +647,7 @@ if (hasPublicBuild) {
     '/sitemap.xml',
     '/security.txt',
     '/googled6cb87aabbea33cf.html',
+    '/google6fa99e1a965ea8a9.html',
     '/work1.jpg',
     '/work2.jpg',
     '/work3.jpg',

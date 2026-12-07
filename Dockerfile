@@ -7,7 +7,7 @@ RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 
 COPY scripts/build-public.mjs ./scripts/build-public.mjs
 COPY index.html projects.html services.html privacy.html terms.html security.html data-policy.html 404.html ./
-COPY googled6cb87aabbea33cf.html robots.txt sitemap.xml security.txt styles.css main.js ravana.webp ./
+COPY googled6cb87aabbea33cf.html google6fa99e1a965ea8a9.html robots.txt sitemap.xml security.txt styles.css main.js ravana.webp ./
 COPY favicon.ico favicon.png favicon.svg apple-touch-icon.png manifest.webmanifest ./
 COPY work1.jpg work2.jpg work3.jpg work4.jpg work5.jpg work6.jpg ./
 COPY .well-known ./.well-known

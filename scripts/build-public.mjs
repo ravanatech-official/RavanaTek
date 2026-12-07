@@ -17,6 +17,7 @@ const rootFiles = [
   'data-policy.html',
   '404.html',
   'googled6cb87aabbea33cf.html',
+  'google6fa99e1a965ea8a9.html',
   'robots.txt',
   'sitemap.xml',
   'security.txt',
