@@ -1625,6 +1625,8 @@ section#contact .section-title::after {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
   padding: clamp(0.45rem, 1vh, 0.75rem) clamp(0.75rem, 1.4vw, 1.1rem);
   background: rgba(0, 191, 255, 0.05);
   border: 1px solid var(--rt-border);
@@ -4295,37 +4297,50 @@ main:nth-of-type(1) > section#projects:nth-of-type(4) > div:nth-of-type(2) > div
 }
 
 .services-bottom-cta {
-  padding: 2.5rem;
+  width: 100%;
+  padding: 1.4rem 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 2rem;
-  margin-bottom: 3rem;
+  gap: 1.15rem 2rem;
+  margin-bottom: 1.25rem;
   background: radial-gradient(130% 120% at 10% 10%, rgba(0, 115, 184, 0.22) 0%, rgba(2, 18, 30, 0.95) 60%);
   border: 1.5px solid rgba(0, 191, 255, 0.35);
-  border-radius: 24px;
+  border-radius: 20px;
+}
+
+.services-cta-content {
+  flex: 1 1 380px;
+  min-width: 0;
 }
 
 .services-cta-content h3 {
   font-family: var(--font-hud);
-  font-size: 1.35rem;
+  font-size: 1.18rem;
   color: #fff;
-  letter-spacing: 0.1em;
-  margin-bottom: 0.6rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
 }
 
 .services-cta-content p {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: var(--rt-text-soft);
-  max-width: 620px;
-  line-height: 1.6;
+  max-width: 680px;
+  line-height: 1.45;
+  margin: 0;
 }
 
 .services-cta-btns {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.services-cta-btns .button {
+  padding: 0.7rem 1.05rem;
+  font-size: 0.82rem;
 }
 
 /* ==============================================================
