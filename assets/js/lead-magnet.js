@@ -277,8 +277,14 @@ function initBlueprintLeadMagnet() {
   });
 
   async function persistBlueprintLead(payload) {
+    // A save that never settles must not freeze the modal: give the
+    // Firestore save 10s, then treat it as not confirmed and move on to the
+    // next fallback. Never auto-retry a timed-out write.
     if (typeof window.saveInquiryToFirestore === 'function') {
-      const result = await window.saveInquiryToFirestore(payload);
+      const result = await Promise.race([
+        window.saveInquiryToFirestore(payload),
+        new Promise((resolve) => setTimeout(() => resolve(null), 10000)),
+      ]);
       if (result && result.success === true && result.id) {
         return { success: true, id: result.id };
       }
@@ -294,21 +300,34 @@ function initBlueprintLeadMagnet() {
       }
     }
 
-    const response = await fetch('/api/inquiry', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: payload.name,
-        email: payload.email,
-        service: payload.system,
-        company: payload.company,
-        budget: payload.budget,
-        timeline: payload.timeline,
-        leadType: payload.leadType,
-        message: payload.message,
-        source: payload.source,
-      }),
-    });
+    const apiController = new AbortController();
+    const apiTimeoutId = setTimeout(() => apiController.abort(), 10000);
+    let response;
+    try {
+      response = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: apiController.signal,
+        body: JSON.stringify({
+          name: payload.name,
+          email: payload.email,
+          service: payload.system,
+          company: payload.company,
+          budget: payload.budget,
+          timeline: payload.timeline,
+          leadType: payload.leadType,
+          message: payload.message,
+          source: payload.source,
+        }),
+      });
+    } catch (err) {
+      clearTimeout(apiTimeoutId);
+      if (err && err.name === 'AbortError') {
+        throw new Error('Blueprint lead persistence failed.');
+      }
+      throw err;
+    }
+    clearTimeout(apiTimeoutId);
     const json = await response.json().catch(() => null);
     if (!response.ok || !json || json.success !== true || !json.leadId) {
       throw new Error('Blueprint lead persistence failed.');

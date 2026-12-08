@@ -19,6 +19,7 @@ const GOOGLE_SHEET_WEBHOOK_URL =
 const EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const SOURCE_PATTERN = /^[a-z0-9_:-]{1,64}$/;
 const ALLOWED_LEAD_TYPES = new Set(["project_inquiry", "architecture_blueprint", "speed_audit"]);
+const FIRESTORE_WRITE_TIMEOUT_MS = 10000;
 
 let appInstance = null;
 let firestoreInstance = null;
@@ -193,7 +194,19 @@ export async function saveInquiry(inquiryData) {
       payload.leadType = cleanLeadType;
     }
 
-    const docRef = await addDoc(collection(db, "inquiries"), payload);
+    // A Firestore write can stay pending forever while the backend is
+    // unreachable. Stop waiting after 10s and report a timeout instead of
+    // freezing the caller: the write may still land later, so callers must
+    // not auto-retry (that would duplicate the lead).
+    let writeTimeoutId;
+    const writeTimeout = new Promise((resolve) => {
+      writeTimeoutId = setTimeout(() => resolve(null), FIRESTORE_WRITE_TIMEOUT_MS);
+    });
+    const docRef = await Promise.race([addDoc(collection(db, "inquiries"), payload), writeTimeout]);
+    clearTimeout(writeTimeoutId);
+    if (!docRef) {
+      return { success: false, reason: "timeout" };
+    }
     return { success: true, id: docRef.id };
   } catch (err) {
     handleFirestoreError(err, "create", "inquiries");
