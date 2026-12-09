@@ -16,23 +16,6 @@
   });
   nav.addEventListener('click',function(e){ if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');} });
 })();
-// Hero mockup tabs (auto-rotate until user picks)
-(function(){
-  var tabs=[].slice.call(document.querySelectorAll('.show-tabs button'));
-  var mocks=[].slice.call(document.querySelectorAll('.mock'));
-  var urls=['yourbusiness.lk','yourbusiness.lk/offer','yourname.lk'];
-  var urlEl=document.getElementById('mockUrl'), idx=0, timer=null;
-  function show(i){
-    idx=i;
-    tabs.forEach(function(t,j){t.setAttribute('aria-selected', j===i?'true':'false');});
-    mocks.forEach(function(m,j){m.classList.toggle('active', j===i);});
-    urlEl.textContent=urls[i];
-  }
-  tabs.forEach(function(t,i){t.addEventListener('click',function(){clearInterval(timer);show(i);});});
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    timer=setInterval(function(){show((idx+1)%mocks.length);},4200);
-  }
-})();
 // Marquee
 (function(){
   var items=['BUSINESS WEBSITES','LANDING PAGES','PORTFOLIO WEBSITES','WEBSITE REDESIGN','CARE & UPDATES','BUILD','DEPLOY','SCALE'];
