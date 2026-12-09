@@ -190,7 +190,7 @@
     }
   });
 })();
-// Dropdown sections: open when arrived at via a #process / #faq link
+// Dropdown sections: open when arrived at via an in-page link (nav, hero buttons, skip link)
 (function(){
   function openDrop(id){
     var sec=document.getElementById(id);
@@ -199,11 +199,11 @@
   }
   function openFromHash(){
     var id=window.location.hash.slice(1);
-    if(id==='process' || id==='faq') openDrop(id);
+    if(id) openDrop(id);
   }
   window.addEventListener('hashchange',openFromHash);
   openFromHash();
-  document.querySelectorAll('a[href="#process"],a[href="#faq"]').forEach(function(a){
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener('click',function(){ openDrop(a.getAttribute('href').slice(1)); });
   });
 })();
