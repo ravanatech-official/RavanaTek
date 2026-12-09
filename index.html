@@ -137,6 +137,8 @@ html[data-theme="light"] .btn-gold{background:var(--gold);color:#fff8ea}
 .hero{padding-top:148px;padding-bottom:80px}
 .hero-copy{max-width:880px;margin:0 auto;text-align:center}
 .hero-copy h1{font-size:clamp(2.5rem,6vw,4.6rem)}
+/* hero stays dark in both themes, no background image */
+.hero{--bg:#0a0a0c;--bg2:#101013;--surface:#151518;--surface2:#1b1b1f;--ink:#f4efe4;--muted:#c9c0ab;--faint:#a79d87;--gold:#d9a84e;--gold2:#f0cd82;--gold-ink:#1a1206;--line:rgba(217,168,78,.32);--line2:rgba(244,239,228,.14);color:var(--ink);background:#0a0a0c}
 @media (max-width:680px){
   .hero{padding-bottom:60px}
 }
@@ -341,79 +343,6 @@ footer{border-top:1px solid var(--line2);padding:36px 0 calc(36px + max(env(safe
   .addons .note{margin-left:0}
 }
 @media (max-width:440px){.contact-cards{grid-template-columns:1fr}}
-/* compact layout — less scrolling for the client */
-body{font-size:16px;line-height:1.55}
-section{padding:56px 0}
-.sec-head{margin-bottom:28px}
-.sec-head h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:12px 0 10px}
-.hero{padding-top:112px;padding-bottom:48px}
-.hero h1{margin-top:18px}
-.hero-copy h1{font-size:clamp(2.3rem,5.4vw,3.9rem)}
-.hero-sub{margin-top:16px;font-size:1.05rem}
-.hero-cta{margin-top:24px}
-.hero-meta{margin-top:18px}
-.stat{padding:20px 16px}
-.marquee{padding:12px 0}
-.svc{padding:24px 22px}
-.svc h3{margin:10px 0 6px}
-.price{margin:14px 0 2px}
-.svc ul{margin:12px 0 18px;gap:7px}
-.addons{margin-top:16px;padding:18px 22px}
-.quote-grid{gap:32px}
-.pick{gap:10px}
-.pick label{padding:13px 16px;min-height:56px}
-.total-card{padding:24px 22px}
-.total-sub{margin-bottom:16px}
-.work-body{padding:18px 20px 20px}
-.work-body h3{margin:8px 0 6px}
-.work-link{padding-top:10px}
-.flagship{margin-top:36px}
-.flag{padding:18px 0 4px}
-.flag h4{margin:8px 0 6px}
-.flag .f-kind{margin-top:10px}
-.work-more{margin-top:24px}
-.step{padding-top:16px}
-.step h3{margin:8px 0 6px}
-.about-grid{gap:36px}
-.founder{padding:28px 26px}
-.founder h3{margin:14px 0 4px}
-.founder dl{margin-top:18px;gap:9px}
-.about-copy h2{margin:12px 0}
-.about-copy p{margin-bottom:12px}
-.promise{gap:10px;margin-top:18px}
-summary{padding:15px 4px;min-height:50px}
-details p{padding-bottom:16px}
-.lead-grid{gap:36px}
-.lead-copy h2{margin:12px 0 10px}
-.lead-points{gap:10px;margin-top:20px}
-.lead-form{padding:26px 24px}
-.lead-form .form-note{margin-bottom:16px}
-.field{margin-bottom:13px}
-.field textarea{min-height:84px}
-.contact{padding:64px 0}
-.contact h2{font-size:clamp(2rem,5vw,3.4rem);margin:12px auto}
-.contact-cards{margin-top:32px;gap:12px}
-.c-card{padding:18px}
-footer{padding:24px 0 calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-@media (max-width:680px){
-  section{padding:44px 0}
-  .hero{padding-top:92px;padding-bottom:40px}
-  .work-grid{grid-template-columns:1fr 1fr;gap:12px}
-  .work-body{padding:14px}
-  .work-body h3{font-size:1.02rem}
-  .work-body p{font-size:.85rem}
-  .tag{font-size:.54rem;letter-spacing:.1em;padding:4px 7px}
-  .work-link{font-size:.88rem}
-  .steps{grid-template-columns:1fr 1fr;gap:14px}
-  .svc{padding:20px}
-  .lead-form{padding:22px 18px}
-  .contact{padding:48px 0}
-}
-@media (max-width:440px){
-  .contact-cards{grid-template-columns:1fr 1fr}
-  .c-card{padding:14px}
-  .c-card .v{font-size:.85rem}
-}
 </style>
 </head>
 <body>
