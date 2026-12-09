@@ -190,6 +190,23 @@
     }
   });
 })();
+// Dropdown sections: open when arrived at via a #process / #faq link
+(function(){
+  function openDrop(id){
+    var sec=document.getElementById(id);
+    var d=sec ? sec.querySelector('details.drop') : null;
+    if(d) d.open=true;
+  }
+  function openFromHash(){
+    var id=window.location.hash.slice(1);
+    if(id==='process' || id==='faq') openDrop(id);
+  }
+  window.addEventListener('hashchange',openFromHash);
+  openFromHash();
+  document.querySelectorAll('a[href="#process"],a[href="#faq"]').forEach(function(a){
+    a.addEventListener('click',function(){ openDrop(a.getAttribute('href').slice(1)); });
+  });
+})();
 // Reveal on scroll
 (function(){
   var els=document.querySelectorAll('.reveal');
