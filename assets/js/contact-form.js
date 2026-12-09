@@ -31,7 +31,6 @@ export function bindContactForm(form, feedback, {
     },
     isOnline = () => globalThis.navigator?.onLine !== false,
     pendingNoticeMs = 10000,
-    hardTimeoutMs = 15000,
 } = {}) {
     if (!form || !feedback) return null;
     if (boundForms.has(form)) return boundForms.get(form);
@@ -94,16 +93,8 @@ export function bindContactForm(form, feedback, {
             showFeedback(feedback, 'pending', 'We are still waiting for confirmation. Your message is kept here; please keep this page open or contact us on WhatsApp.', inquiry, documentRef);
         }, pendingNoticeMs);
 
-        // A save that never settles must not freeze the form: stop waiting
-        // after hardTimeoutMs and surface the existing error + WhatsApp
-        // fallback. No auto-retry: a late write must not duplicate the lead.
-        let hardTimeoutId;
-        const hardTimeout = new Promise((_, reject) => {
-            hardTimeoutId = setTimeout(() => reject(new Error('Inquiry timed out.')), hardTimeoutMs);
-        });
-
         try {
-            const result = await Promise.race([saveInquiry(inquiry), hardTimeout]);
+            const result = await saveInquiry(inquiry);
             if (result?.success !== true || typeof result.id !== 'string' || !result.id.trim()) {
                 throw new Error('Inquiry was not acknowledged.');
             }
@@ -114,7 +105,6 @@ export function bindContactForm(form, feedback, {
             showFeedback(feedback, 'error', 'We could not confirm delivery. Your message is still here. Please try again or contact us on WhatsApp.', inquiry, documentRef);
         } finally {
             clearTimeout(slowNotice);
-            clearTimeout(hardTimeoutId);
             [...allControls, button].forEach((control, index) => { control.disabled = disabledStates[index]; });
             button.innerHTML = originalButtonHtml;
             form.setAttribute('aria-busy', 'false');
