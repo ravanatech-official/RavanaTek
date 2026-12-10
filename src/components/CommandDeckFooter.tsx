@@ -14,9 +14,8 @@ export const CommandDeckFooter: React.FC<CommandDeckFooterProps> = ({
   onNavigateIndex,
   telemetry,
 }) => {
-  const isAiLab = screens[currentIndex]?.id === 'ai-lab';
   const canPrev = currentIndex > 0;
-  const canNext = !isAiLab && currentIndex < 4; // Contact (4) is end of linear flow
+  const canNext = currentIndex < screens.length - 1;
 
   return (
     <footer className="deck-footer" id="deck-footer" role="contentinfo">
@@ -71,7 +70,7 @@ export const CommandDeckFooter: React.FC<CommandDeckFooterProps> = ({
         <div className="deck-telemetry-badge">
           <span className="telemetry-dot active" />
           <span className="telemetry-text">
-            SYSTEM // {telemetry ? `${telemetry.status.toUpperCase()} (${telemetry.telemetry.loadSpeed})` : 'OPTIMAL (<0.20s)'}
+            SYSTEM // {telemetry ? `${telemetry.status.toUpperCase()} (${telemetry.telemetry.deliveryWindow || '7-10 days'})` : 'ONLINE (7-10 DAYS)'}
           </span>
         </div>
       </div>

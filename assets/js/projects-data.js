@@ -60,7 +60,7 @@ const CONCEPTUAL_PROJECTS = [
       "Modern Semantic HTML5",
       "Responsive HUD"
     ],
-    "accentColor": "#00E5FF",
+    "accentColor": "#D4AF37",
     "icon": "bx-cube-alt",
     "image": "work3.jpg",
     "tags": [
@@ -106,7 +106,7 @@ const CONCEPTUAL_PROJECTS = [
       "Modern Semantic HTML5",
       "Responsive HUD"
     ],
-    "accentColor": "#00E5FF",
+    "accentColor": "#D4AF37",
     "icon": "bx-cube-alt",
     "image": "work5.jpg",
     "tags": [
@@ -175,7 +175,7 @@ const CONCEPTUAL_PROJECTS = [
       "Modern Semantic HTML5",
       "Responsive HUD"
     ],
-    "accentColor": "#00E5FF",
+    "accentColor": "#D4AF37",
     "icon": "bx-cube-alt",
     "image": "work2.jpg",
     "tags": [
@@ -290,7 +290,7 @@ const CONCEPTUAL_PROJECTS = [
       "Modern Semantic HTML5",
       "Responsive HUD"
     ],
-    "accentColor": "#00E5FF",
+    "accentColor": "#D4AF37",
     "icon": "bx-cube-alt",
     "image": "work1.jpg",
     "tags": [
@@ -474,7 +474,7 @@ const CONCEPTUAL_PROJECTS = [
       "Modern Semantic HTML5",
       "Responsive HUD"
     ],
-    "accentColor": "#00E5FF",
+    "accentColor": "#D4AF37",
     "icon": "bx-cube-alt",
     "image": "work3.jpg",
     "tags": [
@@ -497,7 +497,7 @@ const CONCEPTUAL_PROJECTS = [
       "Modern Semantic HTML5",
       "Responsive HUD"
     ],
-    "accentColor": "#00E5FF",
+    "accentColor": "#D4AF37",
     "icon": "bx-cube-alt",
     "image": "work4.jpg",
     "tags": [
@@ -566,7 +566,7 @@ const CONCEPTUAL_PROJECTS = [
       "Modern Semantic HTML5",
       "Responsive HUD"
     ],
-    "accentColor": "#00E5FF",
+    "accentColor": "#D4AF37",
     "icon": "bx-cube-alt",
     "image": "work1.jpg",
     "tags": [
@@ -658,7 +658,7 @@ const CONCEPTUAL_PROJECTS = [
       "Modern Semantic HTML5",
       "Responsive HUD"
     ],
-    "accentColor": "#00E5FF",
+    "accentColor": "#D4AF37",
     "icon": "bx-cube-alt",
     "image": "work5.jpg",
     "tags": [
@@ -704,7 +704,7 @@ const CONCEPTUAL_PROJECTS = [
       "Modern Semantic HTML5",
       "Responsive HUD"
     ],
-    "accentColor": "#00E5FF",
+    "accentColor": "#D4AF37",
     "icon": "bx-cube-alt",
     "image": "work1.jpg",
     "tags": [
@@ -865,7 +865,7 @@ const CONCEPTUAL_PROJECTS = [
       "Modern Semantic HTML5",
       "Responsive HUD"
     ],
-    "accentColor": "#00E5FF",
+    "accentColor": "#D4AF37",
     "icon": "bx-cube-alt",
     "image": "work2.jpg",
     "tags": [
@@ -888,7 +888,7 @@ const CONCEPTUAL_PROJECTS = [
       "Modern Semantic HTML5",
       "Responsive HUD"
     ],
-    "accentColor": "#00E5FF",
+    "accentColor": "#D4AF37",
     "icon": "bx-cube-alt",
     "image": "work3.jpg",
     "tags": [
@@ -911,7 +911,7 @@ const CONCEPTUAL_PROJECTS = [
       "Modern Semantic HTML5",
       "Responsive HUD"
     ],
-    "accentColor": "#00E5FF",
+    "accentColor": "#D4AF37",
     "icon": "bx-cube-alt",
     "image": "work4.jpg",
     "tags": [
@@ -1003,7 +1003,7 @@ const CONCEPTUAL_PROJECTS = [
       "Modern Semantic HTML5",
       "Responsive HUD"
     ],
-    "accentColor": "#00E5FF",
+    "accentColor": "#D4AF37",
     "icon": "bx-cube-alt",
     "image": "work2.jpg",
     "tags": [
@@ -1026,7 +1026,7 @@ const CONCEPTUAL_PROJECTS = [
       "Modern Semantic HTML5",
       "Responsive HUD"
     ],
-    "accentColor": "#00E5FF",
+    "accentColor": "#D4AF37",
     "icon": "bx-cube-alt",
     "image": "work3.jpg",
     "tags": [
@@ -1049,7 +1049,7 @@ const CONCEPTUAL_PROJECTS = [
       "Modern Semantic HTML5",
       "Responsive HUD"
     ],
-    "accentColor": "#00E5FF",
+    "accentColor": "#D4AF37",
     "icon": "bx-cube-alt",
     "image": "work4.jpg",
     "tags": [
@@ -1072,7 +1072,7 @@ const CONCEPTUAL_PROJECTS = [
       "Modern Semantic HTML5",
       "Responsive HUD"
     ],
-    "accentColor": "#00E5FF",
+    "accentColor": "#D4AF37",
     "icon": "bx-cube-alt",
     "image": "work5.jpg",
     "tags": [

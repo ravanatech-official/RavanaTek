@@ -14,13 +14,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ isActive, onNavigate, pr
       data-screen-index="0"
       data-screen-id="home"
       data-route="/"
-      data-title="RAVANA TECH | Simple, Fast, Professional Websites"
+      data-title="RAVANA TECH — Simple, Fast, Professional Websites"
     >
       <div className="home__container bd-grid">
         <div className="home__data">
           <h1 className="home__brand-title">
             RAVANA<br />
-            <span className="cyan-text">TECH</span>
+            <span className="gold-text">TECH</span>
           </h1>
 
           <div className="home__specialties">
@@ -28,20 +28,20 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ isActive, onNavigate, pr
           </div>
 
           <p className="home__description">
-            Simple, fast, professional websites for small businesses — designed and built by Shanthapriya Silva, Founder of Ravana Tech.
+            Simple, fast, professional websites for small businesses — built from scratch in 7–10 days. Get our free website blueprint and a clear written estimate in USD on WhatsApp.
           </p>
 
           <div className="home__cta-group">
             <button
               type="button"
-              onClick={() => onNavigate('contact')}
+              onClick={() => onNavigate('systems')}
               className="button"
             >
-              <i className="bx bx-rocket" />
-              START YOUR PROJECT
+              <i className="bx bx-layer" />
+              EXPLORE SERVICES
             </button>
             <a
-              href="https://wa.me/94788470610?text=Hello%20Ravana%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20web%20solution%20for%20my%20business."
+              href="https://wa.me/94788470610?text=Hello%20Ravana%20Tech%2C%20I%20would%20like%20to%20start%20a%20website%20project."
               target="_blank"
               rel="noopener noreferrer"
               className="button button-outline"
@@ -49,7 +49,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ isActive, onNavigate, pr
               style={{ borderColor: '#25D366', color: '#25D366' }}
             >
               <i className="bx bxl-whatsapp" />
-              WHATSAPP CHAT
+              START YOUR PROJECT
             </a>
           </div>
 
@@ -75,6 +75,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ isActive, onNavigate, pr
               <i className="bx bxl-instagram" />
             </a>
             <a
+              href="https://x.com/ravanatec"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="home__social-icon"
+              title="X (@ravanatec)"
+              aria-label="X (@ravanatec)"
+            >
+              <i className="bx bxl-twitter" />
+            </a>
+            <a
               href="https://github.com/ravanatech-official"
               target="_blank"
               rel="noopener noreferrer"
@@ -89,16 +99,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ isActive, onNavigate, pr
           {/* Quick Stats Badges */}
           <div className="home__stats-row" style={{ marginTop: '2rem', display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
             <div className="hud-stat-chip">
-              <span className="hud-stat-chip__val">7–10 Days</span>
-              <span className="hud-stat-chip__lbl">DELIVERY</span>
+              <span className="hud-stat-chip__val">7–10D</span>
+              <span className="hud-stat-chip__lbl">DELIVERY WINDOW</span>
             </div>
             <div className="hud-stat-chip">
-              <span className="hud-stat-chip__val">{projectCount > 0 ? `${projectCount}+` : '50+'}</span>
-              <span className="hud-stat-chip__lbl">READY BLUEPRINTS</span>
+              <span className="hud-stat-chip__val">{projectCount > 0 ? `${projectCount}` : '50'}</span>
+              <span className="hud-stat-chip__lbl">CONCEPTUAL DEMOS</span>
             </div>
             <div className="hud-stat-chip">
               <span className="hud-stat-chip__val">100%</span>
-              <span className="hud-stat-chip__lbl">IP OWNERSHIP</span>
+              <span className="hud-stat-chip__lbl">CODE &amp; IP OWNERSHIP</span>
             </div>
           </div>
         </div>

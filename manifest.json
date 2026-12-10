@@ -1,28 +1,28 @@
 {
-  "name": "RAVANA TECH — Web, Software & AI",
+  "name": "RAVANA TECH — Simple, Fast, Professional Websites",
   "short_name": "RAVANA TECH",
-  "description": "High-performance web applications, resilient software architectures, and AI-driven solutions by Shanthapriya Silva.",
+  "description": "Ravana Tech — Shanthapriya Silva builds simple, fast, professional websites for small businesses.",
   "start_url": "/",
   "id": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#030712",
-  "theme_color": "#030712",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "lang": "en",
   "dir": "ltr",
-  "categories": ["business", "developer", "technology"],
+  "categories": ["business", "design", "technology"],
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "/assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/Ravana.webp",
+      "src": "/assets/img/icon-512.png",
       "sizes": "512x512",
-      "type": "image/webp",
-      "purpose": "any"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

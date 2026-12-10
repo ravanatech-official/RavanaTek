@@ -52,11 +52,11 @@ showMenu('nav-toggle', 'nav-menu');
 const SCREENS = [
     { id: 'home', route: '/', label: 'Home', title: 'RAVANA TECH | Simple, Fast, Professional Websites' },
     { id: 'about', route: '/about', label: 'About', title: 'ABOUT // RAVANA TECH | Simple, Fast, Professional Websites' },
-    { id: 'systems', route: '/systems', label: 'Services', title: 'SERVICES // RAVANA TECH | Web Development Studio' },
+    { id: 'systems', route: '/systems', label: 'Services', title: 'SERVICES // RAVANA TECH | Simple, Fast, Professional Websites' },
     { id: 'projects', route: '/#projects', label: 'Projects', title: 'PROJECTS // RAVANA TECH | Simple, Fast, Professional Websites' },
     { id: 'contact', route: '/contact', label: 'Contact', title: 'START YOUR PROJECT // RAVANA TECH' }
 ];
-const MAIN_SCREEN_COUNT = 5;
+const MAIN_SCREEN_COUNT = SCREENS.length;
 
 let currentScreenIndex = 0;
 let isSwitching = false;
@@ -117,11 +117,7 @@ function announceScreen(screen, index) {
     if (!live) return;
     live.textContent = '';
     requestAnimationFrame(() => {
-        if (index < MAIN_SCREEN_COUNT) {
-            live.textContent = `${screen.label}, screen ${index + 1} of ${MAIN_SCREEN_COUNT}`;
-        } else {
-            live.textContent = `${screen.label}`;
-        }
+        live.textContent = `${screen.label}, screen ${index + 1} of ${MAIN_SCREEN_COUNT}`;
     });
 }
 
@@ -240,7 +236,6 @@ function switchScreen(target, updateHistory = true, options = {}) {
 }
 
 function stepScreen(delta) {
-    if (currentScreenIndex >= MAIN_SCREEN_COUNT) return;
     const nextIndex = ((currentScreenIndex + delta) % MAIN_SCREEN_COUNT + MAIN_SCREEN_COUNT) % MAIN_SCREEN_COUNT;
     switchScreen(nextIndex, true, {
         direction: delta > 0 ? 'next' : 'prev',
@@ -276,20 +271,10 @@ document.addEventListener('click', (e) => {
 const prevBtn = document.getElementById('deck-prev-btn');
 const nextBtn = document.getElementById('deck-next-btn');
 if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-        if (currentScreenIndex === 5) {
-            switchScreen('contact', true, { direction: 'prev', force: true });
-        } else {
-            stepScreen(-1);
-        }
-    });
+    prevBtn.addEventListener('click', () => stepScreen(-1));
 }
 if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-        if (currentScreenIndex < MAIN_SCREEN_COUNT) {
-            stepScreen(1);
-        }
-    });
+    nextBtn.addEventListener('click', () => stepScreen(1));
 }
 
 // Browser Back / Forward & Hash Restoration
@@ -336,18 +321,7 @@ window.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
 
     // Ignore deck navigation while menu or any modal is open
-    if (isMobileMenuOpen()) return;
-
-    const cvEditorModal = document.getElementById('cv-real-editor-modal');
-    if (cvEditorModal && cvEditorModal.classList.contains('active')) {
-        if (e.key === 'Escape') {
-            cvEditorModal.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-        return;
-    }
-
-    if (isAnyModalOpen()) return;
+    if (isMobileMenuOpen() || isAnyModalOpen()) return;
 
     const activeEl = document.activeElement;
     if (activeEl && ['input', 'textarea', 'select'].includes(activeEl.tagName.toLowerCase())) return;
@@ -378,9 +352,9 @@ window.addEventListener('keydown', (e) => {
 // Unified Deck Gesture & Wheel Engine (1 scroll = 1 screen, 5 scrolls = 5 screens; preserves inner scroll, pinch zoom, modals & inputs)
 (function initDeckScrollAndSwipeEngine() {
     const EXCLUDED_GESTURE_SELECTOR =
-        'input, textarea, select, option, [contenteditable="true"], dialog, [role="dialog"], .gallery-preview-modal, .cv-editor-modal, .blueprint-modal, iframe, .doc-scanner-viewport, .mdr-table-responsive, [data-no-deck-swipe]';
+        'input, textarea, select, option, [contenteditable="true"], dialog, [role="dialog"], .gallery-preview-modal, .blueprint-modal, iframe, [data-no-deck-swipe]';
     const EXCLUDED_WHEEL_SELECTOR =
-        'textarea, select, option, [contenteditable="true"], dialog, [role="dialog"], .gallery-preview-modal, .cv-editor-modal, .blueprint-modal, iframe, .doc-scanner-viewport, .mdr-table-responsive, [data-no-deck-swipe]';
+        'textarea, select, option, [contenteditable="true"], dialog, [role="dialog"], .gallery-preview-modal, .blueprint-modal, iframe, [data-no-deck-swipe]';
 
     let gesture = null;
     const activePointers = new Set();
@@ -455,7 +429,6 @@ window.addEventListener('keydown', (e) => {
     window.addEventListener('wheel', (e) => {
         if (e.ctrlKey || e.metaKey || isPinchZoomed()) return;
         if (isMobileMenuOpen() || isAnyModalOpen()) return;
-        if (currentScreenIndex >= MAIN_SCREEN_COUNT) return;
         if (e.target && typeof e.target.closest === 'function' && e.target.closest(EXCLUDED_WHEEL_SELECTOR)) {
             return;
         }
@@ -479,7 +452,6 @@ window.addEventListener('keydown', (e) => {
 
         const now = performance.now();
         if (isSwitching || now < wheelCooldownUntil) {
-            // Absorb continuous trackpad inertia tail so 1 flick never jumps multiple screens
             const isContinuousStream = now - lastWheelTs < 85;
             if (isContinuousStream && absDelta <= lastWheelDeltaAbs + 15 && absDelta < 75) {
                 wheelCooldownUntil = Math.max(wheelCooldownUntil, now + 130);
@@ -542,7 +514,7 @@ window.addEventListener('keydown', (e) => {
         if (!gesture || gesture.source !== 'pointer' || e.pointerId !== gesture.id) return;
         const finished = gesture;
         gesture = null;
-        if (!finished.cancelled && !isMobileMenuOpen() && !isAnyModalOpen() && currentScreenIndex < MAIN_SCREEN_COUNT) {
+        if (!finished.cancelled && !isMobileMenuOpen() && !isAnyModalOpen()) {
             commitTouchGesture(finished, e.clientX, e.clientY);
         }
     }, { passive: true });
@@ -597,7 +569,7 @@ window.addEventListener('keydown', (e) => {
         const t = Array.from(e.changedTouches || []).find((item) => item.identifier === gesture.id) || e.changedTouches?.[0];
         const finished = gesture;
         gesture = null;
-        if (!t || finished.cancelled || isMobileMenuOpen() || isAnyModalOpen() || currentScreenIndex >= MAIN_SCREEN_COUNT) return;
+        if (!t || finished.cancelled || isMobileMenuOpen() || isAnyModalOpen()) return;
         commitTouchGesture(finished, t.clientX, t.clientY);
     }, { passive: true });
 
@@ -696,10 +668,8 @@ if (document.readyState === 'loading') {
     let lastRenderTime = 0;
     let isRunning = false;
 
-    const FPS = 15; // Lightweight cadence for smooth cyber ambience with minimal CPU/GPU footprint
+    const FPS = 15;
     const FRAME_INTERVAL = 1000 / FPS;
-
-    // Characters: futuristic mix of cyber glyphs, binary, hex, and tech characters
     const CHARACTERS = '010101RAVANATECHｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈﾊﾋﾎﾏﾐﾑﾒﾓﾔﾕﾗﾘﾜXYZ<>{}/*#$';
     const FONT_SIZE = 18;
 
@@ -707,7 +677,6 @@ if (document.readyState === 'loading') {
         const parent = canvas.parentElement;
         if (!parent) return;
 
-        // Cap DPR to 1 for background ambient canvas to save up to 75% GPU and RAM buffer memory
         width = parent.clientWidth || window.innerWidth;
         height = parent.clientHeight || window.innerHeight;
 
@@ -722,7 +691,7 @@ if (document.readyState === 'loading') {
             drops[i] = Math.floor(Math.random() * -40);
         }
 
-        ctx.fillStyle = '#01060D';
+        ctx.fillStyle = '#000000';
         ctx.fillRect(0, 0, width, height);
     }
 
@@ -737,8 +706,7 @@ if (document.readyState === 'loading') {
         if (delta < FRAME_INTERVAL) return;
         lastRenderTime = currentTime - (delta % FRAME_INTERVAL);
 
-        // Smooth translucent fade for elegant streaming trails
-        ctx.fillStyle = 'rgba(1, 6, 13, 0.09)';
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.09)';
         ctx.fillRect(0, 0, width, height);
 
         ctx.font = `${FONT_SIZE}px "Courier New", monospace`;
@@ -749,15 +717,11 @@ if (document.readyState === 'loading') {
             const y = drops[i] * FONT_SIZE;
 
             if (y > 0 && y < height + FONT_SIZE) {
-                // High-performance direct glyph rendering without shadowBlur memory thrashing
-                ctx.fillStyle = '#ffffff';
+                ctx.fillStyle = '#F2D675';
                 ctx.fillText(char, x, y);
-
-                // Trailing character color
-                ctx.fillStyle = '#00e1ff';
+                ctx.fillStyle = '#D4AF37';
             }
 
-            // Loop reset with staggered random intervals
             if (y > height && Math.random() > 0.975) {
                 drops[i] = 0;
             } else {
@@ -782,14 +746,12 @@ if (document.readyState === 'loading') {
         }
     }
 
-    // Keep running smoothly across all screen transitions
     window.addEventListener('screenchange', () => {
         if (!document.hidden && !isRunning) {
             startAnimation();
         }
     });
 
-    // Pause when tab is inactive / hidden to conserve device power
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
             stopAnimation();
@@ -804,10 +766,10 @@ if (document.readyState === 'loading') {
         resizeTimer = setTimeout(resize, 150);
     }, { passive: true });
 
-    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const bootMatrix = () => {
         resize();
-        if (!document.hidden && !prefersReducedMotion) {
+        if (!document.hidden && !reducedMotion) {
             startAnimation();
         }
     };
@@ -834,7 +796,6 @@ if (document.readyState === 'loading') {
 
     function prefetchUrl(url) {
         if (!url || prefetchedUrls.has(url)) return;
-        // Strictly prevent prefetching heavy multi-megabyte project files into memory
         if (!ALLOWED_PREFETCH.has(url)) return;
 
         try {
@@ -847,7 +808,6 @@ if (document.readyState === 'loading') {
         } catch (e) {}
     }
 
-    // Prefetch only on intentional navigation cues
     document.addEventListener('mouseover', (e) => {
         const anchor = e.target.closest('a');
         if (anchor && anchor.origin === window.location.origin) {

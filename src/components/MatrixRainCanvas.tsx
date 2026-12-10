@@ -40,7 +40,7 @@ export const MatrixRainCanvas: React.FC = () => {
         drops[i] = Math.floor(Math.random() * -40);
       }
 
-      ctx.fillStyle = '#01060D';
+      ctx.fillStyle = '#000000';
       ctx.fillRect(0, 0, width, height);
     }
 
@@ -56,7 +56,7 @@ export const MatrixRainCanvas: React.FC = () => {
       lastRenderTime = currentTime - (delta % FRAME_INTERVAL);
 
       // Translucent fade for matrix rain trails
-      ctx.fillStyle = 'rgba(1, 6, 13, 0.09)';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.09)';
       ctx.fillRect(0, 0, width, height);
 
       ctx.font = `${FONT_SIZE}px "Courier New", monospace`;
@@ -67,9 +67,9 @@ export const MatrixRainCanvas: React.FC = () => {
         const y = drops[i] * FONT_SIZE;
 
         if (y > 0 && y < height + FONT_SIZE) {
-          ctx.fillStyle = '#ffffff';
+          ctx.fillStyle = '#F2D675';
           ctx.fillText(char, x, y);
-          ctx.fillStyle = '#00e1ff';
+          ctx.fillStyle = '#D4AF37';
         }
 
         if (y > height && Math.random() > 0.975) {

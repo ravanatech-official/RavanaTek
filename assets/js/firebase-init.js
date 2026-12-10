@@ -20,19 +20,6 @@ const EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const SOURCE_PATTERN = /^[a-z0-9_:-]{1,64}$/;
 const ALLOWED_LEAD_TYPES = new Set(["project_inquiry", "architecture_blueprint", "speed_audit"]);
 
-// Per-leg timeout: a hung backend must never block the lead chain forever.
-const LEG_TIMEOUT_MS = 10000;
-
-function withTimeout(promise, ms = LEG_TIMEOUT_MS) {
-  let timer = null;
-  const timeout = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error("Lead persistence leg timed out.")), ms);
-  });
-  return Promise.race([promise, timeout]).finally(() => {
-    if (timer) clearTimeout(timer);
-  });
-}
-
 let appInstance = null;
 let firestoreInstance = null;
 export let analytics = null;
@@ -111,7 +98,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
   }
 }
 
-export async function saveInquiryToGoogleSheet(payload) {
+export async function saveInquiryToGoogleSheet(payload, { timeoutMs = 10000 } = {}) {
   if (!GOOGLE_SHEET_WEBHOOK_URL) {
     return { success: false, reason: "webhook_not_configured" };
   }
@@ -139,26 +126,25 @@ export async function saveInquiryToGoogleSheet(payload) {
   });
 
   const controller = new AbortController();
-  const sheetTimeoutId = setTimeout(() => controller.abort(), LEG_TIMEOUT_MS);
-  let response;
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    response = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+    const response = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body,
       signal: controller.signal
     });
+    const json = await response.json().catch(() => null);
+    if (!response.ok || !json || json.success !== true || typeof json.id !== "string" || !json.id.trim()) {
+      throw new Error("Google Sheet inquiry endpoint did not return a confirmed receipt.");
+    }
+    return { success: true, id: json.id.trim(), backend: "google_sheet" };
   } finally {
-    clearTimeout(sheetTimeoutId);
+    clearTimeout(timeoutId);
   }
-  const json = await response.json().catch(() => null);
-  if (!response.ok || !json || json.success !== true || typeof json.id !== "string" || !json.id.trim()) {
-    throw new Error("Google Sheet inquiry endpoint did not return a confirmed receipt.");
-  }
-  return { success: true, id: json.id.trim(), backend: "google_sheet" };
 }
 
-export async function saveInquiry(inquiryData) {
+export async function saveInquiry(inquiryData, { timeoutMs = 10000 } = {}) {
   const cleanName = stripControlChars(inquiryData?.name).replace(/[\r\n]+/g, " ").slice(0, 200);
   const cleanEmail = stripControlChars(inquiryData?.email).replace(/[\r\n\s]+/g, "").slice(0, 200);
   const cleanSystem = stripControlChars(inquiryData?.system).replace(/[\r\n]+/g, " ").slice(0, 200);
@@ -214,13 +200,24 @@ export async function saveInquiry(inquiryData) {
       payload.leadType = cleanLeadType;
     }
 
-    const docRef = await withTimeout(addDoc(collection(db, "inquiries"), payload));
+    const writePromise = addDoc(collection(db, "inquiries"), payload);
+    writePromise.catch(() => {});
+    let timeoutId;
+    const timeoutPromise = new Promise((_, reject) => {
+      timeoutId = setTimeout(() => reject(new Error("firestore_timeout")), timeoutMs);
+    });
+    let docRef;
+    try {
+      docRef = await Promise.race([writePromise, timeoutPromise]);
+    } finally {
+      clearTimeout(timeoutId);
+    }
     return { success: true, id: docRef.id };
   } catch (err) {
     handleFirestoreError(err, "create", "inquiries");
     if (typeof window !== "undefined" && PRODUCTION_FIREBASE_HOSTS.has(window.location.hostname)) {
       try {
-        return await saveInquiryToGoogleSheet(sanitizedFallbackInput);
+        return await saveInquiryToGoogleSheet(sanitizedFallbackInput, { timeoutMs });
       } catch (sheetErr) {
         return { success: false, error: sheetErr };
       }

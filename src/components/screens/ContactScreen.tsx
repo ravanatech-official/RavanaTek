@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { postInquiry } from '../../lib/inquiry.ts';
 
 interface ContactScreenProps {
   isActive: boolean;
@@ -9,11 +10,10 @@ interface ContactScreenProps {
 export const ContactScreen: React.FC<ContactScreenProps> = ({
   isActive,
   selectedService,
-  onNavigate,
 }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [service, setService] = useState(selectedService || 'Bespoke High-Speed Websites');
+  const [service, setService] = useState(selectedService || 'Business Website');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{
@@ -22,7 +22,6 @@ export const ContactScreen: React.FC<ContactScreenProps> = ({
     leadId?: string;
   }>({ type: '', msg: '' });
 
-  // Update service if prop changes
   React.useEffect(() => {
     if (selectedService) {
       setService(selectedService);
@@ -44,62 +43,34 @@ export const ContactScreen: React.FC<ContactScreenProps> = ({
     setFeedback({ type: '', msg: '' });
 
     try {
-      const res = await fetch('/api/inquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          service: service.trim(),
-          message: message.trim(),
-          source: 'react_website_contact_form',
-        }),
+      const leadId = await postInquiry({
+        name: name.trim(),
+        email: email.trim(),
+        service: service.trim(),
+        message: message.trim(),
       });
-
-      const data = await res.json();
-      const leadId = data.leadId || `LEAD-${Date.now().toString(36).toUpperCase()}`;
 
       setFeedback({
         type: 'success',
-        msg: `Thank you, ${name}! Your inquiry for ${service} has been received and permanently stored. Our team will review your requirements and respond promptly.`,
+        msg: `Thank you, ${name.trim()}! Your inquiry for ${service} has been received. We will review your requirements and reply with a written estimate on WhatsApp.`,
         leadId,
       });
 
-      // Clear form
       setName('');
       setEmail('');
       setMessage('');
-    } catch (err) {
-      // In case server route is delayed, save locally and show success
-      const leadId = `LEAD-${Date.now().toString(36).toUpperCase()}`;
-      try {
-        const localLeads = JSON.parse(localStorage.getItem('ravana_leads') || '[]');
-        localLeads.push({
-          id: leadId,
-          name,
-          email,
-          service,
-          message,
-          timestamp: new Date().toISOString(),
-        });
-        localStorage.setItem('ravana_leads', JSON.stringify(localLeads));
-      } catch (e) {}
-
+    } catch {
       setFeedback({
-        type: 'success',
-        msg: `Thank you, ${name}! Your inquiry for ${service} has been saved. We will review your requirements and get back to you within 60 minutes.`,
-        leadId,
+        type: 'error',
+        msg: 'We could not confirm delivery right now. Your message is still here — please try again or chat directly on WhatsApp (+94 78 847 0610).',
       });
-      setName('');
-      setEmail('');
-      setMessage('');
     } finally {
       setSubmitting(false);
     }
   };
 
   const waText = encodeURIComponent(
-    `Hello Ravana Tech! I would like to discuss a project inquiry.\n\nService: ${service}\nMessage: ${message || 'I would like to explore a custom web solution for my business.'}`
+    `Hello Ravana Tech! I would like to discuss a website project.\n\nService: ${service}\nMessage: ${message || 'I would like to request a written estimate in USD.'}`
   );
   const waUrl = `https://wa.me/94788470610?text=${waText}`;
 
@@ -114,19 +85,19 @@ export const ContactScreen: React.FC<ContactScreenProps> = ({
     >
       <div className="contact__container bd-grid">
         <div className="contact__info">
-          <span className="section-subtitle">DIRECT ARCHITECT DISPATCH</span>
+          <span className="section-subtitle">READY TO GROW YOUR BUSINESS?</span>
           <h2 className="section-title">START YOUR PROJECT</h2>
 
           <p className="contact__text">
-            Have a project in mind, an existing system to accelerate, or an idea to bring to life? Send an inquiry or reach out directly on WhatsApp for an immediate response.
+            Chat with Shanthapriya directly on WhatsApp, send an email, or submit the form here and receive a clear written estimate in USD based on your requirements.
           </p>
 
           <div className="contact__items-list">
             <div className="contact__item hud-panel">
               <i className="bx bxl-whatsapp contact__icon" style={{ color: '#25D366' }} />
               <div>
-                <h4>WHATSAPP FAST-TRACK</h4>
-                <p>+94 78 847 0610 (Direct to Shanthapriya)</p>
+                <h4>WHATSAPP DIRECT CHAT</h4>
+                <p>+94 78 847 0610 (Chat with Shanthapriya directly)</p>
                 <a
                   href="https://wa.me/94788470610"
                   target="_blank"
@@ -141,7 +112,7 @@ export const ContactScreen: React.FC<ContactScreenProps> = ({
             <div className="contact__item hud-panel">
               <i className="bx bx-envelope contact__icon" />
               <div>
-                <h4>EMAIL INQUIRIES</h4>
+                <h4>DIRECT EMAIL INQUIRIES</h4>
                 <p>info.ravanatech@gmail.com</p>
                 <a href="mailto:info.ravanatech@gmail.com" className="contact__link">
                   Send Email &rarr;
@@ -150,33 +121,15 @@ export const ContactScreen: React.FC<ContactScreenProps> = ({
             </div>
 
             <div className="contact__item hud-panel">
-              <i className="bx bx-globe contact__icon" />
+              <i className="bx bx-map contact__icon" />
               <div>
-                <h4>OPERATIONAL DISPATCH</h4>
-                <p>Ja-Ela, Colombo, Sri Lanka // Worldwide Remote Engagements</p>
-                <span className="hud-code" style={{ fontSize: '0.75rem', color: 'var(--rt-cyan)' }}>
-                  TIMEZONE: GMT +05:30 (FLEXIBLE AVAILABILITY)
+                <h4>JA-ELA, COLOMBO, SRI LANKA</h4>
+                <p>6A, U.L.L. Perera Mawatha, Ja-Ela, Sri Lanka 11350</p>
+                <span className="hud-code" style={{ fontSize: '0.75rem', color: 'var(--rt-gold)' }}>
+                  DELIVERY WINDOW: 7–10 DAYS (WRITTEN USD ESTIMATE)
                 </span>
               </div>
             </div>
-          </div>
-
-          {/* Dedicated Entrance to AI LAB */}
-          <div style={{ marginTop: '1.5rem' }}>
-            <button
-              type="button"
-              onClick={() => onNavigate('ai-lab')}
-              className="button button-outline"
-              style={{
-                borderColor: 'var(--rt-cyan-bright)',
-                color: 'var(--rt-cyan-bright)',
-                fontSize: '0.8rem',
-                padding: '0.5rem 1rem',
-              }}
-            >
-              <i className="bx bx-brain" />
-              OPEN AI &amp; AUTOMATION LAB
-            </button>
           </div>
         </div>
 
@@ -187,62 +140,62 @@ export const ContactScreen: React.FC<ContactScreenProps> = ({
           <span className="hud-corner hud-corner-bl" />
           <span className="hud-corner hud-corner-br" />
 
-          <h3 className="contact__form-title">PROJECT SPECIFICATION FORM</h3>
-          <p className="contact__form-sub">Direct intake into Ravana Tech project database.</p>
+          <h3 className="contact__form-title">PROJECT INQUIRY FORM</h3>
+          <p className="contact__form-sub">Share your requirements for a written estimate on WhatsApp.</p>
 
           <form onSubmit={handleSubmit} className="contact__form" id="contact-form">
             <div className="form__group">
-              <label htmlFor="sender-name">YOUR NAME / ORGANIZATION *</label>
+              <label htmlFor="sender-name">YOUR FULL NAME *</label>
               <input
                 type="text"
                 id="sender-name"
                 name="name"
                 required
-                placeholder="e.g. Elena Rostova / Apex Global"
+                placeholder="Enter your full name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
               />
             </div>
 
             <div className="form__group">
-              <label htmlFor="sender-email">BUSINESS EMAIL ADDRESS *</label>
+              <label htmlFor="sender-email">WORK OR PERSONAL EMAIL *</label>
               <input
                 type="email"
                 id="sender-email"
                 name="email"
                 required
-                placeholder="elena@apex.com"
+                placeholder="name@company.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>
 
             <div className="form__group">
-              <label htmlFor="sender-system">SERVICE SECTOR</label>
+              <label htmlFor="sender-system">WHAT DO YOU WANT TO BUILD?</label>
               <select
                 id="sender-system"
                 name="service"
                 value={service}
                 onChange={(e) => setService(e.target.value)}
               >
-                <option value="Bespoke High-Speed Websites">Bespoke High-Speed Websites</option>
-                <option value="High-Converting Online Stores">High-Converting Online Stores</option>
-                <option value="Custom Web Apps & Portals">Custom Web Apps &amp; Portals</option>
-                <option value="Cloud Architecture & Edge Hosting">Cloud Architecture &amp; Edge Hosting</option>
-                <option value="SEO & Speed Optimization">SEO &amp; Speed Optimization</option>
-                <option value="Maintenance & 24/7 Priority Support">Maintenance &amp; Priority Support</option>
-                <option value="AI Workflow Automation & OCR">AI Workflow Automation &amp; OCR</option>
+                <option value="Business Website">Business Website</option>
+                <option value="Landing Page">Landing Page</option>
+                <option value="Portfolio Website">Portfolio Website</option>
+                <option value="Website Redesign">Website Redesign</option>
+                <option value="Website Care & Updates">Website Care &amp; Updates</option>
+                <option value="Menu / Catalogue Website">Menu / Catalogue Website</option>
+                <option value="General Web Consultation">General Web Consultation</option>
               </select>
             </div>
 
             <div className="form__group">
-              <label htmlFor="sender-message">PROJECT SCOPE &amp; TIMELINE *</label>
+              <label htmlFor="sender-message">PROJECT GOALS &amp; REQUIREMENTS *</label>
               <textarea
                 id="sender-message"
                 name="message"
                 rows={4}
                 required
-                placeholder="Describe your current system, targets, desired features, or launch timeline..."
+                placeholder="Share your pages, whether photos/text are ready, or your current website link..."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
               />
@@ -251,11 +204,11 @@ export const ContactScreen: React.FC<ContactScreenProps> = ({
             <button type="submit" disabled={submitting} className="button form__submit-btn">
               {submitting ? (
                 <>
-                  <i className="bx bx-loader-alt bx-spin" /> SUBMITTING INQUIRY...
+                  <i className="bx bx-loader-alt bx-spin" /> SENDING INQUIRY...
                 </>
               ) : (
                 <>
-                  <i className="bx bx-send" /> TRANSMIT INQUIRY
+                  <i className="bx bx-send" /> REQUEST WRITTEN ESTIMATE
                 </>
               )}
             </button>
@@ -266,33 +219,31 @@ export const ContactScreen: React.FC<ContactScreenProps> = ({
               <div>{feedback.msg}</div>
               {feedback.leadId && (
                 <div style={{ marginTop: '0.5rem', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>
-                  REFERENCE: <span className="cyan-text">#{feedback.leadId}</span>
+                  REFERENCE: <span className="gold-text">#{feedback.leadId}</span>
                 </div>
               )}
-              {feedback.type === 'success' && (
-                <div style={{ marginTop: '0.75rem' }}>
-                  <a
-                    href={waUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.4rem',
-                      padding: '0.45rem 0.85rem',
-                      background: '#25D366',
-                      borderRadius: '4px',
-                      color: '#000',
-                      fontWeight: 600,
-                      fontSize: '0.78rem',
-                      fontFamily: 'var(--font-hud)',
-                      textDecoration: 'none',
-                    }}
-                  >
-                    <i className="bx bxl-whatsapp" style={{ fontSize: '1rem' }} /> CHAT WITH US ON WHATSAPP
-                  </a>
-                </div>
-              )}
+              <div style={{ marginTop: '0.75rem' }}>
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    padding: '0.45rem 0.85rem',
+                    background: '#25D366',
+                    borderRadius: '4px',
+                    color: '#000',
+                    fontWeight: 600,
+                    fontSize: '0.78rem',
+                    fontFamily: 'var(--font-hud)',
+                    textDecoration: 'none',
+                  }}
+                >
+                  <i className="bx bxl-whatsapp" style={{ fontSize: '1rem' }} /> CHAT WITH US ON WHATSAPP
+                </a>
+              </div>
             </div>
           )}
         </div>

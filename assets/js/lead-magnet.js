@@ -6,115 +6,125 @@ const EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const SOLUTION_MODELS = {
   business: {
     label: 'Business Website',
-    stack: 'Responsive business website + WhatsApp enquiries + written USD estimate',
-    sprint: '7–10 Days (2 Staging Reviews)',
-    budget: '$590 – $1,200 USD',
-    uplift: 'Simple, fast, professional business website',
+    stack: 'Mobile-Friendly Pages + Google-Ready Setup + Contact & WhatsApp Inquiry',
+    sprint: '7–10 Days',
+    budget: 'From $590 USD',
+    uplift: 'Fast Loading · Clear Layout · Built for Small Businesses',
     roadmap: [
-      'Clear homepage, services and contact sections',
-      'Mobile-friendly responsive design',
-      'WhatsApp enquiry button on every page',
-      'Contact form with written USD estimate',
-      '100% source code handover',
+      'Home, About, Services, and Contact pages laid out cleanly for desktop and phone',
+      'Direct WhatsApp chat link and validated contact form with written estimate intake',
+      'Basic Google search setup (titles, descriptions, and fast image loading)',
+      'SSL security, contact protections, and mobile responsiveness check',
+      'Clean launch on your domain with full ownership of your files',
     ],
   },
   landing: {
     label: 'Landing Page',
-    stack: 'Fast landing page + enquiry form + WhatsApp',
+    stack: 'Focused Single-Page Layout + Clear CTA + Lead Form & WhatsApp',
     sprint: '7–10 Days',
-    budget: '$390 – $750 USD',
-    uplift: 'Simple, fast landing page that turns visitors into enquiries',
+    budget: 'From $390 USD',
+    uplift: 'Clear Offer Presentation · Fast Mobile Experience',
     roadmap: [
-      'Clear headline and a single call to action',
-      'Mobile-first layout that loads fast',
-      'Enquiry form and WhatsApp button',
-      'Simple, focused one-page design',
-      '100% source code handover',
+      'Focused single-page structure presenting one offer clearly above the fold',
+      'Direct inquiry form and WhatsApp button calibrated for mobile visitors',
+      'Clean typography and compressed visuals for quick mobile page loads',
+      'Launch checklist covering metadata, social share cards, and form validation',
+      'Written USD estimate and transparent handover after your review',
     ],
   },
   portfolio: {
     label: 'Portfolio Website',
-    stack: 'Portfolio website + project showcase + WhatsApp enquiries',
+    stack: 'Project Showcase + About / Services Pages + Direct Inquiry Flow',
     sprint: '7–10 Days',
     budget: 'Ask us for a quote',
-    uplift: 'Clean portfolio website that shows your best work',
+    uplift: 'Clean Visual Hierarchy · Built for Freelancers & Creatives',
     roadmap: [
-      'Project showcase with your best work',
-      'About section and contact details',
-      'Mobile-friendly responsive design',
-      'WhatsApp enquiry button',
-      '100% source code handover',
+      'Structured project gallery highlighting your best work with clean previews',
+      'Personal bio, service summary, and clear WhatsApp/email inquiry path',
+      'Optimized image sizing so photo-heavy pages open smoothly on mobile',
+      'Share-ready links and basic search setup for personal brand discovery',
+      'Direct deployment and straightforward walkthrough of how updates work',
     ],
   },
   redesign: {
     label: 'Website Redesign',
-    stack: 'Website redesign + content refresh + mobile-friendly layout',
+    stack: 'Modern Visual Refresh + Mobile Cleanup + Speed Improvements',
     sprint: '7–10 Days',
-    budget: '$490 – $1,100 USD',
-    uplift: 'Modern redesign of your existing website',
+    budget: 'From $490 USD',
+    uplift: 'Updated Look · Cleaner Navigation · Better Mobile Usability',
     roadmap: [
-      'Review of your current website',
-      'Modern, clean new design',
-      'Content refresh and mobile-friendly layout',
-      'WhatsApp enquiry and contact form',
-      '100% source code handover',
+      'Review of your existing website layout, broken sections, and mobile spacing',
+      'Updated visual design, clearer calls-to-action, and streamlined navigation',
+      'Cleanup of heavy scripts and oversized images slowing down phone views',
+      'Working contact form and WhatsApp handoff checked end to end',
+      'Smooth launch transition preserving existing key page addresses',
     ],
   },
   care: {
     label: 'Website Care & Updates',
-    stack: 'Monthly website care + content updates + fixes',
-    sprint: 'Monthly Care',
-    budget: 'From $49/month',
-    uplift: 'Monthly updates, fixes and care for your website',
+    stack: 'Ongoing Content Edits + Backups + Uptime & Security Checks',
+    sprint: 'Monthly',
+    budget: 'From $49 USD / month',
+    uplift: 'Regular Text/Photo Updates · Peace of Mind Without a Rebuild',
     roadmap: [
-      'Monthly content updates',
-      'Small fixes and improvements',
-      'Regular check that everything works',
-      'Priority WhatsApp support',
-      'Monthly care update on WhatsApp',
+      'Text edits, photo swaps, price updates, and banner changes handled for you',
+      'Scheduled backups and regular security/SSL checks on your live site',
+      'Periodic form and WhatsApp link verification so enquiries keep flowing',
+      'Simple WhatsApp request channel whenever you need a page adjustment',
+      'Flexible monthly plan with clear scope and zero lock-in',
     ],
   },
   menu: {
     label: 'Menu / Catalogue Website',
-    stack: 'Menu / catalogue website + WhatsApp ordering enquiries',
+    stack: 'Organized Category & Item Pages + Mobile View + WhatsApp Ordering',
     sprint: '7–10 Days',
     budget: 'Ask us for a quote',
-    uplift: 'Simple menu / catalogue website for your business',
+    uplift: 'Easy Phone Browsing · Direct WhatsApp Enquiries & Orders',
     roadmap: [
-      'Menu / catalogue pages with your items and prices',
-      'Photos and clear item descriptions',
-      'WhatsApp ordering enquiries',
-      'Mobile-friendly responsive design',
-      '100% source code handover',
+      'Clear categories for dishes, services, or items with pricing and photos',
+      'Quick mobile-friendly browsing designed for customers checking from phones',
+      'Direct WhatsApp button to send item enquiries or pre-orders easily',
+      'Fast image formatting and location/opening-hours details up front',
+      'Easy structure for future menu or catalogue price adjustments',
     ],
   },
 };
 
 const BOTTLENECK_LABELS = {
-  low_conversion: 'Visitors browse without booking calls or submitting qualified inquiries',
-  slow_speed: 'Slow mobile load times hurting ad ROAS and search rankings',
-  manual_ops: 'Manual WhatsApp/spreadsheet handling wasting hours weekly',
-  brand_credibility: 'Outdated design lowering trust with international buyers',
-  mvp_launch: 'Need a clean, production-ready V1 launched fast with full code ownership',
+  low_conversion: 'Visitors browse without sending WhatsApp enquiries',
+  slow_speed: 'Slow mobile load times hurting trust and enquiries',
+  manual_ops: 'Manual WhatsApp and message handling taking too long',
+  brand_credibility: 'Need a professional website that builds trust',
+  mvp_launch: 'Launching a new business website quickly',
 };
 
 const REGION_NOTES = {
-  us_ca: 'US / Canada (EST/PST async sprint overlap + USD)',
-  uk_eu: 'UK / Europe (GMT/CET alignment + GDPR-ready privacy)',
-  uae_gcc: 'UAE / GCC (Gulf business week alignment + WhatsApp priority)',
-  apac_global: 'APAC / Global Remote (Multi-region Edge CDN)',
+  sl_local: 'Sri Lanka (WhatsApp & local support)',
+  us_ca: 'US / Canada (Async updates & clear USD pricing)',
+  uk_eu: 'UK / Europe (GMT/CET alignment & privacy-ready setup)',
+  uae_gcc: 'UAE / Gulf (WhatsApp priority & USD pricing)',
+  apac_global: 'APAC / Global Remote (Fast delivery in USD)',
 };
 
 function computeBlueprintPlan({ solution, bottleneck, region, timeline, currentUrl }) {
   const base = SOLUTION_MODELS[solution] || SOLUTION_MODELS.business;
   const bottleneckText = BOTTLENECK_LABELS[bottleneck] || BOTTLENECK_LABELS.low_conversion;
-  const regionText = REGION_NOTES[region] || REGION_NOTES.us_ca;
+  const regionText = REGION_NOTES[region] || REGION_NOTES.sl_local;
 
   const extraNote = currentUrl && currentUrl !== 'none'
-    ? `Current website: ${currentUrl}`
-    : 'New website build';
+    ? `Current website reference: ${currentUrl}`
+    : 'New website build: starting clean';
 
-  const sprintAdjusted = base.sprint;
+  let sprintAdjusted = base.sprint;
+  if (solution === 'care') {
+    sprintAdjusted = 'Monthly';
+  } else if (timeline === '10-14 Days') {
+    sprintAdjusted = '10–14 Days';
+  } else if (timeline === 'Flexible') {
+    sprintAdjusted = '7–10 Days (or flexible)';
+  } else {
+    sprintAdjusted = '7–10 Days';
+  }
 
   return {
     title: base.label,
@@ -132,32 +142,41 @@ function computeBlueprintPlan({ solution, bottleneck, region, timeline, currentU
 function formatBlueprintDownloadText(plan, lead) {
   return [
     '============================================================',
-    'RAVANA TECH // FREE WEBSITE BLUEPRINT BRIEF',
+    'RAVANA TECH // FREE WEBSITE BLUEPRINT',
     '============================================================',
     `Prepared For : ${lead.name}${lead.company ? ` (${lead.company})` : ''}`,
     `Email        : ${lead.email}`,
     `Reference ID : ${lead.refId}`,
     `Generated    : ${new Date().toISOString()}`,
     '',
-    `SOLUTION TRACK   : ${plan.title}`,
-    `ESTIMATED BUDGET : ${plan.budget} (100% IP Ownership)`,
-    `DELIVERY SPRINT  : ${plan.sprint}`,
-    `TARGET REGION    : ${plan.regionText}`,
+    `SERVICE TRACK    : ${plan.title}`,
+    `ESTIMATED PRICE  : ${plan.budget}`,
+    `DELIVERY WINDOW  : ${plan.sprint}`,
+    `TARGET MARKET    : ${plan.regionText}`,
     `PRIMARY FOCUS    : ${plan.bottleneckText}`,
-    `BASELINE NOTE    : ${plan.extraNote}`,
+    `PROJECT NOTE     : ${plan.extraNote}`,
     '',
-    'RECOMMENDED STACK & HIGHLIGHTS:',
-    `- Stack     : ${plan.stack}`,
-    `- Highlights : ${plan.uplift}`,
+    'INCLUDED SCOPE & FOCUS:',
+    `- Scope : ${plan.stack}`,
+    `- Focus : ${plan.uplift}`,
     '',
-    '5-POINT EXECUTION ROADMAP:',
+    '5-POINT WEBSITE PLAN:',
     ...plan.roadmap.map((step, i) => `  0${i + 1}. ${step}`),
     '',
     'NEXT STEP:',
-    'Reply directly on WhatsApp (+94 78 847 0610) or info.ravanatech@gmail.com',
-    'with your Reference ID for a written USD estimate on WhatsApp.',
+    'Message Shanthapriya on WhatsApp (+94 78 847 0610) or info.ravanatech@gmail.com',
+    'with your Reference ID for a written USD estimate based on your requirements.',
     '============================================================',
   ].join('\n');
+}
+
+function withTimeoutPromise(promise, timeoutMs, errorMessage) {
+  let timeoutId;
+  const timeoutPromise = new Promise((_, reject) => {
+    timeoutId = setTimeout(() => reject(new Error(errorMessage)), timeoutMs);
+  });
+  Promise.resolve(promise).catch(() => {});
+  return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timeoutId));
 }
 
 function initBlueprintLeadMagnet() {
@@ -198,7 +217,7 @@ function initBlueprintLeadMagnet() {
     const plan = computeBlueprintPlan({
       solution: solutionEl?.value || 'business',
       bottleneck: bottleneckEl?.value || 'low_conversion',
-      region: regionEl?.value || 'us_ca',
+      region: regionEl?.value || 'sl_local',
       timeline: timelineEl?.value || '7-10 Days',
       currentUrl: urlEl?.value?.trim() || '',
     });
@@ -273,30 +292,18 @@ function initBlueprintLeadMagnet() {
     if (ctrl && ctrl === urlEl) ctrl.addEventListener('input', renderDiagnosticPreview);
   });
 
-  // Each persistence leg gets a real 10s timeout: on timeout the chain moves
-  // to the next fallback instead of hanging forever (Test Leads 2/3 pattern).
-  const LEG_TIMEOUT_MS = 10000;
-
-  function withTimeout(promise, ms = LEG_TIMEOUT_MS) {
-    let timer = null;
-    const timeout = new Promise((_, reject) => {
-      timer = setTimeout(() => reject(new Error('Lead persistence leg timed out.')), ms);
-    });
-    return Promise.race([promise, timeout]).finally(() => {
-      if (timer) clearTimeout(timer);
-    });
-  }
-
-  async function persistBlueprintLead(payload) {
+  async function persistBlueprintLead(payload, { timeoutMs = 10000 } = {}) {
     if (typeof window.saveInquiryToFirestore === 'function') {
       try {
-        const result = await withTimeout(window.saveInquiryToFirestore(payload));
-        if (result && result.success === true && result.id) {
-          return { success: true, id: result.id };
+        const result = await withTimeoutPromise(
+          window.saveInquiryToFirestore(payload),
+          timeoutMs,
+          'Firestore blueprint request timed out.'
+        );
+        if (result && result.success === true && typeof result.id === 'string' && result.id.trim()) {
+          return { success: true, id: result.id.trim() };
         }
-      } catch (_err) {
-        // Firestore leg failed or timed out: fall through to the next leg.
-      }
+      } catch (_firestoreErr) {}
     }
 
     if (
@@ -304,21 +311,24 @@ function initBlueprintLeadMagnet() {
       (window.location.hostname === 'ravanatek.web.app' || window.location.hostname === 'ravanatek.firebaseapp.com')
     ) {
       try {
-        const sheetResult = await withTimeout(window.saveInquiryToGoogleSheet(payload));
-        if (sheetResult && sheetResult.success === true && sheetResult.id) {
-          return { success: true, id: sheetResult.id };
+        const sheetResult = await withTimeoutPromise(
+          window.saveInquiryToGoogleSheet(payload),
+          timeoutMs,
+          'Google Sheet blueprint request timed out.'
+        );
+        if (sheetResult && sheetResult.success === true && typeof sheetResult.id === 'string' && sheetResult.id.trim()) {
+          return { success: true, id: sheetResult.id.trim() };
         }
-      } catch (_err) {
-        // Sheet leg failed or timed out: fall through to the next leg.
-      }
+      } catch (_sheetErr) {}
     }
 
     const controller = new AbortController();
-    const apiTimeoutId = setTimeout(() => controller.abort(), LEG_TIMEOUT_MS);
+    const abortTimeout = setTimeout(() => controller.abort(), timeoutMs);
     try {
       const response = await fetch('/api/inquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           name: payload.name,
           email: payload.email,
@@ -330,15 +340,14 @@ function initBlueprintLeadMagnet() {
           message: payload.message,
           source: payload.source,
         }),
-        signal: controller.signal,
       });
       const json = await response.json().catch(() => null);
-      if (!response.ok || !json || json.success !== true || !json.leadId) {
+      if (!response.ok || !json || json.success !== true || typeof json.leadId !== 'string' || !json.leadId.trim()) {
         throw new Error('Blueprint lead persistence failed.');
       }
-      return { success: true, id: json.leadId };
+      return { success: true, id: json.leadId.trim() };
     } finally {
-      clearTimeout(apiTimeoutId);
+      clearTimeout(abortTimeout);
     }
   }
 
@@ -350,7 +359,7 @@ function initBlueprintLeadMagnet() {
       if (honeypotEl && String(honeypotEl.value || '').trim().length > 0) {
         if (feedbackEl) {
           feedbackEl.className = 'form__status-msg error';
-          feedbackEl.textContent = 'Unable to generate brief from automated submission.';
+          feedbackEl.textContent = 'Unable to generate blueprint from automated submission.';
         }
         return;
       }
@@ -371,12 +380,12 @@ function initBlueprintLeadMagnet() {
       const plan = renderDiagnosticPreview();
       const selectedTimeline = timelineEl?.value || '7-10 Days';
       const compiledMessage = [
-        `[FREE WEBSITE BLUEPRINT REQUEST]`,
-        `Solution: ${plan.title}`,
-        `Bottleneck: ${plan.bottleneckText}`,
+        '[FREE WEBSITE BLUEPRINT REQUEST]',
+        `Service: ${plan.title}`,
+        `Primary Goal: ${plan.bottleneckText}`,
         `Target Market: ${plan.regionText}`,
-        currentUrl ? `Current URL: ${currentUrl}` : 'Current URL: New Project',
-        `Recommended Stack: ${plan.stack}`,
+        currentUrl ? `Current URL: ${currentUrl}` : 'Current URL: New Website',
+        `Included Scope: ${plan.stack}`,
       ].join('\n');
 
       const inquiryPayload = {
@@ -395,14 +404,13 @@ function initBlueprintLeadMagnet() {
       if (submitBtn) submitBtn.disabled = true;
       if (feedbackEl) {
         feedbackEl.className = 'form__status-msg pending';
-        feedbackEl.textContent = 'Generating your free website blueprint…';
+        feedbackEl.textContent = 'Generating your Free Website Blueprint & confirming reference…';
       }
 
-      // Slow-notice: a hung leg must never leave the form silent.
       const slowNotice = setTimeout(() => {
-        if (submitting && feedbackEl) {
+        if (feedbackEl) {
           feedbackEl.className = 'form__status-msg pending';
-          feedbackEl.textContent = 'We are still waiting for confirmation. Your blueprint is kept here; please keep this page open or contact us on WhatsApp (+94 78 847 0610).';
+          feedbackEl.textContent = 'Still waiting for confirmation… Your blueprint details are kept here, or contact us directly on WhatsApp (+94 78 847 0610).';
         }
       }, 10000);
 
@@ -417,19 +425,19 @@ function initBlueprintLeadMagnet() {
 
         if (feedbackEl) {
           feedbackEl.className = 'form__status-msg success';
-          feedbackEl.textContent = `Blueprint unlocked! Reference: ${res.id}. Download your roadmap below or send directly via WhatsApp.`;
+          feedbackEl.textContent = `Free Website Blueprint unlocked! Reference: ${res.id}. Download your plan below or send directly via WhatsApp.`;
         }
         if (actionsWrap) {
           actionsWrap.hidden = false;
         }
         if (whatsappLink) {
-          const waText = `Hello Ravana Tech! Here is my Free Website Blueprint (Ref: ${res.id}):\n\nName: ${name}${company ? `\nCompany: ${company}` : ''}\nSolution: ${plan.title}\nEstimated Tier: ${plan.budget}\nTimeline: ${selectedTimeline}\nMarket: ${plan.regionText}`;
+          const waText = `Hello Ravana Tech! Here is my Free Website Blueprint (Ref: ${res.id}):\n\nName: ${name}${company ? `\nCompany: ${company}` : ''}\nService: ${plan.title}\nEstimated Price: ${plan.budget}\nDelivery Window: ${plan.sprint}\nMarket: ${plan.regionText}`;
           whatsappLink.href = `https://wa.me/94788470610?text=${encodeURIComponent(waText)}`;
         }
       } catch (_err) {
         if (feedbackEl) {
           feedbackEl.className = 'form__status-msg error';
-          feedbackEl.textContent = 'Could not sync remotely right now. You can still message our team directly on WhatsApp (+94 78 847 0610).';
+          feedbackEl.textContent = 'Could not sync remotely right now. Your details are still here—please try again or message Shanthapriya directly on WhatsApp (+94 78 847 0610).';
         }
       } finally {
         clearTimeout(slowNotice);

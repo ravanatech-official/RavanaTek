@@ -157,8 +157,8 @@ test('honeypot trap stops submission without contacting persistence and optional
     const map = new Map([
         ['sender-name', element('Founder')],
         ['sender-email', element('founder@acme.io')],
-        ['sender-system', element('E-Commerce Store')],
-        ['sender-message', element('Need global storefront build.')],
+        ['sender-system', element('Business Website')],
+        ['sender-message', element('Need business website build.')],
         ['sender-company', element('Acme Global')],
         ['sender-budget', element('$1,500 - $3,000')],
         ['sender-timeline', element('2-3 Weeks')],

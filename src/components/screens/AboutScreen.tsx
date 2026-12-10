@@ -13,7 +13,7 @@ export const AboutScreen: React.FC<AboutScreenProps> = ({ isActive, onNavigate }
       data-screen-index="1"
       data-screen-id="about"
       data-route="/about"
-      data-title="ABOUT // RAVANA TECH | Web, Software & AI"
+      data-title="ABOUT // RAVANA TECH | Simple, Fast, Professional Websites"
     >
       <div className="about__container bd-grid">
         <div className="about__img-wrap">
@@ -21,60 +21,56 @@ export const AboutScreen: React.FC<AboutScreenProps> = ({ isActive, onNavigate }
             <source srcSet="/assets/img/image_01_opt.webp" type="image/webp" />
             <img
               src="/assets/img/image_01_1791448896391.jpg"
-              alt="Shanthapriya Silva - Founder & Lead Developer"
+              alt="Shanthapriya Silva - Founder, Ravana Tech"
               className="about__img"
               width={420}
               height={420}
               onError={(e) => {
                 const target = e.currentTarget;
-                if (!target.src.includes('about.jpg')) {
-                  target.src = '/about.jpg';
+                if (!target.src.includes('Avatar1.jpg')) {
+                  target.src = '/Avatar1.jpg';
                 }
               }}
             />
           </picture>
           <div className="about__img-overlay-hud">
-            <span className="hud-tag">VERIFIED ARCHITECT</span>
-            <span className="hud-code">ID // RT-2026-DEV</span>
+            <span className="hud-tag">FOUNDER, RAVANA TECH</span>
+            <span className="hud-code">SHANTHAPRIYA SILVA</span>
           </div>
         </div>
 
         <div className="about__data">
-          <span className="section-subtitle">FOUNDER &amp; LEAD ARCHITECT</span>
-          <h2 className="section-title">SHANTHAPRIYA SILVA</h2>
+          <span className="section-subtitle">FOUNDER // SHANTHAPRIYA SILVA (2025–PRESENT)</span>
+          <h2 className="section-title">SIMPLE, FAST, PROFESSIONAL WEBSITES FOR SMALL BUSINESSES</h2>
 
           <p className="about__description">
-            I am a full-stack engineer and digital architect specializing in building modern web applications, high-converting digital storefronts, and autonomous automation pipelines.
+            Led by Founder Shanthapriya Silva, Ravana Tech combines ~20 years of hands-on operations and document-control discipline with 10+ years of Microsoft Office experience to build clean, fast, dependable websites for small businesses — typically delivered in 7–10 days with full ownership and direct WhatsApp communication.
           </p>
 
-          <p className="about__description">
-            At <strong>Ravana Tech</strong>, we discard the bloated agency model. We build clean, hyper-optimized digital assets directly with founders and forward-thinking businesses. No middle layers, no technical confusion—just relentless speed, mathematical precision, and guaranteed business results.
-          </p>
-
-          {/* Core Philosophy Grid */}
+          {/* Core Pillars Grid */}
           <div className="about__pillars-grid">
             <div className="pillar-card hud-panel">
-              <span className="pillar-num">01</span>
-              <h4>SUB-SECOND PERFORMANCE</h4>
-              <p>Every asset, script, and database query is engineered for sub-200ms TTFB worldwide.</p>
+              <span className="pillar-num">7–10D</span>
+              <h4>DELIVERY WINDOW</h4>
+              <p>Standard websites designed, structured, and launched in 7–10 days with a clear written estimate first.</p>
             </div>
 
             <div className="pillar-card hud-panel">
-              <span className="pillar-num">02</span>
-              <h4>CONVERSION ARCHITECTURE</h4>
-              <p>Sleek visual hierarchy built strictly to convert visitors into paying clients and inbound calls.</p>
+              <span className="pillar-num">~20 YRS</span>
+              <h4>OPERATIONS &amp; DOC CONTROL</h4>
+              <p>Organized workflows, clean file structure, and careful attention to detail carried into every build.</p>
             </div>
 
             <div className="pillar-card hud-panel">
-              <span className="pillar-num">03</span>
-              <h4>ZERO TECH JARGON</h4>
-              <p>Direct communication in plain language with transparent delivery timelines and ownership.</p>
+              <span className="pillar-num">10+ YRS</span>
+              <h4>MICROSOFT OFFICE</h4>
+              <p>Practical experience turning spreadsheets, text, and business records into clear, customer-friendly pages.</p>
             </div>
 
             <div className="pillar-card hud-panel">
-              <span className="pillar-num">04</span>
-              <h4>PRODUCTION INTEGRITY</h4>
-              <p>100% responsive, hardened against security vulnerabilities, and backed by automated CI/CD.</p>
+              <span className="pillar-num">100%</span>
+              <h4>SOURCE CODE &amp; IP OWNERSHIP</h4>
+              <p>You keep full ownership of your website files, domain setup, and WhatsApp lead flow with zero lock-in.</p>
             </div>
           </div>
 
@@ -85,7 +81,7 @@ export const AboutScreen: React.FC<AboutScreenProps> = ({ isActive, onNavigate }
               className="button"
             >
               <i className="bx bx-conversation" />
-              SCHEDULE CONSULTATION
+              START YOUR PROJECT
             </button>
             <button
               type="button"
@@ -93,7 +89,7 @@ export const AboutScreen: React.FC<AboutScreenProps> = ({ isActive, onNavigate }
               className="button button-outline"
             >
               <i className="bx bx-grid-alt" />
-              VIEW 50+ BLUEPRINTS
+              VIEW CONCEPTUAL DEMOS
             </button>
           </div>
         </div>

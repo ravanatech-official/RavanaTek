@@ -25,7 +25,7 @@ export const ServicesScreen: React.FC<ServicesScreenProps> = ({
       title: 'Landing Page',
       icon: 'bx-rocket',
       badge: 'CAMPAIGN',
-      tag: 'From $390 USD · 5–7 days',
+      tag: 'From $390 USD · 7–10 days',
       description: 'A single fast page for one offer, one campaign or one service — built to turn visitors into WhatsApp enquiries.',
       bestFor: 'Ads, promotions, one service, one offer',
       whatsappUrl: 'https://wa.me/94788470610?text=Hello%20Ravana%20Tech%2C%20I%20want%20a%20Landing%20Page.',
@@ -45,7 +45,7 @@ export const ServicesScreen: React.FC<ServicesScreenProps> = ({
       title: 'Website Redesign',
       icon: 'bx-refresh',
       badge: 'UPGRADE',
-      tag: 'From $490 USD · 5–10 days',
+      tag: 'From $490 USD · 7–10 days',
       description: 'Turn an old, slow website into a fast, modern one — same business, better look, better speed, no content lost.',
       bestFor: 'Businesses with an old or slow website',
       whatsappUrl: 'https://wa.me/94788470610?text=Hello%20Ravana%20Tech%2C%20I%20want%20a%20Website%20Redesign.',
@@ -122,10 +122,6 @@ export const ServicesScreen: React.FC<ServicesScreenProps> = ({
             </div>
           ))}
         </div>
-
-        <p className="services-price-note">
-          Final price is a written estimate after we check your requirement on WhatsApp — number of pages, photos / content ready or not, and deadline.
-        </p>
       </div>
     </section>
   );

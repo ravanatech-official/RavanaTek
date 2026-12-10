@@ -34,7 +34,8 @@ export interface SystemTelemetry {
   uptime: string;
   timestamp: string;
   telemetry: {
-    loadSpeed: string;
+    deliveryWindow?: string;
+    loadSpeed?: string;
     securityScore: string;
     activeServices: number;
     readyBlueprints: number;

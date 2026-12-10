@@ -141,18 +141,6 @@
         "destination": "/index.html"
       },
       {
-        "source": "/automation",
-        "destination": "/index.html"
-      },
-      {
-        "source": "/lab",
-        "destination": "/index.html"
-      },
-      {
-        "source": "/experience",
-        "destination": "/index.html"
-      },
-      {
         "source": "/projects",
         "destination": "/projects.html"
       },

@@ -219,6 +219,7 @@ test('public build contains only public site and demo files', async () => {
     'manifest.webmanifest', 'ravana.webp', 'assets/js/gallery.js', 'assets/js/contact-form.js',
     'assets/js/archive-nav.js', 'assets/js/services-deck.js', 'assets/js/lead-magnet.js',
     'assets/img/image_01_opt.webp', 'work1.jpg',
+    'assets/img/ravana-logo.png',
     'assets/img/ravana_tech_logo_1792581937150.jpg',
   ]) assert.ok(files.includes(required), `missing public file: ${required}`);
 });
@@ -328,15 +329,11 @@ test('main pages, required assets, and representative demos load', async (t) => 
     ['/services', /RAVANA TECH/i],
     ['/projects', /RAVANA TECH/i],
     ['/contact', /RAVANA TECH/i],
-    ['/ai-lab', /RAVANA TECH/i],
-    ['/automation', /RAVANA TECH/i],
-    ['/lab', /RAVANA TECH/i],
-    ['/experience', /RAVANA TECH/i],
     ['/projects.html', /Conceptual Blueprints Archive/i],
     ['/archive', /Conceptual Blueprints Archive/i],
     ['/gallery', /Conceptual Blueprints Archive/i],
-    ['/services.html', /Web Engineering Services|Web Solutions/i],
-    ['/all-services', /Web Engineering Services|Web Solutions/i],
+    ['/services.html', /Web Design Solutions &amp; Services|Web Design Services/i],
+    ['/all-services', /Web Design Solutions &amp; Services|Web Design Services/i],
     ['/styles.css', /:root/],
     ['/main.js', /initDeckRoute/],
     ['/assets/js/gallery.js', /renderGallery/],
@@ -344,6 +341,7 @@ test('main pages, required assets, and representative demos load', async (t) => 
     ['/assets/js/archive-nav.js', /archive/i],
     ['/assets/js/services-deck.js', /services/i],
     ['/assets/img/image_01_opt.webp', null],
+    ['/assets/img/ravana-logo.png', null],
     ['/assets/img/ravana_tech_logo_1792581937150.jpg', null],
     ['/manifest.webmanifest', /icons/],
     ['/ravana.webp', null],
@@ -422,14 +420,9 @@ test('security headers, strict CSP, prototype-pollution guards, and API input ch
         assert.equal(body.security.strictScriptCsp, true);
       });
 
-      await serverTest.test('/api/document-sim blocks prototype property lookup and invalid sampleId', async () => {
-        for (const badId of ['constructor', '__proto__', 'toString', 'valueOf', 'unknown_doc']) {
-          const res = await request(server, 'POST', '/api/document-sim', { sampleId: badId });
-          assert.equal(res.status, 400, `expected 400 for sampleId=${badId}, got ${res.status}`);
-        }
-        const ok = await request(server, 'POST', '/api/document-sim', { sampleId: 'hvac' });
-        assert.equal(ok.status, 200);
-        assert.equal(JSON.parse(ok.text).document.docId, 'TS-MEP-HVAC-0881');
+      await serverTest.test('legacy /api/document-sim endpoint is removed (404)', async () => {
+        const res = await request(server, 'POST', '/api/document-sim', { sampleId: 'hvac' });
+        assert.equal(res.status, 404);
       });
 
       await serverTest.test('POST APIs reject prototype pollution keys, malformed JSON, wrong Content-Type, and untrusted Origin', async () => {
@@ -497,12 +490,12 @@ test('security headers, strict CSP, prototype-pollution guards, and API input ch
         const qualified = await request(server, 'POST', '/api/inquiry', {
           name: 'International Client',
           email: 'founder@company.io',
-          service: 'Architecture Blueprint',
+          service: 'Business Website',
           company: 'Northstar Labs',
-          budget: '$3,000 - $8,000',
-          timeline: '14-21 Days',
+          budget: 'From $590 USD',
+          timeline: '7-10 Days',
           leadType: 'architecture_blueprint',
-          message: 'Looking for headless commerce build.',
+          message: 'Looking for a fast business website build.',
         });
         assert.equal(qualified.status, 200);
         const qualifiedReceipt = JSON.parse(qualified.text);
@@ -515,14 +508,16 @@ test('security headers, strict CSP, prototype-pollution guards, and API input ch
   }
 });
 
-test('unknown paths return HTTP 404 instead of an HTML fallback', async (t) => {
+test('unknown and removed legacy paths return HTTP 404 instead of an HTML fallback', async (t) => {
   for (const server of servers) {
-    await t.test(server.name, async () => {
-      const response = await request(server, 'GET', '/does-not-exist');
-      assert.equal(response.status, 404);
-      assert.doesNotMatch(response.headers['content-type'] || '', /text\/html/i);
-      assert.notEqual(response.text, await readFile(path.join(publicDir, 'index.html'), 'utf8'));
-    });
+    for (const removedRoute of ['/does-not-exist', '/ai-lab', '/automation', '/lab', '/experience']) {
+      await t.test(`${server.name} GET ${removedRoute}`, async () => {
+        const response = await request(server, 'GET', removedRoute);
+        assert.equal(response.status, 404);
+        assert.doesNotMatch(response.headers['content-type'] || '', /text\/html/i);
+        assert.notEqual(response.text, await readFile(path.join(publicDir, 'index.html'), 'utf8'));
+      });
+    }
   }
 });
 

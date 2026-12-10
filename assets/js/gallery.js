@@ -51,7 +51,8 @@
         <button 
           type="button"
           class="gallery-filter-btn ${isActive ? 'active' : ''}" 
-          data-category="${cat.id}">
+          data-category="${cat.id}"
+          aria-pressed="${isActive ? 'true' : 'false'}">
           <span>${cat.label}</span>
           <span class="gallery-filter-count">${count}</span>
         </button>
@@ -74,11 +75,9 @@
     // Update active tab styles
     const buttons = document.querySelectorAll('.gallery-filter-btn');
     buttons.forEach(b => {
-      if (b.getAttribute('data-category') === category) {
-        b.classList.add('active');
-      } else {
-        b.classList.remove('active');
-      }
+      const active = b.getAttribute('data-category') === category;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
     renderGallery();
@@ -113,7 +112,7 @@
 
     const filtered = getFilteredProjects();
     const totalItems = filtered.length;
-    const itemsPerPage = viewMode === 'list' ? 5 : ITEMS_PER_PAGE;
+    const itemsPerPage = viewMode === 'list' ? Math.max(1, totalItems) : ITEMS_PER_PAGE;
     const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
 
     // Clamp currentPage
@@ -133,7 +132,7 @@
     if (totalItems === 0) {
       container.innerHTML = `
         <div class="gallery-empty-state hud-panel">
-          <i class='bx bx-search-alt' style="font-size: 3rem; color: var(--rt-cyan);"></i>
+          <i class='bx bx-search-alt' style="font-size: 3rem; color: var(--rt-gold);"></i>
           <h3 style="font-size: 1.25rem; color: #fff; margin: 1rem 0 0.5rem;">NO CONCEPT MODULES MATCHED</h3>
           <p style="color: var(--rt-text-soft); font-size: 0.9rem; max-width: 400px; margin-bottom: 1.5rem;">
             No architecture blueprints match "${escapeHtml(searchQuery)}" in this sector.
@@ -257,16 +256,22 @@
       });
     }
 
-    // Attach click events for modals
-    container.querySelectorAll('[data-index]').forEach(el => {
+    // Attach click events for modals (entire card & list row clickable except external launch link)
+    container.querySelectorAll('.btn-card-preview, .btn-preview-modal, .btn-quick-interactive').forEach(el => {
       const idx = parseInt(el.getAttribute('data-index'), 10);
-      if (el.classList.contains('btn-card-preview') || el.classList.contains('btn-preview-modal') || el.classList.contains('btn-quick-interactive')) {
-        el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          e.preventDefault();
-          openPreviewModal(idx, el);
-        });
-      }
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        openPreviewModal(idx, el);
+      });
+    });
+
+    container.querySelectorAll('.gallery-card[data-index], .gallery-list-row[data-index]').forEach(cardEl => {
+      const idx = parseInt(cardEl.getAttribute('data-index'), 10);
+      cardEl.addEventListener('click', (e) => {
+        if (e.target && e.target.closest('a, button')) return;
+        openPreviewModal(idx, cardEl);
+      });
     });
 
     // Render Cyber Pagination Bar
@@ -542,14 +547,18 @@
         viewMode = 'grid';
         currentPage = 1;
         gridBtn.classList.add('active');
+        gridBtn.setAttribute('aria-pressed', 'true');
         listBtn.classList.remove('active');
+        listBtn.setAttribute('aria-pressed', 'false');
         renderGallery();
       });
       listBtn.addEventListener('click', () => {
         viewMode = 'list';
         currentPage = 1;
         listBtn.classList.add('active');
+        listBtn.setAttribute('aria-pressed', 'true');
         gridBtn.classList.remove('active');
+        gridBtn.setAttribute('aria-pressed', 'false');
         renderGallery();
       });
     }
@@ -625,7 +634,7 @@
         // Arrow navigation for archive batches only on dedicated Archive page
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
         const filtered = getFilteredProjects();
-        const itemsPerPage = viewMode === 'list' ? 5 : ITEMS_PER_PAGE;
+        const itemsPerPage = viewMode === 'list' ? Math.max(1, filtered.length) : ITEMS_PER_PAGE;
         const totalPages = Math.max(1, Math.ceil(filtered.length / itemsPerPage));
         if (e.key === 'ArrowLeft' && currentPage > 1) {
           currentPage--;
@@ -655,7 +664,7 @@
     const raw = String(val ?? '').trim();
     return /^(?:#[0-9a-f]{3,8}|rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)|var\(--[a-z0-9-]+\))$/i.test(raw)
       ? raw
-      : '#00bfff';
+      : '#D4AF37';
   }
 
   function safeBoxIcon(val) {

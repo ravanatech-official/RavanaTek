@@ -398,7 +398,7 @@ app.get('/api/health', async (req, res) => {
       strictScriptCsp: true,
     },
     telemetry: {
-      loadSpeed: '<0.20s',
+      deliveryWindow: '7-10 days',
       securityScore: '100/100',
       activeServices: 6,
       readyBlueprints: projectCount,
@@ -606,7 +606,7 @@ function sendPublicHtml(res, filename) {
   return res.sendFile(target);
 }
 
-app.get(['/', '/home', '/about', '/systems', '/contact', '/automation', '/lab', '/experience'], (_req, res) => {
+app.get(['/', '/home', '/about', '/systems', '/contact'], (_req, res) => {
   return sendPublicHtml(res, 'index.html');
 });
 

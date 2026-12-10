@@ -32,7 +32,14 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ currentScreenId, onNavigat
             className="nav__logo"
             aria-label="Ravana Tech Homepage"
           >
-            RAVANA<span className="nav__logo-slash">//</span>TECH
+            <img
+              src="/assets/img/ravana-logo.png"
+              alt="Ravana Tech Logo"
+              className="nav__logo-img"
+              width={28}
+              height={28}
+            />
+            <span>RAVANA<span className="nav__logo-slash">//</span>TECH</span>
           </a>
         </div>
 

@@ -71,14 +71,14 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
       data-screen-index="3"
       data-screen-id="projects"
       data-route="/projects"
-      data-title="PROJECTS // RAVANA TECH | Web, Software & AI"
+      data-title="PROJECTS // RAVANA TECH | Simple, Fast, Professional Websites"
     >
       <div className="projects__container bd-grid">
         {/* Gallery Controls Header */}
         <div className="gallery-header-controls">
           <div className="gallery-title-group">
-            <span className="section-subtitle">SILICON VALLEY BENTO MATRIX</span>
-            <h2 className="section-title">50 CONCEPTUAL BLUEPRINTS</h2>
+            <span className="section-subtitle">CONCEPTUAL DEMO ARCHIVE</span>
+            <h2 className="section-title">50 CONCEPTUAL DEMOS</h2>
           </div>
 
           {/* Search Bar */}
@@ -141,12 +141,12 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
         <div className="conceptual-gallery-grid" id="conceptual-gallery-grid">
           {filteredProjects.length === 0 ? (
             <div className="gallery-empty-state hud-panel">
-              <i className="bx bx-search-alt" style={{ fontSize: '3rem', color: 'var(--rt-cyan)' }} />
+              <i className="bx bx-search-alt" style={{ fontSize: '3rem', color: 'var(--rt-gold)' }} />
               <h3 style={{ fontSize: '1.25rem', color: '#fff', margin: '1rem 0 0.5rem' }}>
                 NO CONCEPT MODULES MATCHED
               </h3>
               <p style={{ color: 'var(--rt-text-soft)', fontSize: '0.9rem', maxWidth: '400px', marginBottom: '1.5rem' }}>
-                No architecture blueprints match &quot;{searchQuery}&quot; in this sector.
+                No conceptual demos match &quot;{searchQuery}&quot; in this category.
               </p>
               <button
                 type="button"
@@ -170,7 +170,7 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
                 <div key={project.id} className="bento-card hud-panel" data-index={globalIndex}>
                   <div
                     className="bento-card__accent-bar"
-                    style={{ backgroundColor: project.accentColor || 'var(--rt-cyan)' }}
+                    style={{ backgroundColor: project.accentColor || 'var(--rt-gold)' }}
                   />
                   <span className="hud-corner hud-corner-tl" />
                   <span className="hud-corner hud-corner-tr" />

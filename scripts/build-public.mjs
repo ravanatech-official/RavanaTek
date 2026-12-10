@@ -38,6 +38,7 @@ const rootFiles = [
   'assets/js/archive-nav.js',
   'assets/js/services-deck.js',
   'assets/js/lead-magnet.js',
+  'assets/img/ravana-logo.png',
   'assets/img/icon-192.png',
   'assets/img/icon-512.png',
   'assets/img/image_01_opt.webp',

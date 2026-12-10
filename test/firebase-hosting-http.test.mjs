@@ -49,17 +49,16 @@ function request(method, route, redirects = 0, redirectHistory = []) {
 test('Firebase Hosting serves main pages, known clean routes, assets, and demos', async (t) => {
   const accessible = [
     ['/', /RAVANA TECH/i, null], ['/home', /RAVANA TECH/i, null], ['/about', /RAVANA TECH/i, null],
-    ['/systems', /RAVANA TECH/i, null], ['/services', /Web Solutions & Services/i, null],
+    ['/systems', /RAVANA TECH/i, null], ['/services', /Web Design Solutions &amp; Services/i, null],
     ['/projects', /Conceptual Blueprints Archive/i, null], ['/contact', /RAVANA TECH/i, null],
-    ['/ai-lab', /RAVANA TECH/i, null], ['/automation', /RAVANA TECH/i, null],
-    ['/lab', /RAVANA TECH/i, null], ['/experience', /RAVANA TECH/i, null],
     ['/projects.html', /Conceptual Blueprints Archive/i, '/projects'],
     ['/archive', /Conceptual Blueprints Archive/i, null],
-    ['/services.html', /Web Solutions & Services/i, '/services'],
-    ['/all-services', /Web Solutions & Services/i, null],
+    ['/services.html', /Web Design Solutions &amp; Services/i, '/services'],
+    ['/all-services', /Web Design Solutions &amp; Services/i, null],
     ['/styles.css', /:root/], ['/main.js', /initDeckRoute/], ['/assets/js/gallery.js', /renderGallery/],
     ['/assets/js/contact-form.js', /bindContactForm/],
     ['/assets/img/image_01_opt.webp', null],
+    ['/assets/img/ravana-logo.png', null],
     ['/assets/img/ravana_tech_logo_1792581937150.jpg', null],
     ['/manifest.webmanifest', /icons/], ['/ravana.webp', null], ['/work1.jpg', null],
     ['/conceptual%20projects/Conceptual%20Site%20for%20Bakery.html', /React Artifact/, '/conceptual%20projects/Conceptual%20Site%20for%20Bakery'],
@@ -117,13 +116,15 @@ test('Firebase Hosting rejects private files, aliases, and normalized traversal 
   }
 });
 
-test('Firebase Hosting returns 404 for unknown paths with GET and HEAD', async (t) => {
-  for (const method of ['GET', 'HEAD']) {
-    await t.test(`${method} /does-not-exist`, async () => {
-      const response = await request(method, '/does-not-exist');
-      assert.equal(response.status, 404);
-      if (method === 'GET') assert.doesNotMatch(response.body, /RAVANA TECH/i);
-      else assert.equal(response.body, '');
-    });
+test('Firebase Hosting returns 404 for unknown and removed paths with GET and HEAD', async (t) => {
+  for (const route of ['/does-not-exist', '/ai-lab', '/automation', '/lab', '/experience']) {
+    for (const method of ['GET', 'HEAD']) {
+      await t.test(`${method} ${route}`, async () => {
+        const response = await request(method, route);
+        assert.equal(response.status, 404);
+        if (method === 'GET') assert.doesNotMatch(response.body, /RAVANA TECH/i);
+        else assert.equal(response.body, '');
+      });
+    }
   }
 });

@@ -392,7 +392,7 @@ app.get('/api/health', async (req: Request, res: Response) => {
       strictScriptCsp: true,
     },
     telemetry: {
-      loadSpeed: '<0.20s',
+      deliveryWindow: '7-10 days',
       securityScore: '100/100',
       activeServices: 6,
       readyBlueprints: projectCount,
@@ -534,74 +534,6 @@ app.post('/api/inquiry', inquiryLimiter, async (req: Request, res: Response) => 
   }
 });
 
-app.post('/api/document-sim', (req: Request, res: Response) => {
-  const { sampleId } = req.body || {};
-  const samples: Record<string, any> = {
-    submittal: {
-      docId: 'SUB-STR-2026-0442',
-      title: 'Architectural Facade Glazing & Structural Framing Submittal',
-      discipline: 'Structural & Architectural',
-      revision: 'Rev 03',
-      status: 'CODE 1 - APPROVED WITH NO COMMENTS',
-      issuingParty: 'Al-Farooq Façade Engineering LLC',
-      receivedDate: new Date().toISOString().split('T')[0],
-      normalizedFilename: 'RT-EDMS_SUB_STR_0442_REV03_APP.pdf',
-      cloudPath: '/Google_Cloud/EDMS/2026/Structural/Submittals/Approved/',
-      confidence: '99.98%',
-    },
-    invoice: {
-      docId: 'INV-DXB-2026-9042',
-      title: 'Commercial Tax Invoice & Material Delivery Note',
-      discipline: 'Commercial & Procurement',
-      revision: 'Original Final',
-      status: 'VERIFIED & MATCHED TO PO-90118',
-      issuingParty: 'Emirates Cement & Steel Corporation',
-      receivedDate: new Date().toISOString().split('T')[0],
-      normalizedFilename: 'RT-COMM_INV_DXB_9042_PO90118.pdf',
-      cloudPath: '/Google_Cloud/Accounts/Invoices/2026/Matched_PO/',
-      confidence: '100%',
-    },
-    hvac: {
-      docId: 'TS-MEP-HVAC-0881',
-      title: 'Technical Submittal: High-Efficiency Variable Air Volume (VAV) Terminal Units',
-      discipline: 'MEP / Mechanical',
-      revision: 'Rev 02',
-      status: 'CODE 2 - APPROVED WITH COMMENTS AS NOTED',
-      issuingParty: 'Apex Thermo-Dynamic Solutions Ltd',
-      receivedDate: new Date().toISOString().split('T')[0],
-      normalizedFilename: 'RT-EDMS_TS_MEP_HVAC_0881_REV02_REV.pdf',
-      cloudPath: '/Google_Cloud/EDMS/2026/MEP/Technical_Submittals/',
-      confidence: '99.94%',
-    },
-    ncr: {
-      docId: 'NCR-QAQC-2026-019',
-      title: 'Non-Conformance Report & Remedial Corrective Action Protocol',
-      discipline: 'QA/QC Quality Assurance',
-      revision: 'Rev 01 - Closure Pending',
-      status: 'UNDER TECHNICAL REVIEW',
-      issuingParty: 'Ravana QA/QC Directorate',
-      receivedDate: new Date().toISOString().split('T')[0],
-      normalizedFilename: 'RT-QA_NCR_2026_019_OPEN.pdf',
-      cloudPath: '/Google_Cloud/Quality/NCR_Logs/2026/',
-      confidence: '100%',
-    },
-  };
-
-  if (sampleId !== undefined && sampleId !== null && sampleId !== '') {
-    if (typeof sampleId !== 'string' || !Object.prototype.hasOwnProperty.call(samples, sampleId)) {
-      return res.status(400).json({ success: false, error: 'Invalid document sample identifier.' });
-    }
-  }
-  const resolvedId = typeof sampleId === 'string' && sampleId ? sampleId : 'submittal';
-  const doc = samples[resolvedId];
-  return res.json({
-    success: true,
-    engine: 'Ravana Tech Cognitive OCR & EDMS Pipeline',
-    timestamp: new Date().toISOString(),
-    document: doc,
-  });
-});
-
 app.get('/.well-known/security.txt', (_req: Request, res: Response) => {
   const secPath = path.join(publicRoot, '.well-known', 'security.txt');
   if (fs.existsSync(secPath)) {
@@ -656,7 +588,7 @@ function sendPublicHtml(res: Response, filename: string) {
   return res.sendFile(target);
 }
 
-app.get(['/', '/home', '/about', '/systems', '/contact', '/ai-lab', '/automation', '/lab', '/experience'], (_req: Request, res: Response) => {
+app.get(['/', '/home', '/about', '/systems', '/contact'], (_req: Request, res: Response) => {
   return sendPublicHtml(res, 'index.html');
 });
 
