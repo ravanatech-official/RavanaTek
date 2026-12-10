@@ -33,7 +33,6 @@ const rootFiles = [
   'manifest.webmanifest',
   'assets/js/projects-data.js',
   'assets/js/gallery.js',
-  'assets/js/main.js',
   'assets/js/firebase-init.js',
   'assets/js/contact-form.js',
   'assets/js/archive-nav.js',

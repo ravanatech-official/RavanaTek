@@ -15,56 +15,44 @@ import { ProjectPreviewModal } from './components/modals/ProjectPreviewModal.tsx
 import { CvEditorModal } from './components/modals/CvEditorModal.tsx';
 
 const SCREENS: DeckScreen[] = [
-  { id: 'home', route: '/', label: 'HOME', title: 'RAVANA TECH | Web, Software & AI' },
-  { id: 'about', route: '/about', label: 'ABOUT', title: 'ABOUT // RAVANA TECH | Web, Software & AI' },
-  { id: 'systems', route: '/systems', label: 'SERVICES', title: 'SERVICES // RAVANA TECH | Web, Software & AI' },
-  { id: 'projects', route: '/projects', label: 'PROJECTS', title: 'PROJECTS // RAVANA TECH | Web, Software & AI' },
-  { id: 'contact', route: '/contact', label: 'CONTACT', title: 'CONTACT // RAVANA TECH | Web, Software & AI' },
+  { id: 'home', route: '/', label: 'HOME', title: 'RAVANA TECH | Simple, Fast, Professional Websites' },
+  { id: 'about', route: '/about', label: 'ABOUT', title: 'ABOUT // RAVANA TECH | Simple, Fast, Professional Websites' },
+  { id: 'systems', route: '/systems', label: 'SERVICES', title: 'SERVICES // RAVANA TECH | Web Development Studio' },
+  { id: 'projects', route: '/projects', label: 'PROJECTS', title: 'PROJECTS // RAVANA TECH | Simple, Fast, Professional Websites' },
+  { id: 'contact', route: '/contact', label: 'CONTACT', title: 'CONTACT // RAVANA TECH | Simple, Fast, Professional Websites' },
   { id: 'ai-lab', route: '/ai-lab', label: 'AI LAB', title: 'AI & AUTOMATION LAB // RAVANA TECH | Shanthapriya Silva' },
 ];
 
 const DEFAULT_PROFILE: UserCvProfile = {
   name: 'SHANTHAPRIYA SILVA',
-  title: 'DOCUMENT CONTROLLER & AUTOMATION SPECIALIST',
+  title: 'FOUNDER, RAVANA TECH',
   phone: '+94 78 847 0610',
   email: 'info.ravanatech@gmail.com',
-  location: 'Open to UAE / Gulf Relocation & Global Remote',
-  portfolioUrl: 'https://ravanatek.web.app/ai-lab',
+  location: 'Ja-Ela, Colombo, Sri Lanka',
+  portfolioUrl: 'https://ravanatek.web.app/',
   profile:
-    'Meticulous and tech-empowered Document Controller & Data Management Specialist with a distinctive competitive edge in AI Workflow Automation and Electronic Document Management Systems (EDMS). Combines strict ISO 9001:2015 document control governance with modern cognitive AI tooling (Google AI Studio, Gemini, Google App Scripts, Cloud Databases) to eliminate manual logging bottlenecks, achieving 100% revision accuracy and accelerating transmittal turnaround by over 80%.',
+    'Founder of Ravana Tech, a web design studio building simple, fast, professional websites for small businesses. Shanthapriya brings about 20 years of operations and document control experience and 10+ years of Microsoft Office expertise to every project — organised, precise, and delivered on time.',
   experience: [
     {
-      role: 'Lead Document Controller & Automation Architect',
+      role: 'Founder',
       company: 'Ravana Tech',
-      dates: '2024 - Present',
+      dates: '2025 - Present',
       bullets: [
-        'Architected and managed cloud EDMS workflows handling 5,000+ digital engineering drawings, technical specifications, and vendor invoices with zero filing collisions or lost revisions.',
-        'Automated transmittal ingestion pipelines using AI OCR and Google App Scripts, reducing daily manual logging time from 4.5 hours to under 15 minutes.',
-        'Maintained 100% audit-readiness under ISO 9001 document retention protocols, standardizing naming conventions across Civil, MEP, and Architectural packages.',
-        'Engineered 0-error batch data extraction pipelines for commercial documents, auto-verifying VAT numbers, line totals, and purchase order cross-references.',
-      ],
-    },
-    {
-      role: 'Data Entry & Document Control Specialist',
-      company: 'Independent Contracting & Business Services',
-      dates: '2022 - 2024',
-      bullets: [
-        'Triaged and digitized thousands of legacy paper records, vendor submittals, and customer inventories into structured cloud databases with 99.98% verified accuracy.',
-        'Formulated standardized data entry templates and automated regex validation scripts that eliminated typographical errors and duplicate records.',
-        'Coordinated transmittal distributions between project managers, engineers, and subcontractors, ensuring 24-hour turnaround on urgent RFIs and shop drawings.',
+        'Builds simple, fast, professional websites for small businesses.',
+        'Business websites, landing pages, portfolio websites, website redesigns, website care and updates, and menu / catalogue websites.',
+        'About 20 years of operations and document control experience, and 10+ years of Microsoft Office expertise.',
       ],
     },
   ],
   education: [
-    'Specialized Training: Electronic Document Management Systems (EDMS), ISO Quality Documentation Standards.',
-    'Applied AI & Automation: Google AI Studio, Gemini Flash OCR, Cloud Database Architecture, Prompt Engineering.',
+    "St. John the Baptist's College, Kandana — G.C.E. A/L Arts, 2001–2004.",
+    'Christ King National School, Tudella — G.C.E. O/L, 1990–2000.',
     'Languages: English (Professional Working Proficiency), Sinhala (Native).',
   ],
   skills: [
-    'Document Control & EDMS: Master Document Register (MDR), Submittal & Transmittal Ingestion, RFI & NCR Logs, Drawing Revision Control, ISO 9001:2015 Quality Standards.',
-    'Data Entry & Validation: High-Speed Touch Typing (75+ WPM / 10,000+ KPH), 100% Zero-Error Schema Validation, 3-Way PO & Invoice Matching, Batch Record Cleansing.',
-    'AI & Automation Superpowers: Google AI Studio, Gemini Flash Multimodal OCR, Claude 3.5, Google App Scripts (GAS) macro automation, Firebase Firestore, GitHub, GCP Cloud Storage.',
-    'Productivity Suites: Advanced Microsoft Excel (Pivot Tables, Advanced Formulas, VLOOKUP), Google Workspace Cloud Architecture.',
+    'Microsoft Office: 10+ years — Word, Excel, PowerPoint, Outlook.',
+    'Document Control & Data Entry: about 20 years of operations experience.',
+    'Web Design: simple, fast, professional business websites.',
   ],
   rawCv: '',
 };

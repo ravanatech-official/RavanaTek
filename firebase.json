@@ -141,10 +141,6 @@
         "destination": "/index.html"
       },
       {
-        "source": "/ai-lab",
-        "destination": "/index.html"
-      },
-      {
         "source": "/automation",
         "destination": "/index.html"
       },

@@ -20,6 +20,19 @@ const EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const SOURCE_PATTERN = /^[a-z0-9_:-]{1,64}$/;
 const ALLOWED_LEAD_TYPES = new Set(["project_inquiry", "architecture_blueprint", "speed_audit"]);
 
+// Per-leg timeout: a hung backend must never block the lead chain forever.
+const LEG_TIMEOUT_MS = 10000;
+
+function withTimeout(promise, ms = LEG_TIMEOUT_MS) {
+  let timer = null;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error("Lead persistence leg timed out.")), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => {
+    if (timer) clearTimeout(timer);
+  });
+}
+
 let appInstance = null;
 let firestoreInstance = null;
 export let analytics = null;
@@ -125,11 +138,19 @@ export async function saveInquiryToGoogleSheet(payload) {
     message: cleanMessage
   });
 
-  const response = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body
-  });
+  const controller = new AbortController();
+  const sheetTimeoutId = setTimeout(() => controller.abort(), LEG_TIMEOUT_MS);
+  let response;
+  try {
+    response = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body,
+      signal: controller.signal
+    });
+  } finally {
+    clearTimeout(sheetTimeoutId);
+  }
   const json = await response.json().catch(() => null);
   if (!response.ok || !json || json.success !== true || typeof json.id !== "string" || !json.id.trim()) {
     throw new Error("Google Sheet inquiry endpoint did not return a confirmed receipt.");
@@ -193,7 +214,7 @@ export async function saveInquiry(inquiryData) {
       payload.leadType = cleanLeadType;
     }
 
-    const docRef = await addDoc(collection(db, "inquiries"), payload);
+    const docRef = await withTimeout(addDoc(collection(db, "inquiries"), payload));
     return { success: true, id: docRef.id };
   } catch (err) {
     handleFirestoreError(err, "create", "inquiries");

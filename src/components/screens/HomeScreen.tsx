@@ -14,7 +14,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ isActive, onNavigate, pr
       data-screen-index="0"
       data-screen-id="home"
       data-route="/"
-      data-title="RAVANA TECH | Web, Software & AI"
+      data-title="RAVANA TECH | Simple, Fast, Professional Websites"
     >
       <div className="home__container bd-grid">
         <div className="home__data">
@@ -24,11 +24,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ isActive, onNavigate, pr
           </h1>
 
           <div className="home__specialties">
-            WEBSITES • ONLINE STORES • WEB SOLUTIONS
+            SIMPLE · FAST · PROFESSIONAL WEBSITES
           </div>
 
           <p className="home__description">
-            We build high-performance websites, online stores, and digital solutions that grow your business. Sub-second speed, clean modern design, and zero technical jargon.
+            Simple, fast, professional websites for small businesses — designed and built by Shanthapriya Silva, Founder of Ravana Tech.
           </p>
 
           <div className="home__cta-group">
@@ -65,7 +65,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ isActive, onNavigate, pr
               <i className="bx bxl-facebook" />
             </a>
             <a
-              href="https://instagram.com/ravanatech-official"
+              href="https://instagram.com/ravanatechofficial"
               target="_blank"
               rel="noopener noreferrer"
               className="home__social-icon"
@@ -89,8 +89,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ isActive, onNavigate, pr
           {/* Quick Stats Badges */}
           <div className="home__stats-row" style={{ marginTop: '2rem', display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
             <div className="hud-stat-chip">
-              <span className="hud-stat-chip__val">&lt;0.20s</span>
-              <span className="hud-stat-chip__lbl">LOAD SPEED</span>
+              <span className="hud-stat-chip__val">7–10 Days</span>
+              <span className="hud-stat-chip__lbl">DELIVERY</span>
             </div>
             <div className="hud-stat-chip">
               <span className="hud-stat-chip__val">{projectCount > 0 ? `${projectCount}+` : '50+'}</span>
@@ -98,7 +98,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ isActive, onNavigate, pr
             </div>
             <div className="hud-stat-chip">
               <span className="hud-stat-chip__val">100%</span>
-              <span className="hud-stat-chip__lbl">RESPONSIVE</span>
+              <span className="hud-stat-chip__lbl">IP OWNERSHIP</span>
             </div>
           </div>
         </div>
@@ -136,7 +136,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ isActive, onNavigate, pr
 
           <div className="hud-circle-footer-badge">
             <span>SHANTHAPRIYA SILVA</span>
-            <span className="hud-badge-role">FOUNDER // LEAD ARCHITECT</span>
+            <span className="hud-badge-role">FOUNDER, RAVANA TECH</span>
           </div>
         </div>
       </div>
