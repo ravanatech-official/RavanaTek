@@ -1,6 +1,10 @@
 name: Build, Harden & Deploy RavanaTek (Zero-Cost Firebase Hosting)
 
 on:
+  pull_request:
+    branches:
+      - main
+      - master
   push:
     branches:
       - main
@@ -80,7 +84,7 @@ jobs:
   deploy_firebase:
     name: Deploy Firebase Hosting (Site ravanatek only)
     needs: [ci_build_and_test]
-    if: ${{ !cancelled() && needs.ci_build_and_test.result == 'success' }}
+    if: ${{ github.event_name != 'pull_request' && !cancelled() && needs.ci_build_and_test.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

@@ -49,12 +49,12 @@ function request(method, route, redirects = 0, redirectHistory = []) {
 test('Firebase Hosting serves main pages, known clean routes, assets, and demos', async (t) => {
   const accessible = [
     ['/', /RAVANA TECH/i, null], ['/home', /RAVANA TECH/i, null], ['/about', /RAVANA TECH/i, null],
-    ['/systems', /RAVANA TECH/i, null], ['/services', /Web Design Solutions &amp; Services/i, null],
+    ['/systems', /Website Design Services/i, '/services'], ['/services', /Website Design Services/i, null],
     ['/projects', /Conceptual Blueprints Archive/i, null], ['/contact', /RAVANA TECH/i, null],
     ['/projects.html', /Conceptual Blueprints Archive/i, '/projects'],
-    ['/archive', /Conceptual Blueprints Archive/i, null],
-    ['/services.html', /Web Design Solutions &amp; Services/i, '/services'],
-    ['/all-services', /Web Design Solutions &amp; Services/i, null],
+    ['/archive', /Conceptual Blueprints Archive/i, '/projects'],
+    ['/services.html', /Website Design Services/i, '/services'],
+    ['/all-services', /Website Design Services/i, '/services'],
     ['/styles.css', /:root/], ['/main.js', /initDeckRoute/], ['/assets/js/gallery.js', /renderGallery/],
     ['/assets/js/contact-form.js', /bindContactForm/],
     ['/assets/img/image_01_opt.webp', null],
@@ -122,7 +122,7 @@ test('Firebase Hosting returns 404 for unknown and removed paths with GET and HE
       await t.test(`${method} ${route}`, async () => {
         const response = await request(method, route);
         assert.equal(response.status, 404);
-        if (method === 'GET') assert.doesNotMatch(response.body, /RAVANA TECH/i);
+        if (method === 'GET') assert.match(response.body, /404|NOT FOUND/i);
         else assert.equal(response.body, '');
       });
     }
