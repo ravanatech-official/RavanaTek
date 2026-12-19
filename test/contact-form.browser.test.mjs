@@ -109,8 +109,10 @@ for (const [label, viewport] of [
             assert.match(await page.locator('#form-feedback').textContent(), /<img src=x onerror=alert\(1\)>/);
             assert.equal(await page.locator('#form-feedback img').count(), 0);
             assert.equal(await page.locator('#sender-message').inputValue(), '');
-            const handoff = await page.locator('#form-feedback a').getAttribute('href');
+            const handoff = await page.locator('#form-feedback a[href^="https://wa.me/"]').getAttribute('href');
             assert.match(decodeURIComponent(handoff), /SYNTHETIC_BROWSER_INQUIRY_ONLY/);
+            const emailHandoff = await page.locator('#form-feedback a[href^="mailto:"]').getAttribute('href');
+            assert.match(decodeURIComponent(emailHandoff), /SYNTHETIC_BROWSER_INQUIRY_ONLY/);
             assert.equal(view.restWrites(), 0);
         } finally {
             await view.context.close();
