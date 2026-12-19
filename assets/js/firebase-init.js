@@ -12,6 +12,13 @@ export const firebaseConfig = {
   measurementId: "G-9PK7NSWBJ9"
 };
 
+// App Check (reCAPTCHA Enterprise, monitor mode — not enforced yet).
+// TODO(parent/console): replace placeholder with the "RavanaTek App Check"
+// site key from GCP > Security > Fraud Defense > Keys. Site keys are public
+// identifiers, not secrets. Until replaced, App Check init is skipped and
+// lead capture behaves exactly as before (Firestore + WhatsApp/mailto fallback).
+export const APP_CHECK_SITE_KEY = "__APP_CHECK_SITE_KEY_PLACEHOLDER__";
+
 const EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const SOURCE_PATTERN = /^[a-z0-9_:-]{1,64}$/;
 const ALLOWED_LEAD_TYPES = new Set(["project_inquiry", "architecture_blueprint", "speed_audit"]);
@@ -47,9 +54,33 @@ if (typeof window !== "undefined") {
   });
 }
 
+let appCheckInstance = null;
+
+// Best-effort App Check: any failure (placeholder key, blocked reCAPTCHA,
+// offline, CSP) is swallowed so the site and lead capture never break.
+// Enforcement stays OFF in console until metrics look healthy.
+export async function initAppCheck(app) {
+  if (appCheckInstance) return appCheckInstance;
+  if (!APP_CHECK_SITE_KEY || APP_CHECK_SITE_KEY.includes("PLACEHOLDER")) return null;
+  try {
+    const { initializeAppCheck, ReCaptchaEnterpriseProvider } = await import("firebase/app-check");
+    appCheckInstance = initializeAppCheck(app, {
+      provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY),
+      isTokenAutoRefreshEnabled: true
+    });
+  } catch (err) {
+    console.warn("[RAVANA TECH] App Check skipped:", err instanceof Error ? err.message : String(err));
+    appCheckInstance = null;
+  }
+  return appCheckInstance;
+}
+
 export function getFirestoreInstance() {
   if (!firestoreInstance) {
     appInstance = initializeApp(firebaseConfig);
+    // Fire-and-forget: Firestore calls attach App Check tokens once ready;
+    // failure must never block inquiry submission or WhatsApp fallback.
+    initAppCheck(appInstance).catch(() => {});
     // Analytics intentionally off: zero-cost, no-tracking posture (see data policy).
     firestoreInstance = getFirestore(appInstance, "ravanatek-db");
     if (typeof window !== "undefined") {

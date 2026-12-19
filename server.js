@@ -157,13 +157,13 @@ app.use((req, res, next) => {
 
   const scriptSrc = isConceptualDemo
     ? "script-src 'self' 'unsafe-inline' https://www.gstatic.com https://unpkg.com https://cdn.tailwindcss.com"
-    : "script-src 'self' 'sha256-ggi9dVQEFdAqcDjQHp/SwxuPocrSA4HIBzSTKRVhAa8=' https://www.gstatic.com";
+    : "script-src 'self' 'sha256-a/yQCGC792DNQEanla/l0T3Za41H+XC0psr417JNx9U=' https://www.gstatic.com https://www.google.com";
   const connectSrc = isConceptualDemo
     ? "connect-src 'self'"
-    : "connect-src 'self' https://firestore.googleapis.com https://firebaseinstallations.googleapis.com";
+    : "connect-src 'self' https://firestore.googleapis.com https://firebaseinstallations.googleapis.com https://firebaseappcheck.googleapis.com https://www.google.com";
   const frameSrc = isConceptualDemo
     ? "frame-src 'self'"
-    : "frame-src 'self'";
+    : "frame-src 'self' https://www.google.com";
   const upgradeDirective = isHttps ? '; upgrade-insecure-requests' : '';
 
   res.setHeader(
