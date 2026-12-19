@@ -3,6 +3,7 @@ import { after, before, test } from 'node:test';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
+import rateLimit from 'express-rate-limit';
 import { chromium } from 'playwright-core';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -10,6 +11,8 @@ let server, browser, origin;
 
 before(async () => {
     const app = express();
+    // Loopback-only test fixture; limiter satisfies CodeQL js/missing-rate-limiting.
+    app.use(rateLimit({ windowMs: 60_000, limit: 1000, standardHeaders: true, legacyHeaders: false }));
     app.get('/contact', (_request, response) => response.sendFile(path.join(root, 'public-build/index.html')));
     app.use(express.static(path.join(root, 'public-build')));
     server = app.listen(0, '127.0.0.1');
@@ -106,8 +109,10 @@ for (const [label, viewport] of [
             assert.match(await page.locator('#form-feedback').textContent(), /<img src=x onerror=alert\(1\)>/);
             assert.equal(await page.locator('#form-feedback img').count(), 0);
             assert.equal(await page.locator('#sender-message').inputValue(), '');
-            const handoff = await page.locator('#form-feedback a').getAttribute('href');
+            const handoff = await page.locator('#form-feedback a[href^="https://wa.me/"]').getAttribute('href');
             assert.match(decodeURIComponent(handoff), /SYNTHETIC_BROWSER_INQUIRY_ONLY/);
+            const emailHandoff = await page.locator('#form-feedback a[href^="mailto:"]').getAttribute('href');
+            assert.match(decodeURIComponent(emailHandoff), /SYNTHETIC_BROWSER_INQUIRY_ONLY/);
             assert.equal(view.restWrites(), 0);
         } finally {
             await view.context.close();

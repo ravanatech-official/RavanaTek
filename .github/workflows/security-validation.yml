@@ -39,6 +39,9 @@ jobs:
       - name: Run inquiry submission regression tests
         run: npm run test:contact
 
+      - name: Verify Chrome for browser tests
+        run: google-chrome --version
+
       - name: Run desktop and mobile contact browser tests
         run: npm run test:contact:browser
 
