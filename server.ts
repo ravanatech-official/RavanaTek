@@ -588,15 +588,17 @@ function sendPublicHtml(res: Response, filename: string) {
   return res.sendFile(target);
 }
 
-app.get(['/', '/home', '/about', '/systems', '/contact'], (_req: Request, res: Response) => {
+app.get(['/', '/home', '/about', '/contact'], (_req: Request, res: Response) => {
   return sendPublicHtml(res, 'index.html');
 });
 
-app.get(['/projects', '/archive', '/gallery', '/projects.html', '/gallery.html'], (_req: Request, res: Response) => {
+app.get(['/systems', '/all-services'], (_req: Request, res: Response) => res.redirect(301, '/services'));
+app.get(['/archive', '/gallery'], (_req: Request, res: Response) => res.redirect(301, '/projects'));
+app.get(['/projects', '/projects.html', '/gallery.html'], (_req: Request, res: Response) => {
   return sendPublicHtml(res, 'projects.html');
 });
 
-app.get(['/services', '/all-services', '/services.html'], (_req: Request, res: Response) => {
+app.get(['/services', '/services.html'], (_req: Request, res: Response) => {
   return sendPublicHtml(res, 'services.html');
 });
 
@@ -612,6 +614,7 @@ app.get(['/security', '/security.html'], (_req: Request, res: Response) => {
   return sendPublicHtml(res, 'security.html');
 });
 
+app.get(['/accessibility', '/accessibility.html'], (_req: Request, res: Response) => sendPublicHtml(res, 'accessibility.html'));
 app.get(['/data-policy', '/data-policy.html'], (_req: Request, res: Response) => {
   return sendPublicHtml(res, 'data-policy.html');
 });

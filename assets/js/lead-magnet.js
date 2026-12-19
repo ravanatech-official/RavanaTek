@@ -69,30 +69,30 @@ const SOLUTION_MODELS = {
     roadmap: [
       'Text edits, photo swaps, price updates, and banner changes handled for you',
       'Scheduled backups and regular security/SSL checks on your live site',
-      'Periodic form and WhatsApp link verification so enquiries keep flowing',
+      'Periodic form and WhatsApp link verification so inquiries keep flowing',
       'Simple WhatsApp request channel whenever you need a page adjustment',
       'Flexible monthly plan with clear scope and zero lock-in',
     ],
   },
   menu: {
-    label: 'Menu / Catalogue Website',
+    label: 'Menu / Catalog Website',
     stack: 'Organized Category & Item Pages + Mobile View + WhatsApp Ordering',
     sprint: '7–10 Days',
     budget: 'Ask us for a quote',
-    uplift: 'Easy Phone Browsing · Direct WhatsApp Enquiries & Orders',
+    uplift: 'Easy Phone Browsing · Direct WhatsApp Inquiries & Orders',
     roadmap: [
       'Clear categories for dishes, services, or items with pricing and photos',
       'Quick mobile-friendly browsing designed for customers checking from phones',
-      'Direct WhatsApp button to send item enquiries or pre-orders easily',
+      'Direct WhatsApp button to send item inquiries or pre-orders easily',
       'Fast image formatting and location/opening-hours details up front',
-      'Easy structure for future menu or catalogue price adjustments',
+      'Easy structure for future menu or catalog price adjustments',
     ],
   },
 };
 
 const BOTTLENECK_LABELS = {
-  low_conversion: 'Visitors browse without sending WhatsApp enquiries',
-  slow_speed: 'Slow mobile load times hurting trust and enquiries',
+  low_conversion: 'Visitors browse without sending WhatsApp inquiries',
+  slow_speed: 'Slow mobile load times hurting trust and inquiries',
   manual_ops: 'Manual WhatsApp and message handling taking too long',
   brand_credibility: 'Need a professional website that builds trust',
   mvp_launch: 'Launching a new business website quickly',
@@ -322,33 +322,7 @@ function initBlueprintLeadMagnet() {
       } catch (_sheetErr) {}
     }
 
-    const controller = new AbortController();
-    const abortTimeout = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const response = await fetch('/api/inquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: controller.signal,
-        body: JSON.stringify({
-          name: payload.name,
-          email: payload.email,
-          service: payload.system,
-          company: payload.company,
-          budget: payload.budget,
-          timeline: payload.timeline,
-          leadType: payload.leadType,
-          message: payload.message,
-          source: payload.source,
-        }),
-      });
-      const json = await response.json().catch(() => null);
-      if (!response.ok || !json || json.success !== true || typeof json.leadId !== 'string' || !json.leadId.trim()) {
-        throw new Error('Blueprint lead persistence failed.');
-      }
-      return { success: true, id: json.leadId.trim() };
-    } finally {
-      clearTimeout(abortTimeout);
-    }
+    throw new Error('Blueprint lead persistence failed.');
   }
 
   if (leadForm) {
@@ -435,9 +409,18 @@ function initBlueprintLeadMagnet() {
           whatsappLink.href = `https://wa.me/94788470610?text=${encodeURIComponent(waText)}`;
         }
       } catch (_err) {
+        // Zero-cost fallback: the blueprint is generated locally, so a failed
+        // sync never blocks the visitor. They send it via WhatsApp/email.
+        const localRef = `BP-${Date.now().toString(36).toUpperCase()}`;
+        lastUnlockedBrief = formatBlueprintDownloadText(plan, { name, company, email, refId: localRef });
         if (feedbackEl) {
-          feedbackEl.className = 'form__status-msg error';
-          feedbackEl.textContent = 'Could not sync remotely right now. Your details are still here—please try again or message Shanthapriya directly on WhatsApp (+94 78 847 0610).';
+          feedbackEl.className = 'form__status-msg success';
+          feedbackEl.textContent = `Your Free Website Blueprint is ready (Ref: ${localRef}). Download it below, then send it to us on WhatsApp or email info.ravanatech@gmail.com for your written estimate.`;
+        }
+        if (actionsWrap) actionsWrap.hidden = false;
+        if (whatsappLink) {
+          const waText = `Hello Ravana Tech! Here is my Free Website Blueprint (Ref: ${localRef}):\n\nName: ${name}${company ? `\nCompany: ${company}` : ''}\nService: ${plan.title}\nEstimated Price: ${plan.budget}\nDelivery Window: ${plan.sprint}\nMarket: ${plan.regionText}`;
+          whatsappLink.href = `https://wa.me/94788470610?text=${encodeURIComponent(waText)}`;
         }
       } finally {
         clearTimeout(slowNotice);

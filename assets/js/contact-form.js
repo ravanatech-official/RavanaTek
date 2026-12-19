@@ -20,6 +20,11 @@ function showFeedback(feedback, type, message, inquiry, documentRef) {
     link.className = 'form__contact-link';
     link.textContent = 'Contact us on WhatsApp';
     feedback.appendChild(link);
+    const mail = documentRef.createElement('a');
+    mail.href = `mailto:info.ravanatech@gmail.com?subject=${encodeURIComponent('Website inquiry — ' + inquiry.system)}&body=${encodeURIComponent(text)}`;
+    mail.className = 'form__contact-link';
+    mail.textContent = 'Or email us instead';
+    feedback.appendChild(mail);
 }
 
 export function bindContactForm(form, feedback, {

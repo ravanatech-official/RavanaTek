@@ -143,7 +143,8 @@ test('success renders customer text literally and the WhatsApp handoff keeps the
     view.fields[0].value = '<img src=x onerror=alert(1)>';
     await view.submit();
     assert.match(view.feedback.textContent, /<img src=x onerror=alert\(1\)>/);
-    assert.equal(view.feedback.children.length, 1);
+    assert.equal(view.feedback.children.length, 2); // WhatsApp + email fallback
+    assert.match(view.feedback.children[1].href, /^mailto:info\.ravanatech@gmail\.com/);
     const link = view.feedback.children[0];
     assert.match(decodeURIComponent(link.href), /Synthetic project inquiry only/);
     assert.match(decodeURIComponent(link.href), /<img src=x onerror=alert\(1\)>/);

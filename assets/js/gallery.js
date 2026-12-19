@@ -180,7 +180,7 @@
                 <span>PREVIEW</span>
               </button>
               <a href="${encodedUrl}" target="_blank" rel="noopener noreferrer" class="btn-launch-external">
-                <span>LAUNCH</span>
+                <span>VIEW DEMO</span>
                 <i class='bx bx-link-external'></i>
               </a>
             </div>
@@ -239,8 +239,8 @@
                   <i class='bx bx-devices'></i>
                   <span>PREVIEW</span>
                 </button>
-                <a href="${encodedUrl}" target="_blank" rel="noopener noreferrer" class="btn-card-launch" title="Launch standalone website in new tab">
-                  <span>LAUNCH</span>
+                <a href="${encodedUrl}" target="_blank" rel="noopener noreferrer" class="btn-card-launch" title="Open this concept demo in a new tab" aria-label="Open concept demo in a new tab">
+                  <span>VIEW DEMO</span>
                   <i class='bx bx-link-external'></i>
                 </a>
               </div>
