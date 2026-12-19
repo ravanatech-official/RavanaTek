@@ -1,6 +1,5 @@
 // Lazy-initialized Firebase & Firestore module (zero inline script execution required)
 import { initializeApp } from "firebase/app";
-import { getAnalytics, isSupported as isAnalyticsSupported } from "firebase/analytics";
 import { getFirestore, collection, addDoc, serverTimestamp } from "firebase/firestore";
 
 export const firebaseConfig = {
@@ -54,16 +53,7 @@ if (typeof window !== "undefined") {
 export function getFirestoreInstance() {
   if (!firestoreInstance) {
     appInstance = initializeApp(firebaseConfig);
-    if (typeof window !== "undefined" && PRODUCTION_FIREBASE_HOSTS.has(window.location.hostname)) {
-      isAnalyticsSupported()
-        .then((supported) => {
-          if (supported) {
-            analytics = getAnalytics(appInstance);
-            window.firebaseAnalytics = analytics;
-          }
-        })
-        .catch(() => {});
-    }
+    // Analytics intentionally off: zero-cost, no-tracking posture (see data policy).
     firestoreInstance = getFirestore(appInstance, "ravanatek-db");
     if (typeof window !== "undefined") {
       window.firebaseApp = appInstance;

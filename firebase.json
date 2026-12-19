@@ -118,22 +118,11 @@
     ],
     "rewrites": [
       {
-        "source": "/api/**",
-        "run": {
-          "serviceId": "ravanatek-backend",
-          "region": "asia-southeast1"
-        }
-      },
-      {
         "source": "/home",
         "destination": "/index.html"
       },
       {
         "source": "/about",
-        "destination": "/index.html"
-      },
-      {
-        "source": "/systems",
         "destination": "/index.html"
       },
       {
@@ -145,19 +134,7 @@
         "destination": "/projects.html"
       },
       {
-        "source": "/archive",
-        "destination": "/projects.html"
-      },
-      {
-        "source": "/gallery",
-        "destination": "/projects.html"
-      },
-      {
         "source": "/services",
-        "destination": "/services.html"
-      },
-      {
-        "source": "/all-services",
         "destination": "/services.html"
       },
       {
@@ -175,6 +152,32 @@
       {
         "source": "/data-policy",
         "destination": "/data-policy.html"
+      },
+      {
+        "source": "/accessibility",
+        "destination": "/accessibility.html"
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/systems",
+        "destination": "/services",
+        "type": 301
+      },
+      {
+        "source": "/all-services",
+        "destination": "/services",
+        "type": 301
+      },
+      {
+        "source": "/archive",
+        "destination": "/projects",
+        "type": 301
+      },
+      {
+        "source": "/gallery",
+        "destination": "/projects",
+        "type": 301
       }
     ]
   }

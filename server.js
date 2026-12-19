@@ -606,15 +606,17 @@ function sendPublicHtml(res, filename) {
   return res.sendFile(target);
 }
 
-app.get(['/', '/home', '/about', '/systems', '/contact'], (_req, res) => {
+app.get(['/', '/home', '/about', '/contact'], (_req, res) => {
   return sendPublicHtml(res, 'index.html');
 });
 
-app.get(['/projects', '/archive', '/gallery', '/projects.html', '/gallery.html'], (_req, res) => {
+app.get(['/systems', '/all-services'], (_req, res) => res.redirect(301, '/services'));
+app.get(['/archive', '/gallery'], (_req, res) => res.redirect(301, '/projects'));
+app.get(['/projects', '/projects.html', '/gallery.html'], (_req, res) => {
   return sendPublicHtml(res, 'projects.html');
 });
 
-app.get(['/services', '/all-services', '/services.html'], (_req, res) => {
+app.get(['/services', '/services.html'], (_req, res) => {
   return sendPublicHtml(res, 'services.html');
 });
 
@@ -630,6 +632,7 @@ app.get(['/security', '/security.html'], (_req, res) => {
   return sendPublicHtml(res, 'security.html');
 });
 
+app.get(['/accessibility', '/accessibility.html'], (_req, res) => sendPublicHtml(res, 'accessibility.html'));
 app.get(['/data-policy', '/data-policy.html'], (_req, res) => {
   return sendPublicHtml(res, 'data-policy.html');
 });

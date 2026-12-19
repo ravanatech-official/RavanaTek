@@ -52,8 +52,8 @@ showMenu('nav-toggle', 'nav-menu');
 const SCREENS = [
     { id: 'home', route: '/', label: 'Home', title: 'RAVANA TECH | Simple, Fast, Professional Websites' },
     { id: 'about', route: '/about', label: 'About', title: 'ABOUT // RAVANA TECH | Simple, Fast, Professional Websites' },
-    { id: 'systems', route: '/systems', label: 'Services', title: 'SERVICES // RAVANA TECH | Simple, Fast, Professional Websites' },
-    { id: 'projects', route: '/#projects', label: 'Projects', title: 'PROJECTS // RAVANA TECH | Simple, Fast, Professional Websites' },
+    { id: 'systems', route: '/services', label: 'Services', title: 'SERVICES // RAVANA TECH | Simple, Fast, Professional Websites' },
+    { id: 'projects', route: '/projects', label: 'Projects', title: 'PROJECTS // RAVANA TECH | Simple, Fast, Professional Websites' },
     { id: 'contact', route: '/contact', label: 'Contact', title: 'START YOUR PROJECT // RAVANA TECH' }
 ];
 const MAIN_SCREEN_COUNT = SCREENS.length;

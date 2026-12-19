@@ -325,15 +325,12 @@ test('main pages, required assets, and representative demos load', async (t) => 
     ['/', /RAVANA TECH/i],
     ['/home', /RAVANA TECH/i],
     ['/about', /RAVANA TECH/i],
-    ['/systems', /RAVANA TECH/i],
+    ['/accessibility', /ACCESSIBILITY STATEMENT/i],
     ['/services', /RAVANA TECH/i],
     ['/projects', /RAVANA TECH/i],
     ['/contact', /RAVANA TECH/i],
     ['/projects.html', /Conceptual Blueprints Archive/i],
-    ['/archive', /Conceptual Blueprints Archive/i],
-    ['/gallery', /Conceptual Blueprints Archive/i],
     ['/services.html', /Web Design Solutions &amp; Services|Web Design Services/i],
-    ['/all-services', /Web Design Solutions &amp; Services|Web Design Services/i],
     ['/styles.css', /:root/],
     ['/main.js', /initDeckRoute/],
     ['/assets/js/gallery.js', /renderGallery/],
@@ -362,6 +359,16 @@ test('main pages, required assets, and representative demos load', async (t) => 
         });
       }
     });
+  }
+});
+
+test('canonical redirects send duplicate routes to canonical pages', async () => {
+  for (const server of servers) {
+    for (const [route, location] of [['/systems', '/services'], ['/all-services', '/services'], ['/archive', '/projects'], ['/gallery', '/projects']]) {
+      const response = await request(server, 'GET', route);
+      assert.equal(response.status, 301, `${route} returned ${response.status}`);
+      assert.equal(response.headers.location, location);
+    }
   }
 });
 

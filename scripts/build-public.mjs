@@ -15,6 +15,7 @@ const rootFiles = [
   'terms.html',
   'security.html',
   'data-policy.html',
+  'accessibility.html',
   '404.html',
   'googled6cb87aabbea33cf.html',
   'google6fa99e1a965ea8a9.html',
@@ -53,6 +54,7 @@ const rootFiles = [
   'assets/img/work4.jpg',
   'assets/img/work5.jpg',
   'assets/img/work6.jpg',
+  'assets/img/2r-creations-client-work.webp',
   // Gallery cards use these root-relative image URLs.
   'work1.jpg',
   'work2.jpg',

@@ -123,8 +123,8 @@ export const ContactScreen: React.FC<ContactScreenProps> = ({
             <div className="contact__item hud-panel">
               <i className="bx bx-map contact__icon" />
               <div>
-                <h4>JA-ELA, COLOMBO, SRI LANKA</h4>
-                <p>6A, U.L.L. Perera Mawatha, Ja-Ela, Sri Lanka 11350</p>
+                <h4>JA-ELA, SRI LANKA</h4>
+                <p>Ja-Ela, Sri Lanka</p>
                 <span className="hud-code" style={{ fontSize: '0.75rem', color: 'var(--rt-gold)' }}>
                   DELIVERY WINDOW: 7–10 DAYS (WRITTEN USD ESTIMATE)
                 </span>
@@ -183,7 +183,7 @@ export const ContactScreen: React.FC<ContactScreenProps> = ({
                 <option value="Portfolio Website">Portfolio Website</option>
                 <option value="Website Redesign">Website Redesign</option>
                 <option value="Website Care & Updates">Website Care &amp; Updates</option>
-                <option value="Menu / Catalogue Website">Menu / Catalogue Website</option>
+                <option value="Menu / Catalog Website">Menu / Catalog Website</option>
                 <option value="General Web Consultation">General Web Consultation</option>
               </select>
             </div>

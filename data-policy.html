@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Retention &amp; Cookie Security Policy — RAVANA TECH</title>
-    <meta name="description" content="Technical Data Policy, Cookie Architecture, and Server Security Framework for Ravana Tech. Zero invasive tracking, TLS 1.3 encryption, and GDPR-compliant data isolation.">
+    <meta name="description" content="Data and cookie policy for Ravana Tech: what this website stores, what it does not track, and how long inquiry data is kept.">
     <meta name="author" content="Shanthapriya Silva // Ravana Tech">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#000000">
@@ -32,7 +32,7 @@
     <meta name="twitter:site" content="@ravanatec">
     <meta name="twitter:creator" content="@ravanatec">
     <meta name="twitter:title" content="Data Retention &amp; Cookie Policy — RAVANA TECH">
-    <meta name="twitter:description" content="Zero invasive tracking, TLS 1.3 encryption, and GDPR-compliant data isolation at Ravana Tech.">
+    <meta name="twitter:description" content="What this website stores, what it does not track, and how long inquiry data is kept.">
     <meta name="twitter:image" content="https://ravanatek.web.app/assets/img/ravana_banner_1791448914226.jpg">
     <meta name="twitter:image:alt" content="RAVANA TECH Data Retention &amp; Cookie Security Policy">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -175,11 +175,11 @@
 <body class="policy-body">
     <div class="policy-container">
         <a href="/" class="policy-nav-back">
-            <i class="bx bx-left-arrow-alt"></i> BACK TO COMMAND CONSOLE
+            <i class="bx bx-left-arrow-alt"></i> BACK TO HOME
         </a>
 
         <header class="policy-header">
-            <h1 class="policy-title">DATA RETENTION &amp; COOKIE SECURITY ARCHITECTURE</h1>
+            <h1 class="policy-title">DATA &amp; COOKIE POLICY</h1>
             <div class="policy-meta">
                 DOCUMENT REFERENCE: RT-COMPLIANCE-DATA-2026 // REVIEWED: DECEMBER 2026 // ZERO-TRACKER PLEDGE
             </div>
@@ -188,7 +188,7 @@
         <section class="policy-section">
             <h2><i class="bx bx-cookie"></i> 1. COOKIE USAGE &amp; CLIENT STORAGE ARCHITECTURE</h2>
             <p>
-                Unlike bloated corporate portals that deploy dozens of third-party advertising, ad-tech, and fingerprinting trackers, Ravana Tech operates under a <strong>Zero Invasive Tracking Pledge</strong>.
+                Unlike bloated corporate portals that deploy dozens of third-party advertising, ad-tech, and fingerprinting trackers, Ravana Tech operates under a <strong>No invasive tracking</strong>.
             </p>
             <ul>
                 <li><strong>Strictly Necessary Technical Storage:</strong> We use browser <code>localStorage</code> solely to remember your UI state (e.g. active screen and dark theme settings). This data never leaves your personal device.</li>
@@ -198,14 +198,14 @@
         </section>
 
         <section class="policy-section">
-            <h2><i class="bx bx-server"></i> 2. SERVER DEFENSE &amp; STORAGE ISOLATION</h2>
+            <h2><i class="bx bx-server"></i> 2. HOW INQUIRY DATA IS STORED</h2>
             <div class="policy-highlight">
                 <strong>Protected Ingestion Gateways:</strong> Inquiry data transmitted through our web form or REST API is validated, stripped of malicious injection strings, and written to secured storage.
             </div>
             <ul>
-                <li><strong>Directory Traversal Shield:</strong> Internal database files (<code>data/leads-db.json</code>), system scripts, and server configuration files are blocked from public web retrieval via strict Express route guards.</li>
+                <li><strong>Private files stay private:</strong> Internal files, scripts, and configuration are not served as public web pages.</li>
                 <li><strong>Rate Limiting:</strong> Automatic rate-limiting prevents automated spam bots from flooding the server or probing endpoints.</li>
-                <li><strong>Firestore Rules:</strong> Cloud Firestore documents enforce write-only creation rules. Unauthorized public reading or modification is denied at the database rule layer.</li>
+                <li><strong>Access control:</strong> Inquiry records are not publicly readable or editable.</li>
             </ul>
         </section>
 
@@ -218,6 +218,9 @@
                 Upon receiving an erasure request, the corresponding record is deleted from both our active database and backup registers within 48 business hours.
             </p>
         </section>
+        <nav class="policy-footer-links" aria-label="Legal pages">
+            <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/security">Security</a><a href="/data-policy">Data Policy</a><a href="/accessibility">Accessibility</a>
+        </nav>
     </div>
 </body>
 </html>
