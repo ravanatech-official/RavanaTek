@@ -71,14 +71,14 @@ service cloud.firestore {
         && incoming().keys().hasAll([
           'name', 'email', 'message', 'createdAt', 'status'
         ])
-        && isSafeString(incoming().name, 1, 200)
+        && isSafeString(incoming().name, 1, 100)
         && isValidEmail(incoming().email)
         && (!('system' in incoming()) || isSafeString(incoming().system, 1, 200))
         && (!('company' in incoming()) || isSafeString(incoming().company, 1, 160))
         && (!('budget' in incoming()) || isSafeString(incoming().budget, 1, 80))
         && (!('timeline' in incoming()) || isSafeString(incoming().timeline, 1, 80))
         && (!('leadType' in incoming()) || incoming().leadType in ['project_inquiry', 'architecture_blueprint', 'speed_audit'])
-        && isSafeString(incoming().message, 1, 5000)
+        && isSafeString(incoming().message, 1, 2000)
         && (!('source' in incoming()) || isValidSource(incoming().source))
         && (!('clientTimestamp' in incoming()) || isValidIsoTimestamp(incoming().clientTimestamp))
         && incoming().status == 'new'

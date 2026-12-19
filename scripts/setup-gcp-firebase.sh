@@ -115,7 +115,9 @@ if command -v python3 >/dev/null 2>&1; then
   python3 - <<PY || echo "Note: Skipping API key update (update manually in Console if needed)."
 import json, subprocess
 
-TARGET_KEY = "${WEB_API_KEY:-AIzaSyC7WWfls56qBV_9jmaAx6BtLh_BkL6GI1U}"
+TARGET_KEY = "${WEB_API_KEY:-}"
+if not TARGET_KEY:
+    raise SystemExit("WEB_API_KEY env var is required; refusing to use a hardcoded key.")
 key_name = subprocess.check_output(
     ["gcloud", "services", "api-keys", "lookup", TARGET_KEY, "--format=value(name)"],
     text=True

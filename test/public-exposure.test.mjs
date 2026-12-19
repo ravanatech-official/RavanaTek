@@ -414,8 +414,8 @@ test('security headers, strict CSP, prototype-pollution guards, and API input ch
         const scriptSrcMatch = csp.match(/script-src\s+([^;]+)/i);
         assert.ok(scriptSrcMatch, 'CSP must define script-src');
         assert.doesNotMatch(scriptSrcMatch[1], /'unsafe-inline'|'unsafe-eval'/i);
-        assert.match(csp, /connect-src[^;]*https:\/\/script\.google\.com/i);
-        assert.match(csp, /connect-src[^;]*https:\/\/script\.googleusercontent\.com/i);
+        assert.doesNotMatch(csp, /script\.google\.com|googletagmanager|google-analytics/i);
+        assert.match(csp, /connect-src[^;]*https:\/\/firestore\.googleapis\.com/i);
         assert.match(csp, /object-src\s+'none'/i);
       });
 
