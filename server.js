@@ -10,7 +10,9 @@ const __dirname = path.dirname(__filename);
 
 export const app = express();
 const PORT = Number(process.env.PORT) || 3000;
-const HOST = '0.0.0.0';
+// Local-only by default (zero-cost static architecture; server is dev-only).
+// Set HOST=0.0.0.0 explicitly only behind a trusted reverse proxy.
+const HOST = process.env.HOST || '127.0.0.1';
 const STORAGE_BACKEND = process.env.STORAGE_BACKEND === 'cloud' ? 'cloud' : 'local';
 
 app.disable('x-powered-by');
@@ -154,19 +156,19 @@ app.use((req, res, next) => {
     : "frame-ancestors 'self'";
 
   const scriptSrc = isConceptualDemo
-    ? "script-src 'self' 'unsafe-inline' https://www.gstatic.com https://unpkg.com https://cdn.tailwindcss.com https://www.googletagmanager.com"
-    : "script-src 'self' 'sha256-ggi9dVQEFdAqcDjQHp/SwxuPocrSA4HIBzSTKRVhAa8=' https://www.gstatic.com https://www.googletagmanager.com";
+    ? "script-src 'self' 'unsafe-inline' https://www.gstatic.com https://unpkg.com https://cdn.tailwindcss.com"
+    : "script-src 'self' 'sha256-ggi9dVQEFdAqcDjQHp/SwxuPocrSA4HIBzSTKRVhAa8=' https://www.gstatic.com";
   const connectSrc = isConceptualDemo
     ? "connect-src 'self'"
-    : "connect-src 'self' https://firestore.googleapis.com https://firebaseinstallations.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://script.google.com https://script.googleusercontent.com";
+    : "connect-src 'self' https://firestore.googleapis.com https://firebaseinstallations.googleapis.com";
   const frameSrc = isConceptualDemo
     ? "frame-src 'self'"
-    : "frame-src 'self' https://maps.google.com https://www.google.com";
+    : "frame-src 'self'";
   const upgradeDirective = isHttps ? '; upgrade-insecure-requests' : '';
 
   res.setHeader(
     'Content-Security-Policy',
-    `default-src 'self'; ${scriptSrc}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data: https:; ${connectSrc}; ${frameSrc}; object-src 'none'; ${frameAncestors}; base-uri 'self'; form-action 'self'${upgradeDirective}`
+    `default-src 'self'; ${scriptSrc}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com${isConceptualDemo ? ' https://cdn.jsdelivr.net' : ''}; font-src 'self' https://fonts.gstatic.com${isConceptualDemo ? ' https://cdn.jsdelivr.net' : ''} data:; img-src 'self' data: ${isConceptualDemo ? 'https:' : 'https://images.unsplash.com'}; ${connectSrc}; ${frameSrc}; object-src 'none'; ${frameAncestors}; base-uri 'self'; form-action 'self'${upgradeDirective}`
   );
   next();
 });
@@ -217,6 +219,14 @@ const inquiryLimiter = rateLimit({
   message: { success: false, error: 'Too many inquiry submissions. Please contact us via WhatsApp.' },
 });
 
+const globalLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 300,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, error: 'Too many requests, please try again shortly.' },
+});
+app.use(globalLimiter);
 app.use('/api', apiLimiter);
 app.use('/api', (req, res, next) => {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
@@ -588,8 +598,8 @@ if (hasPublicBuild) {
     '/work6.jpg',
   ]);
   app.get(Array.from(allowedRootAssets), (req, res, next) => {
-    const filePath = path.join(__dirname, req.path);
-    if (fs.existsSync(filePath)) {
+    const filePath = path.resolve(__dirname, '.' + req.path);
+    if (filePath.startsWith(path.resolve(__dirname) + path.sep) && fs.existsSync(filePath)) {
       return res.sendFile(filePath);
     }
     return next();
@@ -597,8 +607,8 @@ if (hasPublicBuild) {
 }
 
 function sendPublicHtml(res, filename) {
-  const target = path.join(publicRoot, filename);
-  if (!fs.existsSync(target)) {
+  const target = path.resolve(publicRoot, filename);
+  if (!target.startsWith(path.resolve(publicRoot) + path.sep) || !fs.existsSync(target)) {
     return res.status(404).json({ success: false, error: 'Not found' });
   }
   res.setHeader('Content-Type', 'text/html; charset=UTF-8');

@@ -306,21 +306,6 @@ function initBlueprintLeadMagnet() {
       } catch (_firestoreErr) {}
     }
 
-    if (
-      typeof window.saveInquiryToGoogleSheet === 'function' &&
-      (window.location.hostname === 'ravanatek.web.app' || window.location.hostname === 'ravanatek.firebaseapp.com')
-    ) {
-      try {
-        const sheetResult = await withTimeoutPromise(
-          window.saveInquiryToGoogleSheet(payload),
-          timeoutMs,
-          'Google Sheet blueprint request timed out.'
-        );
-        if (sheetResult && sheetResult.success === true && typeof sheetResult.id === 'string' && sheetResult.id.trim()) {
-          return { success: true, id: sheetResult.id.trim() };
-        }
-      } catch (_sheetErr) {}
-    }
 
     throw new Error('Blueprint lead persistence failed.');
   }

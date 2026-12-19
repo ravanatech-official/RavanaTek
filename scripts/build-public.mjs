@@ -25,6 +25,8 @@ const rootFiles = [
   '.well-known/security.txt',
   'api/conceptual-projects.json',
   'styles.css',
+  'assets/vendor/boxicons/boxicons.min.css',
+  'assets/vendor/boxicons/fonts/boxicons.woff2',
   'main.js',
   'ravana.webp',
   'favicon.ico',

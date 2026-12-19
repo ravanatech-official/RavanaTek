@@ -1,0 +1,10 @@
+rules_version = '2';
+// Deny-all baseline: portfolio uses no Cloud Storage uploads (zero-cost Spark).
+// Tighten per-path with auth + App Check before any future Storage use.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

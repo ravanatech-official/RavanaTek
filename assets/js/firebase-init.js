@@ -12,9 +12,6 @@ export const firebaseConfig = {
   measurementId: "G-9PK7NSWBJ9"
 };
 
-const PRODUCTION_FIREBASE_HOSTS = new Set(["ravanatek.web.app", "ravanatek.firebaseapp.com"]);
-const GOOGLE_SHEET_WEBHOOK_URL =
-  "https://script.google.com/macros/s/AKfycbxejrDZO5MmpS98eieODC3IioqnnsZ-gkvxTNBrnG2Ee-mGGzM3YeXnacQuJlxEZ60-/exec";
 const EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const SOURCE_PATTERN = /^[a-z0-9_:-]{1,64}$/;
 const ALLOWED_LEAD_TYPES = new Set(["project_inquiry", "architecture_blueprint", "speed_audit"]);
@@ -88,54 +85,8 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
   }
 }
 
-export async function saveInquiryToGoogleSheet(payload, { timeoutMs = 10000 } = {}) {
-  if (!GOOGLE_SHEET_WEBHOOK_URL) {
-    return { success: false, reason: "webhook_not_configured" };
-  }
-  const cleanName = stripControlChars(payload?.name).replace(/[\r\n]+/g, " ").slice(0, 200);
-  const cleanEmail = stripControlChars(payload?.email).replace(/[\r\n\s]+/g, "").slice(0, 200);
-  const cleanMessage = stripControlChars(payload?.message).slice(0, 5000);
-  if (!cleanName || !cleanEmail || !cleanMessage || !EMAIL_PATTERN.test(cleanEmail)) {
-    return { success: false, reason: "validation_failed" };
-  }
-
-  const body = JSON.stringify({
-    name: cleanName,
-    email: cleanEmail,
-    system: stripControlChars(payload?.system).replace(/[\r\n]+/g, " ").slice(0, 200),
-    company: stripControlChars(payload?.company).replace(/[\r\n]+/g, " ").slice(0, 160),
-    budget: stripControlChars(payload?.budget).replace(/[\r\n]+/g, " ").slice(0, 80),
-    timeline: stripControlChars(payload?.timeline).replace(/[\r\n]+/g, " ").slice(0, 80),
-    leadType: ALLOWED_LEAD_TYPES.has(stripControlChars(payload?.leadType))
-      ? stripControlChars(payload?.leadType)
-      : "project_inquiry",
-    source: SOURCE_PATTERN.test(stripControlChars(payload?.source).toLowerCase())
-      ? stripControlChars(payload?.source).toLowerCase()
-      : "website_command_console",
-    message: cleanMessage
-  });
-
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body,
-      signal: controller.signal
-    });
-    const json = await response.json().catch(() => null);
-    if (!response.ok || !json || json.success !== true || typeof json.id !== "string" || !json.id.trim()) {
-      throw new Error("Google Sheet inquiry endpoint did not return a confirmed receipt.");
-    }
-    return { success: true, id: json.id.trim(), backend: "google_sheet" };
-  } finally {
-    clearTimeout(timeoutId);
-  }
-}
-
 export async function saveInquiry(inquiryData, { timeoutMs = 10000 } = {}) {
-  const cleanName = stripControlChars(inquiryData?.name).replace(/[\r\n]+/g, " ").slice(0, 200);
+  const cleanName = stripControlChars(inquiryData?.name).replace(/[\r\n]+/g, " ").slice(0, 100);
   const cleanEmail = stripControlChars(inquiryData?.email).replace(/[\r\n\s]+/g, "").slice(0, 200);
   const cleanSystem = stripControlChars(inquiryData?.system).replace(/[\r\n]+/g, " ").slice(0, 200);
   const cleanCompany = stripControlChars(inquiryData?.company).replace(/[\r\n]+/g, " ").slice(0, 160);
@@ -143,7 +94,7 @@ export async function saveInquiry(inquiryData, { timeoutMs = 10000 } = {}) {
   const cleanTimeline = stripControlChars(inquiryData?.timeline).replace(/[\r\n]+/g, " ").slice(0, 80);
   const cleanLeadType = stripControlChars(inquiryData?.leadType);
   const cleanSource = stripControlChars(inquiryData?.source).toLowerCase().slice(0, 64);
-  const cleanMessage = stripControlChars(inquiryData?.message).slice(0, 5000);
+  const cleanMessage = stripControlChars(inquiryData?.message).slice(0, 2000);
 
   if (!cleanName || !cleanEmail || !cleanMessage || !EMAIL_PATTERN.test(cleanEmail)) {
     return { success: false, reason: "validation_failed" };
@@ -205,18 +156,10 @@ export async function saveInquiry(inquiryData, { timeoutMs = 10000 } = {}) {
     return { success: true, id: docRef.id };
   } catch (err) {
     handleFirestoreError(err, "create", "inquiries");
-    if (typeof window !== "undefined" && PRODUCTION_FIREBASE_HOSTS.has(window.location.hostname)) {
-      try {
-        return await saveInquiryToGoogleSheet(sanitizedFallbackInput, { timeoutMs });
-      } catch (sheetErr) {
-        return { success: false, error: sheetErr };
-      }
-    }
     return { success: false, error: err };
   }
 }
 
 if (typeof window !== "undefined") {
   window.saveInquiryToFirestore = saveInquiry;
-  window.saveInquiryToGoogleSheet = saveInquiryToGoogleSheet;
 }
