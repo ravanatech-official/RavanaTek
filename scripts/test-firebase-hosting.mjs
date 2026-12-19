@@ -25,9 +25,9 @@ function shellQuote(value) {
   return `'${value.replaceAll("'", "'\\''")}'`;
 }
 
-if (!await readFile(localCli).then(() => true, () => false)) {
-  throw new Error('Firebase CLI is missing from node_modules/.bin. Run npm ci; do not install it globally.');
-}
+// Prefer a local install; CI installs a pinned firebase-tools globally so the
+// huge CLI tree (and its transitive alerts) stays out of package-lock.json.
+const firebaseCli = await readFile(localCli).then(() => localCli, () => 'firebase');
 
 const workspace = await mkdtemp(path.join(os.tmpdir(), 'ravana-firebase-hosting-'));
 try {
@@ -79,9 +79,9 @@ try {
   const child = process.platform === 'win32'
     ? spawn('powershell.exe', [
       '-NoLogo', '-NoProfile', '-Command',
-      `& ${shellQuote(localCli)} ${args.map(shellQuote).join(' ')}; exit $LASTEXITCODE`,
+      `& ${shellQuote(firebaseCli)} ${args.map(shellQuote).join(' ')}; exit $LASTEXITCODE`,
     ], { cwd: root, env, windowsHide: true, stdio: 'inherit' })
-    : spawn(localCli, args, { cwd: root, env, stdio: 'inherit' });
+    : spawn(firebaseCli, args, { cwd: root, env, stdio: 'inherit' });
   const exitCode = await new Promise((resolve, reject) => {
     child.once('error', reject);
     child.once('exit', (code, signal) => {
