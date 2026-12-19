@@ -17,7 +17,7 @@ export const firebaseConfig = {
 // site key from GCP > Security > Fraud Defense > Keys. Site keys are public
 // identifiers, not secrets. Until replaced, App Check init is skipped and
 // lead capture behaves exactly as before (Firestore + WhatsApp/mailto fallback).
-export const APP_CHECK_SITE_KEY = "__APP_CHECK_SITE_KEY_PLACEHOLDER__";
+export const APP_CHECK_SITE_KEY = "6LeGeUsuAAAAADqVhdjOWLOk0enD23mzRiwuGvoQ";
 
 const EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const SOURCE_PATTERN = /^[a-z0-9_:-]{1,64}$/;

@@ -11,7 +11,9 @@ test('App Check uses ReCaptchaEnterpriseProvider with auto-refresh, failure-safe
   assert.match(init, /ReCaptchaEnterpriseProvider/);
   assert.match(init, /isTokenAutoRefreshEnabled: true/);
   assert.match(init, /initAppCheck\(appInstance\)\.catch\(\(\) => \{\}\)/);
-  assert.match(init, /PLACEHOLDER/); // placeholder key must skip init, never break leads
+  assert.match(init, /APP_CHECK_SITE_KEY = "6L[-\w]+"/); // real public reCAPTCHA Enterprise site key
+  assert.doesNotMatch(init, /__APP_CHECK_SITE_KEY_PLACEHOLDER__/);
+  assert.match(init, /includes\("PLACEHOLDER"\)/); // placeholder guard retained, never break leads
 });
 
 test('importmap exposes firebase/app-check same pinned version', () => {
