@@ -1,0 +1,27 @@
+/* Ravana Assistant widget — self-hosted, no external assets. */
+.ravana-assistant{position:fixed;right:1rem;bottom:1rem;z-index:9990;font-family:Inter,system-ui,sans-serif}
+.ravana-assistant__toggle{background:#c9a227;color:#111;border:0;border-radius:999px;padding:.8rem 1.1rem;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.ravana-assistant__toggle:focus-visible,.ravana-assistant button:focus-visible,.ravana-assistant a:focus-visible,.ravana-assistant input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ravana-assistant__panel{position:absolute;right:0;bottom:4rem;width:min(380px,calc(100vw - 2rem));max-height:min(640px,calc(100vh - 6rem));display:flex;flex-direction:column;background:#101014;color:#f5f1e6;border:1px solid rgba(201,162,39,.45);border-radius:16px;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,.5)}
+.ravana-assistant__panel[hidden]{display:none}
+.ravana-assistant__header{display:flex;align-items:center;gap:.5rem;padding:.8rem 1rem;background:#17171d;border-bottom:1px solid rgba(201,162,39,.3)}
+.ravana-assistant__header strong{color:#e7c86a}
+.ravana-assistant__header span{font-size:.78rem;opacity:.75;flex:1}
+.ravana-assistant__close{background:transparent;border:0;color:#f5f1e6;font-size:1.4rem;cursor:pointer;line-height:1}
+.ravana-assistant__log{overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+.ravana-assistant__msg{max-width:88%;padding:.65rem .8rem;border-radius:12px;line-height:1.45;font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.ravana-assistant__msg--bot{background:#1e1e26;align-self:flex-start}
+.ravana-assistant__msg--user{background:#c9a227;color:#111;align-self:flex-end}
+.ravana-assistant__card{border:1px solid rgba(201,162,39,.4);border-radius:12px;overflow:hidden;align-self:flex-start;max-width:88%}
+.ravana-assistant__card img{width:100%;height:auto;display:block}
+.ravana-assistant__card p{margin:.6rem .8rem;font-size:.85rem}
+.ravana-assistant__card a,.ravana-assistant__action{display:inline-block;margin:0 .8rem .8rem;background:#25d366;color:#0b2e17;font-weight:700;text-decoration:none;padding:.55rem .9rem;border-radius:999px;font-size:.88rem}
+.ravana-assistant__action{align-self:flex-start;margin:0}
+.ravana-assistant__action--ghost{background:transparent;color:#e7c86a;border:1px solid rgba(201,162,39,.6)}
+.ravana-assistant__chips{display:flex;flex-wrap:wrap;gap:.45rem;padding:0 1rem .7rem}
+.ravana-assistant__chips button{background:transparent;color:#e7c86a;border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:.4rem .75rem;cursor:pointer;font-size:.82rem}
+.ravana-assistant__form{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid rgba(255,255,255,.12)}
+.ravana-assistant__form input{flex:1;min-width:0;background:#1e1e26;color:#f5f1e6;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.65rem .9rem}
+.ravana-assistant__form button{background:#c9a227;color:#111;border:0;border-radius:999px;padding:.65rem 1rem;font-weight:700;cursor:pointer}
+@media (max-width:560px){.ravana-assistant{right:.6rem;bottom:.6rem}.ravana-assistant__panel{width:calc(100vw - 1.2rem)}}
+@media (prefers-reduced-motion:reduce){.ravana-assistant *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
