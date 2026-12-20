@@ -31,7 +31,7 @@ function el(tag,text,cls){const n=document.createElement(tag);if(text)n.textCont
 function init(){
   const path=location.pathname;
   // Final CTA (not on 404; it has its own static path)
-  if(!document.querySelector('.cv-final-cta') && !/404/.test(document.title)){
+  if(!document.querySelector('.cv-final-cta') && !/404/.test(document.title) && !document.body.classList.contains('deck-app-body') && !document.body.classList.contains('services-standalone-body') && !document.body.classList.contains('archive-screen-body')){ // deck/app-shell pages have their own CTA screens; injecting here squeezes the hero
     const cta=el('section','','cv-final-cta');cta.setAttribute('aria-label','Start your project');
     cta.append(el('h2','Start without risk'),el('p','Free blueprint first, written estimate before you commit, and source-code transfer on full payment. Business websites from $590; typical delivery 7–10 days once content is ready.','cv-note'));
     const actions=el('div','','cv-actions');
