@@ -62,6 +62,7 @@ let currentScreenIndex = 0;
 let isSwitching = false;
 let switchUnlockTimer = null;
 
+const isMobileLayout = () => Boolean(window.matchMedia && window.matchMedia('(max-width: 820px)').matches);
 const prefersReducedMotion = () =>
     Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -156,7 +157,12 @@ function switchScreen(target, updateHistory = true, options = {}) {
 
     // 1. Activate target deck screen and isolate inactive screens from Tab order & AT
     screens.forEach((screen) => {
-        if (screen.id === nextScreen.id) {
+        if (isMobileLayout()) {
+            // Mobile: all sections stacked in normal document flow.
+            screen.classList.toggle('deck-screen-active', screen.id === nextScreen.id);
+            screen.inert = false;
+            screen.removeAttribute('aria-hidden');
+        } else if (screen.id === nextScreen.id) {
             screen.classList.add('deck-screen-active');
             screen.inert = false;
             screen.removeAttribute('aria-hidden');
@@ -233,6 +239,10 @@ function switchScreen(target, updateHistory = true, options = {}) {
 
     // 8. Close Mobile Menu if open
     closeMobileMenu();
+    if (isMobileLayout() && (announce || nextIndex > 0)) {
+        const el = document.getElementById(nextScreen.id);
+        if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' }));
+    }
 }
 
 function stepScreen(delta) {
@@ -427,6 +437,7 @@ window.addEventListener('keydown', (e) => {
 
     // Desktop Mouse Wheel & Trackpad: 1 deliberate scroll = 1 screen (5 scrolls = full 5-screen cycle)
     window.addEventListener('wheel', (e) => {
+        if (isMobileLayout()) return;
         if (e.ctrlKey || e.metaKey || isPinchZoomed()) return;
         if (isMobileMenuOpen() || isAnyModalOpen()) return;
         if (e.target && typeof e.target.closest === 'function' && e.target.closest(EXCLUDED_WHEEL_SELECTOR)) {
@@ -479,6 +490,7 @@ window.addEventListener('keydown', (e) => {
 
     // Pointer Events primary path for touch & pen (ignores mouse so desktop text selection stays crisp)
     window.addEventListener('pointerdown', (e) => {
+        if (isMobileLayout()) return;
         if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
         activePointers.add(e.pointerId);
 
@@ -528,6 +540,7 @@ window.addEventListener('keydown', (e) => {
 
     // Touch Events fallback when synthetic TouchEvent is dispatched without PointerEvents
     window.addEventListener('touchstart', (e) => {
+        if (isMobileLayout()) return;
         if (e.touches && e.touches.length > 1) {
             if (gesture) gesture.cancelled = true;
             return;

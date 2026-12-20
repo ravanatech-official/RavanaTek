@@ -12,7 +12,8 @@
     "test:security": "node --test test/public-exposure.test.mjs",
     "test:contact": "node --test test/contact-form.test.mjs test/inquiry-client.test.mjs test/app-check.test.mjs",
     "test:contact:browser": "node --test test/contact-form.browser.test.mjs",
-    "test:hosting": "node scripts/test-firebase-hosting.mjs"
+    "test:hosting": "node scripts/test-firebase-hosting.mjs",
+    "test:mobile:browser": "node --test test/mobile.browser.test.mjs"
   },
   "dependencies": {
     "compression": "^1.8.2",
