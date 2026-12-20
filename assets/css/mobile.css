@@ -111,3 +111,5 @@ body:not(.deck-app-body):not(.services-standalone-body):not(.archive-screen-body
   .home__data{width:100%;max-width:100%}
   .cv-proof-strip{max-width:100%}
 }
+.cv-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.cv-table-wrap .cv-compare{min-width:520px}
