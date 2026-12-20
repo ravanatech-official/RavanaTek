@@ -75,7 +75,9 @@ async function openForm(viewport, { firebaseUnavailable = false } = {}) {
     const page = await context.newPage();
     await page.goto(`${origin}/contact`, { waitUntil: 'networkidle' });
     await page.locator('#sender-name').fill('<img src=x onerror=alert(1)>');
-    await page.locator('#sender-email').fill('test@example.invalid');
+    await page.locator('#sender-business').fill('Synthetic Salon');
+    await page.locator('#sender-contact').fill('test@example.invalid');
+    await page.locator('#contact-form details summary').click();
     await page.locator('#sender-message').fill('SYNTHETIC_BROWSER_INQUIRY_ONLY');
     return { context, page, restWrites: () => restWrites };
 }
