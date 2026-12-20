@@ -116,7 +116,7 @@
         ]
       },
       {
-        "source": "/@(services|projects|privacy|terms|security|data-policy|accessibility)",
+        "source": "/@(services|projects|privacy|terms|security|data-policy|accessibility|tools|industries/salon|industries/cafe-bakery|industries/dental-clinic|industries/realtor|industries/car-detailing)",
         "headers": [
           {
             "key": "Cache-Control",
@@ -174,6 +174,30 @@
       {
         "source": "/accessibility",
         "destination": "/accessibility.html"
+      },
+      {
+        "source": "/tools",
+        "destination": "/tools.html"
+      },
+      {
+        "source": "/industries/salon",
+        "destination": "/industries/salon.html"
+      },
+      {
+        "source": "/industries/cafe-bakery",
+        "destination": "/industries/cafe-bakery.html"
+      },
+      {
+        "source": "/industries/dental-clinic",
+        "destination": "/industries/dental-clinic.html"
+      },
+      {
+        "source": "/industries/realtor",
+        "destination": "/industries/realtor.html"
+      },
+      {
+        "source": "/industries/car-detailing",
+        "destination": "/industries/car-detailing.html"
       }
     ],
     "redirects": [

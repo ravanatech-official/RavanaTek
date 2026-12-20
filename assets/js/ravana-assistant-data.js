@@ -13,10 +13,12 @@ export const FACTS = {
 };
 
 export const QUICK_REPLIES = [
+  'I run a salon',
+  'I need more bookings',
   'How much is a website?',
-  'Show me a saloon sample',
-  'How long does it take?',
-  'I want a website',
+  'Show me a sample for my business',
+  'I want a free blueprint',
+  'Talk to Shan',
 ];
 
 // Each intent: question variants a client might ask + matching patterns + one accurate answer.

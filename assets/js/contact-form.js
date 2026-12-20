@@ -13,7 +13,7 @@ function showFeedback(feedback, type, message, inquiry, documentRef) {
         inquiry.timeline ? `Timeline: ${inquiry.timeline}` : '',
     ].filter(Boolean).join('\n');
     const details = extras ? `${extras}\n\n` : '';
-    const text = `Hello Ravana Tech! I would like to discuss a project.\n\nName: ${inquiry.name}\nEmail: ${inquiry.email}\nService: ${inquiry.system}\n${details}${inquiry.message}`;
+    const text = `Hello Ravana Tech! I would like to discuss a project.\n\nName: ${inquiry.name}\nContact: ${inquiry.contact || inquiry.email}\nBusiness/Service: ${inquiry.system}\n${details}${inquiry.message}`;
     link.href = `https://wa.me/94788470610?text=${encodeURIComponent(text)}`;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
@@ -41,7 +41,8 @@ export function bindContactForm(form, feedback, {
     if (boundForms.has(form)) return boundForms.get(form);
 
     const documentRef = form.ownerDocument;
-    const fields = ['sender-name', 'sender-email', 'sender-system', 'sender-message']
+    const legacy = Boolean(form.querySelector('#sender-email'));
+    const fields = (legacy ? ['sender-name', 'sender-email', 'sender-system', 'sender-message'] : ['sender-name', 'sender-business', 'sender-contact'])
         .map((id) => form.querySelector(`#${id}`));
     const button = form.querySelector('button[type="submit"]');
     if (fields.some((field) => !field) || !button) return null;
@@ -64,8 +65,15 @@ export function bindContactForm(form, feedback, {
             return;
         }
 
-        const [name, email, system, message] = fields.map((field) => field.value.trim());
-        const inquiry = { name, email, system, message };
+        let name, email, system, message, contact = '';
+        if (legacy) { [name, email, system, message] = fields.map((field) => field.value.trim()); }
+        else {
+            [name, system, contact] = fields.map((field) => field.value.trim());
+            const optionalMessage = form.querySelector('#sender-message')?.value?.trim() || '';
+            email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) ? contact : '';
+            message = optionalMessage || `Free blueprint request for ${system}. Contact: ${contact}`;
+        }
+        const inquiry = { name, email, system, message, contact };
         const companyVal = form.querySelector('#sender-company')?.value?.trim();
         const budgetVal = form.querySelector('#sender-budget')?.value?.trim();
         const timelineVal = form.querySelector('#sender-timeline')?.value?.trim();
@@ -74,8 +82,8 @@ export function bindContactForm(form, feedback, {
         if (timelineVal) inquiry.timeline = timelineVal;
         if (optionalFields.length > 0) inquiry.leadType = 'project_inquiry';
 
-        if (!name || !email || !message || !form.checkValidity()) {
-            showFeedback(feedback, 'error', 'Please complete the required fields with a valid email address.', null, documentRef);
+        if (!name || !system || (!legacy && !contact) || (legacy && !email) || !message || !form.checkValidity()) {
+            showFeedback(feedback, 'error', 'Please complete the required fields with a valid WhatsApp number or email address.', null, documentRef);
             form.reportValidity();
             return;
         }
@@ -84,6 +92,10 @@ export function bindContactForm(form, feedback, {
             return;
         }
 
+        if (!legacy && !email) {
+            showFeedback(feedback, 'success', 'Your message is ready. Tap WhatsApp below to send it — nothing is sent until you tap send in WhatsApp.', inquiry, documentRef);
+            return;
+        }
         submitting = true;
         const disabledStates = [...allControls, button].map((control) => control.disabled);
         for (const control of [...allControls, button]) control.disabled = true;

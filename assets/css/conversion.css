@@ -1,0 +1,26 @@
+/* Ravana Tech conversion layer — zero-cost, no tracking, accessible. */
+:root{--cv-gold:#f2d675;--cv-ink:#f7f3e8;--cv-muted:#d8d2c0;--cv-panel:rgba(13,11,8,.92);--cv-line:rgba(242,214,117,.35);--cv-green:#25d366}
+.cv-proof-strip{margin-top:1rem;padding:.8rem 1rem;border:1px solid var(--cv-line);border-radius:12px;background:rgba(0,0,0,.55);color:var(--cv-ink);max-width:720px}
+.cv-proof-strip p{margin:.25rem 0;line-height:1.5}.cv-proof-strip a{color:var(--cv-gold)}
+.cv-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.65rem}.cv-chip{border:1px solid var(--cv-line);border-radius:999px;padding:.35rem .65rem;font-size:.78rem;color:var(--cv-muted)}
+.cv-microtrust{margin-top:.65rem;color:var(--cv-muted);font-size:.9rem}
+.cv-section{max-width:1120px;margin:0 auto;padding:2rem 1.25rem;color:var(--cv-ink)}
+.cv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.cv-card{border:1px solid var(--cv-line);border-radius:16px;padding:1.2rem;background:var(--cv-panel)}
+.cv-card h3{color:var(--cv-gold);margin-top:0}.cv-price{font-size:1.6rem;font-weight:800}
+.cv-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.7rem 1rem;border-radius:999px;border:1px solid var(--cv-gold);background:var(--cv-gold);color:#111;font-weight:800;text-decoration:none;cursor:pointer}
+.cv-btn--ghost{background:transparent;color:var(--cv-gold)}.cv-btn--wa{background:var(--cv-green);border-color:var(--cv-green);color:#062b16}
+.cv-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.cv-final-cta{margin:2rem auto;max-width:1120px;padding:1.5rem;border:1px solid var(--cv-line);border-radius:18px;background:linear-gradient(135deg,rgba(242,214,117,.14),rgba(0,0,0,.7));color:var(--cv-ink)}
+.cv-sticky{display:none}
+@media(max-width:760px){.cv-sticky{position:fixed;left:.6rem;right:.6rem;bottom:calc(.6rem + env(safe-area-inset-bottom));z-index:900;display:flex;gap:.5rem;padding:.5rem;border:1px solid var(--cv-line);border-radius:999px;background:rgba(0,0,0,.92);transform:translateY(140%);transition:transform .25s ease}.cv-sticky.is-visible{transform:none}.cv-sticky a{flex:1;text-align:center}.cv-sticky.is-hidden{display:none}body.cv-sticky-visible .ravana-assistant__toggle{bottom:5.2rem}}
+.cv-prompt{position:fixed;right:1rem;bottom:5.5rem;z-index:950;max-width:min(360px,calc(100vw - 2rem));padding:1rem;border:1px solid var(--cv-line);border-radius:16px;background:var(--cv-panel);color:var(--cv-ink);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.cv-prompt button{min-width:44px;min-height:44px}.cv-prompt__close{float:right;background:none;border:0;color:var(--cv-ink);font-size:1.4rem;cursor:pointer}
+.cv-share{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.cv-share a,.cv-share button{min-height:44px;padding:.6rem .8rem;border-radius:999px;border:1px solid var(--cv-line);background:transparent;color:var(--cv-gold);text-decoration:none;cursor:pointer}
+.cv-form{display:grid;gap:1rem}.cv-form label{display:grid;gap:.35rem;font-weight:700}.cv-form input,.cv-form select,.cv-form textarea{min-height:44px;padding:.7rem;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#111;color:#fff;font:inherit}
+.cv-result{white-space:pre-wrap;line-height:1.6}.cv-note{color:var(--cv-muted);line-height:1.6}
+.cv-compare{width:100%;border-collapse:collapse}.cv-compare th,.cv-compare td{border:1px solid rgba(255,255,255,.18);padding:.7rem;text-align:left;vertical-align:top}
+.cv-beforeafter{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--cv-line)}.cv-beforeafter img{display:block;width:100%;height:320px;object-fit:cover}.cv-beforeafter .cv-after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split,50%))}.cv-beforeafter input{width:100%}
+.cv-industry{margin-top:1rem;padding:1rem;border:1px solid var(--cv-line);border-radius:14px;background:rgba(0,0,0,.55)}.cv-industry select{min-height:44px;max-width:100%;padding:.6rem;border-radius:10px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.cv-sticky{transition:none}*{scroll-behavior:auto!important}}
