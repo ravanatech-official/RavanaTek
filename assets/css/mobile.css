@@ -96,3 +96,13 @@ body:not(.deck-app-body):not(.services-standalone-body):not(.archive-screen-body
   .button{max-width:100%}
   .bd-grid{max-width:100%}
 }
+@media (max-width:820px){
+  .bd-grid{width:calc(100% - 2rem)!important;max-width:calc(100% - 2rem)!important}
+  .bd-grid>*,.home__data,.home__container>*{min-width:0!important}
+  .home__specialties{overflow-wrap:anywhere;letter-spacing:.12em}
+  .footer__copy{overflow-wrap:anywhere;letter-spacing:.06em}
+  footer nav,.policy-footer-links{display:flex;flex-wrap:wrap;gap:.6rem 1rem;justify-content:center;max-width:100%}
+  input,select,textarea{font-size:16px!important}
+  .gallery-search-wrap{max-width:100%}
+  .gallery-search-input{width:100%;min-height:48px}
+}
