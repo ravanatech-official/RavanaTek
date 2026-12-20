@@ -38,7 +38,7 @@
   const dots = Array.from(document.querySelectorAll('.services-dot-btn'));
   let isTransitioning = false;
 
-  const isMobileLayout = () => Boolean(window.matchMedia && window.matchMedia('(max-width: 820px)').matches);
+  const isMobileLayout = () => true; // natural document scroll at every width; no wheel/touch hijack
   const prefersReducedMotion = () =>
     Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -146,6 +146,7 @@
       setMenuState(false, true);
       return;
     }
+    return; // natural scroll: keys belong to the browser
     if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowRight') {
       if (currentServicesIndex < screens.length - 1) {
         switchServiceScreen(currentServicesIndex + 1);

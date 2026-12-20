@@ -113,3 +113,35 @@ body:not(.deck-app-body):not(.services-standalone-body):not(.archive-screen-body
 }
 .cv-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 .cv-table-wrap .cv-compare{min-width:520px}
+
+/* Natural scroll 2026-12-19 — Shan reported reverse-feeling scroll.
+   Root cause: cyclic deck wrapped last->first on scroll-down (and
+   first->last on scroll-up) with horizontal slide animation for vertical
+   wheel input. Fix: browser owns scrolling at every width; sections stack
+   in document order; wheel down always moves down, wheel up always up. */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body.deck-app-body,body.services-standalone-body{
+  display:block!important;height:auto!important;max-height:none!important;
+  overflow-y:visible!important;padding-top:0!important;padding-bottom:0!important}
+body.deck-app-body .l-header,body.services-standalone-body .l-header{
+  position:sticky!important;top:0;left:0;right:0;z-index:1000}
+body.deck-app-body .l-main,.services-deck-viewport{
+  position:static!important;height:auto!important;min-height:0!important;
+  max-height:none!important;overflow:visible!important}
+body.deck-app-body .deck-screen,body.services-standalone-body .deck-screen,
+body.deck-app-body .deck-screen:not(.deck-screen-active),
+body.services-standalone-body .deck-screen:not(.deck-screen-active){
+  position:relative!important;inset:auto!important;display:flex!important;
+  flex-direction:column;justify-content:center;align-items:center;
+  width:100%!important;height:auto!important;max-height:none!important;
+  overflow:visible!important;opacity:1!important;visibility:visible!important;
+  pointer-events:auto!important;transform:none!important;animation:none!important;
+  padding:clamp(2.5rem,6vh,4.5rem) 0!important;
+  scroll-margin-top:calc(var(--header-height,4rem) + .5rem)}
+body.deck-app-body #home{min-height:calc(100dvh - var(--header-height,4rem))}
+.services-deck-nav-bar{display:none!important}
+body.deck-app-body .deck-console-bar,body.services-standalone-body .deck-console-bar{
+  position:static!important;height:auto!important;min-height:0!important}
+::-webkit-scrollbar{display:block!important;width:10px!important;height:10px!important}
+*{scrollbar-width:thin!important}
