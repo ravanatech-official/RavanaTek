@@ -41,7 +41,7 @@ body.deck-app-body .ravana-assistant{bottom:calc(var(--footer-deck-height) + 1re
 .hero-browser__caption span{color:#cfc8b2;font-size:.82rem;text-align:right}
 .hero-phone{position:absolute;right:0;bottom:2%;width:34%;min-width:170px;margin:0;padding:.45rem;border-radius:28px;background:#0c0c0f;border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 70px rgba(0,0,0,.6);transform:rotate(2deg)}
 .hero-phone img{display:block;width:100%;aspect-ratio:10/11;object-fit:cover;border-radius:22px}
-.hero-phone figcaption{display:grid;gap:.15rem;padding:.65rem .45rem .4rem;color:#f7f3e8;font-size:.78rem}
+.hero-phone figcaption{display:grid;gap:.15rem;padding:.65rem .45rem .4rem;color:#f7f3e8;font-size:.78rem;min-width:0}.hero-phone figcaption>*{max-width:100%;min-width:0;overflow-wrap:anywhere}.hero-phone .hero-label{white-space:normal;line-height:1.3}
 .hero-phone figcaption .hero-label{margin:0;justify-self:start}
 .hero-phone figcaption span:last-child{color:#cfc8b2}
 .hero-founder{position:absolute;left:2%;bottom:5%;display:flex;align-items:center;gap:.75rem;max-width:72%;padding:.6rem .85rem .6rem .6rem;border-radius:999px;background:rgba(12,12,15,.92);border:1px solid rgba(242,214,117,.3);box-shadow:0 20px 45px rgba(0,0,0,.45);color:#fff}
