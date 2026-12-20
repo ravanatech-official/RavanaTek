@@ -52,6 +52,8 @@ const rootFiles = [
   'assets/css/ravana-assistant.css',
   'assets/css/conversion.css',
   'assets/css/mobile.css',
+  'assets/css/hero.css',
+  'assets/img/hero-bakery-concept.webp',
   'assets/js/tools.js',
   'assets/js/conversion.js',
   'assets/img/ravana-logo.png',

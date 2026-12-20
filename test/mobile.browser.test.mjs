@@ -98,3 +98,41 @@ test('mobile 390px: home sections stacked, sticky CTA and bot do not overlap', {
     }
   } finally { await context.close(); }
 });
+
+for (const vp of [{width:1366,height:768},{width:1440,height:900},{width:1920,height:1080},{width:390,height:844}]) {
+  test(`hero ${vp.width}x${vp.height}: balanced, no injected risk box, no overflow`, { timeout: 60000 }, async () => {
+    const context = await browser.newContext({ viewport: vp, hasTouch: vp.width < 820, isMobile: vp.width < 820 });
+    try {
+      const page = await context.newPage();
+      await page.route('**/*', (route) => {
+        const u = new URL(route.request().url());
+        return u.origin === origin ? route.continue() : route.fulfill({ status: 200, contentType: 'text/css', body: '' });
+      });
+      await page.goto(origin + '/', { waitUntil: 'load' });
+      await page.waitForTimeout(600);
+      const m = await page.evaluate(() => {
+        const box = (sel) => { const el=document.querySelector(sel); if(!el) return null; const r=el.getBoundingClientRect(); const s=getComputedStyle(el); return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,display:s.display}; };
+        return { iw:innerWidth, ih:innerHeight, sw:document.documentElement.scrollWidth,
+          finalCta: !!document.querySelector('.cv-final-cta'),
+          title:box('.hero-title'), copy:box('.hero-copy'), visual:box('.hero-visual'),
+          browserCard:box('.hero-browser'), phone:box('.hero-phone'), founder:box('.hero-founder'),
+          primary:box('.hero-btn--primary'), bot:box('.ravana-assistant__toggle') };
+      });
+      assert.equal(m.finalCta, false, 'final CTA must not squeeze deck hero');
+      assert.ok(m.sw <= vp.width + 1, `horizontal overflow ${m.sw} > ${vp.width}`);
+      for (const key of ['title','copy','visual','browserCard','phone','founder','primary']) {
+        assert.ok(m[key] && m[key].width > 0 && m[key].left >= -1 && m[key].right <= vp.width + 1, `${key} out of viewport ${JSON.stringify(m[key])}`);
+      }
+      if (vp.width >= 1024) {
+        assert.ok(m.visual.left > m.copy.left + m.copy.width * .55, `visual should sit right of copy ${JSON.stringify(m)}`);
+        assert.ok(m.browserCard.top < vp.height * .45 && m.browserCard.bottom > vp.height * .45, 'visual should fill first screen height');
+        assert.ok(m.primary.bottom < vp.height, 'primary CTA visible in first screen');
+      }
+      if (process.env.HERO_SCREENSHOT_DIR) {
+        const fs = await import('node:fs/promises');
+        await fs.mkdir(process.env.HERO_SCREENSHOT_DIR, { recursive:true });
+        await page.screenshot({ path:`${process.env.HERO_SCREENSHOT_DIR}/hero-${vp.width}x${vp.height}.png` });
+      }
+    } finally { await context.close(); }
+  });
+}
