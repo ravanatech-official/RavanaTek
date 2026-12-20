@@ -48,7 +48,7 @@ const showMenu = (toggleId, navId) => {
 };
 showMenu('nav-toggle', 'nav-menu');
 
-/*==================== FIVE-SCREEN CYCLIC DECK ENGINE ====================*/
+/*==================== NATURAL SCROLL SECTIONS (no wheel/touch hijack) ====================*/
 const SCREENS = [
     { id: 'home', route: '/', label: 'Home', title: 'RAVANA TECH | Simple, Fast, Professional Websites' },
     { id: 'about', route: '/about', label: 'About', title: 'ABOUT // RAVANA TECH | Simple, Fast, Professional Websites' },
@@ -62,7 +62,10 @@ let currentScreenIndex = 0;
 let isSwitching = false;
 let switchUnlockTimer = null;
 
-const isMobileLayout = () => Boolean(window.matchMedia && window.matchMedia('(max-width: 820px)').matches);
+// Natural document scroll at every width: sections are stacked and the
+// browser owns wheel/touch/keyboard scrolling. (The old cyclic deck made
+// scroll-down at the last screen wrap to the first, which felt reverse.)
+const isMobileLayout = () => true;
 const prefersReducedMotion = () =>
     Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -205,11 +208,11 @@ function switchScreen(target, updateHistory = true, options = {}) {
         stepCounter.textContent = `${nextIndex + 1} / ${MAIN_SCREEN_COUNT}`;
     }
 
-    // 4. Prev / Next controls stay enabled for the 5-screen cyclic loop
+    // 4. Prev / Next controls clamp at the ends (never wrap/reverse)
     const prevBtn = document.getElementById('deck-prev-btn');
     const nextBtn = document.getElementById('deck-next-btn');
-    if (prevBtn) prevBtn.disabled = false;
-    if (nextBtn) nextBtn.disabled = false;
+    if (prevBtn) prevBtn.disabled = nextIndex <= 0;
+    if (nextBtn) nextBtn.disabled = nextIndex >= MAIN_SCREEN_COUNT - 1;
 
     // 5. Update Browser URL and History cleanly
     if (updateHistory) {
@@ -246,7 +249,8 @@ function switchScreen(target, updateHistory = true, options = {}) {
 }
 
 function stepScreen(delta) {
-    const nextIndex = ((currentScreenIndex + delta) % MAIN_SCREEN_COUNT + MAIN_SCREEN_COUNT) % MAIN_SCREEN_COUNT;
+    const nextIndex = Math.max(0, Math.min(MAIN_SCREEN_COUNT - 1, currentScreenIndex + delta));
+    if (nextIndex === currentScreenIndex) return;
     switchScreen(nextIndex, true, {
         direction: delta > 0 ? 'next' : 'prev',
         announce: true,
@@ -277,7 +281,7 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// Footer Prev / Next Controls (Cyclic across all 5 main screens)
+// Footer Prev / Next Controls (clamped, scroll to section)
 const prevBtn = document.getElementById('deck-prev-btn');
 const nextBtn = document.getElementById('deck-next-btn');
 if (prevBtn) {
@@ -327,7 +331,9 @@ window.addEventListener('keydown', (e) => {
         return;
     }
 
-    // Do not intercept browser shortcuts like Alt+Left / Cmd+Left
+    // Natural scroll: Arrow/Page/Space keys belong to the browser.
+    return;
+    // eslint-disable-next-line no-unreachable
     if (e.altKey || e.ctrlKey || e.metaKey) return;
 
     // Ignore deck navigation while menu or any modal is open
