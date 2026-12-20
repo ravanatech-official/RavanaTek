@@ -137,6 +137,10 @@ export function createAssistant({ projects = [] } = {}) {
       }
     }
 
+    if (text.includes('talk to shan')) return { type:'text', text:'You can talk to Shanthapriya Silva, founder of Ravana Tech, directly on WhatsApp (+94 78 847 0610) or email info.ravanatech@gmail.com.', whatsappUrl: buildWhatsAppUrl('Hello Shan, I would like to discuss a website for my business.'), emailUrl:`mailto:${FACTS.email}`, quickReplies: QUICK_REPLIES };
+    if (text.includes('more bookings')) return { type:'text', text:'For more booking inquiries, your site should show services, prices, photos, location and one-tap WhatsApp booking messages. Tell me your business type — for example salon, cafe or clinic — and I will show a matching conceptual sample. Business Websites start from $590.', quickReplies: QUICK_REPLIES };
+    if (text.includes('sample for my business')) return { type:'text', text:'Tell me your business type — for example salon, cafe, clinic, realtor or car detailing — and I will show the matching conceptual blueprint, clearly labelled and not client work.', quickReplies: QUICK_REPLIES };
+    if (text.includes('free blueprint')) { state.lead = { step: 'name' }; return leadPrompt(); }
     const project = matchIndustry(text, projects);
     const intent = matchIntent(text);
 
@@ -238,6 +242,20 @@ function initUi() {
 
   let assistant = null;
   let greeted = false;
+  try {
+    if (!sessionStorage.getItem('rt-assistant-greeting-seen')) {
+      setTimeout(() => {
+        if (!panel.hidden || sessionStorage.getItem('rt-assistant-greeting-seen')) return;
+        const bubble=document.createElement('div');bubble.className='ravana-assistant__greeting';bubble.setAttribute('role','status');
+        const msg=document.createElement('span');msg.textContent='Need prices or a sample for your business?';
+        const open=document.createElement('button');open.type='button';open.textContent='Ask Ravana Assistant';
+        const dismiss=document.createElement('button');dismiss.type='button';dismiss.textContent='×';dismiss.setAttribute('aria-label','Dismiss assistant greeting');
+        const done=()=>{sessionStorage.setItem('rt-assistant-greeting-seen','1');bubble.remove();};
+        open.addEventListener('click',()=>{done();openPanel();});dismiss.addEventListener('click',done);
+        bubble.append(msg,open,dismiss);root.append(bubble);
+      }, 12000);
+    }
+  } catch {}
 
   function addMessage(text, who) {
     const bubble = document.createElement('div');
@@ -266,7 +284,7 @@ function initUi() {
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.textContent = 'Open the sample';
-      card.append(label, link);
+      const useStyle=document.createElement('a');useStyle.href=buildWhatsAppUrl(`Hello Ravana Tech, I liked the ${reply.project.fullTitle} conceptual blueprint. Please send me a free blueprint and written estimate for my business.`);useStyle.target='_blank';useStyle.rel='noopener noreferrer';useStyle.textContent='Use this style for my business';card.append(label, link, useStyle);
       log.appendChild(card);
     }
     if (reply.whatsappUrl) {

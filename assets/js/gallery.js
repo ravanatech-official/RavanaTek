@@ -183,6 +183,7 @@
                 <span>VIEW DEMO</span>
                 <i class='bx bx-link-external'></i>
               </a>
+              <a href="https://wa.me/94788470610?text=${encodeURIComponent(`Hello Ravana Tech, I liked the ${project.fullTitle} conceptual blueprint. Please send me a free blueprint and written estimate for my business.`)}" target="_blank" rel="noopener noreferrer" class="btn-launch-external"><span>USE THIS STYLE</span></a>
             </div>
           </div>
         `;
@@ -243,6 +244,7 @@
                   <span>VIEW DEMO</span>
                   <i class='bx bx-link-external'></i>
                 </a>
+                <a href="https://wa.me/94788470610?text=${encodeURIComponent(`Hello Ravana Tech, I liked the ${project.fullTitle} conceptual blueprint. Please send me a free blueprint and written estimate for my business.`)}" target="_blank" rel="noopener noreferrer" class="btn-card-launch"><span>USE THIS STYLE</span></a>
               </div>
             </div>
           </article>
