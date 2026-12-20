@@ -51,7 +51,8 @@ export function bindContactForm(form, feedback, {
         .map((id) => form.querySelector(`#${id}`) || null)
         .filter(Boolean);
     const honeypotField = form.querySelector('#sender-website') || null;
-    const allControls = [...fields, ...optionalFields];
+    const messageField = form.querySelector('#sender-message');
+    const allControls = [...fields, ...optionalFields, ...(messageField && !fields.includes(messageField) ? [messageField] : [])];
 
     const originalButtonHtml = button.innerHTML;
     let submitting = false;
