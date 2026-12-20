@@ -75,13 +75,15 @@ test('scroll keys not hijacked inside inputs/bot', { timeout: 60000 }, async () 
     const page = await openPage(context, '/');
     const beforeY = await page.evaluate(() => {
       const input = document.querySelector('#sender-name') || document.querySelector('input');
-      input.scrollIntoView(); input.focus();
+      input.scrollIntoView({ behavior: 'instant', block: 'center' }); input.focus({ preventScroll: true });
       return scrollY;
     });
+    await page.waitForTimeout(600);
+    const settledY = await page.evaluate(() => scrollY);
     await page.keyboard.press('ArrowDown');
     await page.waitForTimeout(400);
     const afterY = await page.evaluate(() => scrollY);
-    assert.ok(Math.abs(afterY - beforeY) < 5, `input ArrowDown must not jump sections (${beforeY} -> ${afterY})`);
+    assert.ok(Math.abs(afterY - settledY) < 5, `input ArrowDown must not jump sections (${settledY} -> ${afterY})`);
     await page.close();
   } finally { await context.close(); }
 });

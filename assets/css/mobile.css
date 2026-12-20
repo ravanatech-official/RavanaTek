@@ -145,3 +145,5 @@ body.deck-app-body .deck-console-bar,body.services-standalone-body .deck-console
   position:static!important;height:auto!important;min-height:0!important}
 ::-webkit-scrollbar{display:block!important;width:10px!important;height:10px!important}
 *{scrollbar-width:thin!important}
+html:has(body.deck-app-body),html:has(body.services-standalone-body){
+  height:auto!important;max-height:none!important;overflow-y:visible!important}
