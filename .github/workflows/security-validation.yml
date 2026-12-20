@@ -45,6 +45,9 @@ jobs:
       - name: Run desktop and mobile contact browser tests
         run: npm run test:contact:browser
 
+      - name: Run mobile layout browser tests (320-768px)
+        run: npm run test:mobile:browser
+
       - name: Install pinned Firebase CLI for emulator tests
         run: npm install -g firebase-tools@16.0.1 --ignore-scripts --no-audit --no-fund
 

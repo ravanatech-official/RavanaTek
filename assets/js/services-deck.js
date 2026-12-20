@@ -38,6 +38,7 @@
   const dots = Array.from(document.querySelectorAll('.services-dot-btn'));
   let isTransitioning = false;
 
+  const isMobileLayout = () => Boolean(window.matchMedia && window.matchMedia('(max-width: 820px)').matches);
   const prefersReducedMotion = () =>
     Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -50,10 +51,13 @@
     screens.forEach((scr, i) => {
       const isActive = i === currentServicesIndex;
       scr.classList.toggle('deck-screen-active', isActive);
-      scr.inert = !isActive;
-      scr.setAttribute('aria-hidden', String(!isActive));
+      if (isMobileLayout()) { scr.inert = false; scr.removeAttribute('aria-hidden'); }
+      else { scr.inert = !isActive; scr.setAttribute('aria-hidden', String(!isActive)); }
       if (isActive) scr.scrollTop = 0;
     });
+    if (isMobileLayout() && screens[currentServicesIndex]) {
+      screens[currentServicesIndex].scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    }
 
     dots.forEach((dot, i) => {
       const isActive = i === currentServicesIndex;
@@ -74,8 +78,8 @@
   // Initialize ARIA & inert states on load
   screens.forEach((scr, i) => {
     const isActive = i === 0;
-    scr.inert = !isActive;
-    scr.setAttribute('aria-hidden', String(!isActive));
+    if (isMobileLayout()) { scr.inert = false; scr.removeAttribute('aria-hidden'); }
+    else { scr.inert = !isActive; scr.setAttribute('aria-hidden', String(!isActive)); }
   });
 
   dots.forEach((dot, idx) => {
@@ -88,6 +92,7 @@
   let resetTimer = null;
 
   window.addEventListener('wheel', (e) => {
+    if (isMobileLayout()) return;
     if (isMenuOpen() || isTransitioning) return;
     const activeScreen = screens[currentServicesIndex];
     if (activeScreen && activeScreen.scrollHeight > activeScreen.clientHeight + 4) {
@@ -116,6 +121,7 @@
   let touchStartX = 0;
   let touchStartY = 0;
   window.addEventListener('touchstart', (e) => {
+    if (isMobileLayout()) return;
     if (e.touches.length !== 1) return;
     touchStartX = e.touches[0].clientX;
     touchStartY = e.touches[0].clientY;

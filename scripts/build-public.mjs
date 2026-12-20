@@ -51,6 +51,7 @@ const rootFiles = [
   'assets/js/ravana-assistant-data.js',
   'assets/css/ravana-assistant.css',
   'assets/css/conversion.css',
+  'assets/css/mobile.css',
   'assets/js/tools.js',
   'assets/js/conversion.js',
   'assets/img/ravana-logo.png',
