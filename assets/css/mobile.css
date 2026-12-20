@@ -90,3 +90,9 @@ body:not(.deck-app-body):not(.services-standalone-body):not(.archive-screen-body
   .cv-sticky a{font-size:.88rem;padding:.6rem .4rem}
   .home__buttons a,.cv-actions .cv-btn{flex-basis:100%}
 }
+@media (max-width:820px){
+  .home__cta-group{display:flex;flex-wrap:wrap;gap:.6rem;width:100%}
+  .home__cta-group .button{flex:1 1 150px;min-width:0;max-width:100%;min-height:48px;white-space:normal;text-align:center;justify-content:center}
+  .button{max-width:100%}
+  .bd-grid{max-width:100%}
+}

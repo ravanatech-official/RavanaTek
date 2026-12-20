@@ -44,6 +44,7 @@ for (const width of [320, 360, 390, 430, 768]) {
             if (r.width > 0 && s.display !== 'none' && s.visibility !== 'hidden' &&
                 (r.right > innerWidth + 1 || r.left < -1) && offenders.length < 6) {
               // ignore intentionally off-canvas mobile nav
+              if (el.closest('.hp-field')) return; // honeypot intentionally off-screen
               if (el.closest('.nav__menu') && !el.closest('.nav__menu').classList.contains('show')) return;
               offenders.push(`${el.tagName.toLowerCase()}.${String(el.className.baseVal ?? el.className).slice(0, 40)} [${Math.round(r.left)},${Math.round(r.right)}]`);
             }
