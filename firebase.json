@@ -141,11 +141,11 @@
       },
       {
         "source": "/about",
-        "destination": "/index.html"
+        "destination": "/about.html"
       },
       {
         "source": "/contact",
-        "destination": "/index.html"
+        "destination": "/contact.html"
       },
       {
         "source": "/projects",

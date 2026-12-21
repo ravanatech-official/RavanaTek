@@ -57,5 +57,5 @@ test('pages keep facts, labels and no fake urgency', async () => {
   }
   const index = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(index, /Turn visitors into/); assert.match(index, /Conceptual blueprint/); assert.match(index, /Clearly labelled — not client work/); assert.match(index, /hero-browser/); assert.match(index, /Featured client work/);
-  assert.match(index, /id="sender-business"/); assert.match(index, /id="industry-select"/);
+  assert.match(await readFile(new URL("../contact.html", import.meta.url), "utf8"), /id="sender-business"/); assert.match(index, /id="industry-select"/);
 });
