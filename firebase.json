@@ -116,7 +116,7 @@
         ]
       },
       {
-        "source": "/@(services|projects|privacy|terms|security|data-policy|accessibility|tools|industries/salon|industries/cafe-bakery|industries/dental-clinic|industries/realtor|industries/car-detailing)",
+        "source": "/@(services|projects|privacy|terms|security|data-policy|accessibility|tools|links|industries/salon|industries/cafe-bakery|industries/dental-clinic|industries/realtor|industries/car-detailing)",
         "headers": [
           {
             "key": "Cache-Control",
@@ -198,6 +198,10 @@
       {
         "source": "/industries/car-detailing",
         "destination": "/industries/car-detailing.html"
+      },
+      {
+        "source": "/links",
+        "destination": "/links.html"
       }
     ],
     "redirects": [

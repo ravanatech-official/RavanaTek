@@ -23,6 +23,7 @@ const rootFiles = [
   'industries/cafe-bakery.html',
   'industries/salon.html',
   'tools.html',
+  'links.html',
   'googled6cb87aabbea33cf.html',
   'google6fa99e1a965ea8a9.html',
   'robots.txt',
