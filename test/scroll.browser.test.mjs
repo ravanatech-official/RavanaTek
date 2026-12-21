@@ -72,7 +72,7 @@ for (const vp of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
 test('scroll keys not hijacked inside inputs/bot', { timeout: 60000 }, async () => {
   const context = await browser.newContext({ viewport: { width: 1366, height: 768 } });
   try {
-    const page = await openPage(context, '/');
+    const page = await openPage(context, '/contact.html');
     const beforeY = await page.evaluate(() => {
       const input = document.querySelector('#sender-name') || document.querySelector('input');
       input.scrollIntoView({ behavior: 'instant', block: 'center' }); input.focus({ preventScroll: true });
