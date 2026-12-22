@@ -13,7 +13,7 @@ before(async () => {
     const app = express();
     // Loopback-only test fixture; limiter satisfies CodeQL js/missing-rate-limiting.
     app.use(rateLimit({ windowMs: 60_000, limit: 1000, standardHeaders: true, legacyHeaders: false }));
-    app.get('/contact', (_request, response) => response.sendFile(path.join(root, 'public-build/contact.html')));
+    app.get('/contact', (_request, response) => response.sendFile(path.join(root, 'public-build/index.html')));
     app.use(express.static(path.join(root, 'public-build')));
     server = app.listen(0, '127.0.0.1');
     await new Promise((resolve, reject) => {
