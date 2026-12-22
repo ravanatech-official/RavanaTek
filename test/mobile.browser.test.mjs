@@ -114,9 +114,9 @@ for (const vp of [{width:1366,height:768},{width:1440,height:900},{width:1920,he
         const box = (sel) => { const el=document.querySelector(sel); if(!el) return null; const r=el.getBoundingClientRect(); const s=getComputedStyle(el); return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,display:s.display}; };
         return { iw:innerWidth, ih:innerHeight, sw:document.documentElement.scrollWidth,
           finalCta: !!document.querySelector('.cv-final-cta'),
-          title:box('h1'), copy:box('.lead'), visual:box('.hero'),
-          browserCard:box('.hero-browser'), phone:box('.cta'), founder:box('.eyebrow'),
-          primary:box('.btn.wa'), bot:box('.ravana-assistant__toggle') };
+          title:box('.hero-title'), copy:box('.hero-copy'), visual:box('.hero-visual'),
+          browserCard:box('.hero-browser'), phone:box('.hero-phone'), founder:box('.hero-founder'),
+          primary:box('.hero-btn--primary'), bot:box('.ravana-assistant__toggle') };
       });
       assert.equal(m.finalCta, false, 'final CTA must not squeeze deck hero');
       assert.ok(m.sw <= vp.width + 1, `horizontal overflow ${m.sw} > ${vp.width}`);
@@ -124,8 +124,8 @@ for (const vp of [{width:1366,height:768},{width:1440,height:900},{width:1920,he
         assert.ok(m[key] && m[key].width > 0 && m[key].left >= -1 && m[key].right <= vp.width + 1, `${key} out of viewport ${JSON.stringify(m[key])}`);
       }
       if (vp.width >= 1024) {
-        assert.ok(m.title.top < vp.height * .6, 'title in first screen');
-        assert.ok(m.primary.top < vp.height, 'CTA near first screen');
+        assert.ok(m.visual.left > m.copy.left + m.copy.width * .55, `visual should sit right of copy ${JSON.stringify(m)}`);
+        assert.ok(m.browserCard.top < vp.height * .45 && m.browserCard.bottom > vp.height * .45, 'visual should fill first screen height');
         assert.ok(m.primary.bottom < vp.height, 'primary CTA visible in first screen');
       }
       if (process.env.HERO_SCREENSHOT_DIR) {
