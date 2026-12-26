@@ -116,7 +116,7 @@
         ]
       },
       {
-        "source": "/@(services|projects|privacy|terms|security|data-policy|accessibility|tools|links|industries/salon|industries/cafe-bakery|industries/dental-clinic|industries/realtor|industries/car-detailing)",
+        "source": "/@(services|prices|projects|privacy|terms|security|data-policy|accessibility|tools|links|industries/salon|industries/cafe-bakery|industries/dental-clinic|industries/realtor|industries/car-detailing)",
         "headers": [
           {
             "key": "Cache-Control",
@@ -146,6 +146,10 @@
       {
         "source": "/contact",
         "destination": "/index.html"
+      },
+      {
+        "source": "/prices",
+        "destination": "/prices.html"
       },
       {
         "source": "/projects",

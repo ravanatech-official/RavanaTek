@@ -11,6 +11,7 @@ const rootFiles = [
   'index.html',
   'projects.html',
   'services.html',
+  'prices.html',
   'privacy.html',
   'terms.html',
   'security.html',

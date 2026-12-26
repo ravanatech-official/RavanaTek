@@ -59,3 +59,10 @@ test('pages keep facts, labels and no fake urgency', async () => {
   assert.match(index, /Turn visitors into/); assert.match(index, /Conceptual blueprint/); assert.match(index, /Clearly labelled — not client work/); assert.match(index, /hero-browser/); assert.match(index, /Featured client work/);
   assert.match(index, /id="sender-business"/); assert.match(index, /id="industry-select"/);
 });
+test('launch prices page lists approved LKR packages and preserves website prices', async () => {
+  const prices = await readFile(new URL('../prices.html', import.meta.url), 'utf8');
+  for (const text of ['First 10 Clients','Rs.1,999','Rs.2,999','Rs.3,999','2 events — Poruwa + Reception','3 events — Poruwa + Reception + Homecoming','Rs.899','Rs.1,199','Rs.1,499','Rs.2,499','Rs.2,499/month','+94 78 847 0610','WEDDING','BIRTHDAY','CV','MAKEOVER','CARE']) assert.match(prices, new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), text);
+  assert.doesNotMatch(prices, /advance|bank transfer|expire|expiry/i);
+  const index = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  for (const text of ['Landing Page from $390','Business Website from $590','Website Redesign from $490','Care Plan from $49/month','href="/prices"']) assert.match(index, new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), text);
+});
